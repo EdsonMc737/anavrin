@@ -1,0 +1,568 @@
+
+import uuid
+import secrets
+from pathlib import Path
+from functools import wraps
+
+from flask import (
+    Blueprint,
+    abort,
+    flash,
+    redirect,
+    render_template,
+    request,
+    session,
+    url_for,
+)
+from sqlalchemy import func
+from werkzeug.security import check_password_hash
+from werkzeug.utils import secure_filename
+
+from app.extensions import db
+from app.models import (
+    Administrador,
+    Terapeuta,
+    TerapeutaArquivada,
+    CatalogoAtendimento,
+    StatusEquipe,
+    Ensaio,
+)
+
+
+admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
+
+
+# ==================================================
+# AUTENTICAÇÃO
+# ==================================================
+
+def administrador_logado():
+    return bool(session.get("admin_id"))
+
+
+def buscar_administrador_logado():
+    admin_id = session.get("admin_id")
+
+    if not admin_id:
+        return None
+
+    administrador = db.session.get(Administrador, admin_id)
+
+    if administrador is None or not administrador.ativo:
+        return None
+
+    return administrador
+
+
+def login_obrigatorio(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        administrador = buscar_administrador_logado()
+
+        if administrador is None:
+            session.clear()
+            return redirect(url_for("admin.login"))
+
+        return func(*args, **kwargs)
+
+    return wrapper
+
+
+# ==================================================
+# PROTEÇÃO CSRF
+# ==================================================
+
+def validar_csrf():
+    token_formulario = request.form.get("csrf_token", "")
+    token_sessao = session.get("csrf_token", "")
+
+    if (
+        not token_formulario
+        or not token_sessao
+        or not secrets.compare_digest(token_formulario, token_sessao)
+    ):
+        abort(400)
+
+
+@admin_bp.context_processor
+def admin_context():
+    if "csrf_token" not in session:
+        session["csrf_token"] = secrets.token_urlsafe(32)
+
+    return {
+        "csrf_token": session["csrf_token"],
+        "admin_nome": session.get("admin_nome"),
+    }
+
+
+# ==================================================
+# LOGIN
+# ==================================================
+
+@admin_bp.route("/login", methods=["GET", "POST"])
+def login():
+    if administrador_logado():
+        if buscar_administrador_logado():
+            return redirect(url_for("admin.dashboard"))
+
+        session.clear()
+
+    if request.method == "POST":
+        validar_csrf()
+
+        email = request.form.get("email", "").strip().lower()
+        senha = request.form.get("senha", "")
+
+        administrador = (
+            Administrador.query
+            .filter(func.lower(Administrador.email) == email)
+            .filter_by(ativo=True)
+            .first()
+        )
+
+        senha_valida = False
+
+        if administrador and administrador.senha_hash:
+            try:
+                senha_valida = check_password_hash(
+                    administrador.senha_hash,
+                    senha,
+                )
+            except (ValueError, TypeError):
+                senha_valida = False
+
+        if administrador and senha_valida:
+            session.clear()
+            session["admin_id"] = administrador.id
+            session["admin_nome"] = administrador.nome or "Administrador"
+            session["csrf_token"] = secrets.token_urlsafe(32)
+
+            return redirect(url_for("admin.dashboard"))
+
+        flash("E-mail ou senha incorretos.", "danger")
+
+    return render_template("admin/login.html")
+
+
+# ==================================================
+# SAIR
+# ==================================================
+
+@admin_bp.route("/logout", methods=["POST"])
+@login_obrigatorio
+def logout():
+    validar_csrf()
+    session.clear()
+
+    return redirect(url_for("admin.login"))
+
+
+# ==================================================
+# CONSULTAS AUXILIARES
+# ==================================================
+
+def consulta_terapeutas_nao_arquivadas():
+    ids_arquivadas = db.session.query(TerapeutaArquivada.id)
+
+    return Terapeuta.query.filter(~Terapeuta.id.in_(ids_arquivadas))
+
+
+# ==================================================
+# DASHBOARD
+# ==================================================
+
+@admin_bp.route("/")
+@login_obrigatorio
+def dashboard():
+    consulta = consulta_terapeutas_nao_arquivadas()
+
+    total = consulta.count()
+    ativas = consulta.filter_by(ativo=True).count()
+    inativas = consulta.filter_by(ativo=False).count()
+    arquivadas = TerapeutaArquivada.query.count()
+
+    return render_template(
+        "admin/dashboard.html",
+        total=total,
+        ativas=ativas,
+        inativas=inativas,
+        arquivadas=arquivadas,
+    )
+
+
+# ==================================================
+# LISTAGEM DE TERAPEUTAS
+# ==================================================
+
+@admin_bp.route("/terapeutas")
+@login_obrigatorio
+def terapeutas():
+    lista = consulta_terapeutas_nao_arquivadas().all()
+
+    return render_template(
+        "admin/terapeutas.html",
+        terapeutas=lista,
+    )
+
+
+# ==================================================
+# ADICIONAR NOVA TERAPEUTA
+# ==================================================
+
+@admin_bp.route("/terapeutas/adicionar", methods=["GET", "POST"])
+@login_obrigatorio
+def adicionar_terapeuta():
+
+    catalogo = CatalogoAtendimento.query.order_by(
+        CatalogoAtendimento.ordem
+    ).all()
+
+    status_disponiveis = StatusEquipe.query.order_by(
+        StatusEquipe.ordem
+    ).all()
+
+    def exibir_formulario():
+        return render_template(
+            "admin/adicionar_terapeuta.html",
+            catalogo=catalogo,
+            status_disponiveis=status_disponiveis,
+        )
+
+    if request.method == "POST":
+        validar_csrf()
+
+        nome = request.form.get("nome", "").strip()
+        signo = request.form.get("signo", "").strip()
+        unidade = request.form.get("unidade", "").strip()
+        experiencia = request.form.get("experiencia", "").strip()
+        status_equipe = request.form.get("status_equipe", "").strip()
+
+        idade_texto = request.form.get("idade", "").strip()
+        tipos_atendimento = request.form.getlist("tipos_atendimento")
+        ativo = request.form.get("ativo") == "on"
+
+        if not nome:
+            flash("O nome da terapeuta é obrigatório.", "danger")
+            return exibir_formulario()
+
+        idade = None
+
+        if idade_texto:
+            try:
+                idade = int(idade_texto)
+
+                if idade < 0 or idade > 120:
+                    raise ValueError
+
+            except ValueError:
+                flash("Informe uma idade válida.", "danger")
+                return exibir_formulario()
+
+        tipos_validos = {item.valor for item in catalogo}
+
+        if (
+            not tipos_atendimento
+            or not set(tipos_atendimento).issubset(tipos_validos)
+        ):
+            flash(
+                "Selecione pelo menos um atendimento válido.",
+                "danger",
+            )
+            return exibir_formulario()
+
+        status_validos = {item.valor for item in status_disponiveis}
+
+        if status_equipe and status_equipe not in status_validos:
+            flash("Selecione um status de equipe válido.", "danger")
+            return exibir_formulario()
+
+        terapeuta_id = "ANV-TRP-" + uuid.uuid4().hex[:8].upper()
+
+        extensoes_permitidas = {".jpg", ".jpeg", ".png", ".webp"}
+        limite_foto = 8 * 1024 * 1024
+
+        pasta_fotos = (
+            Path(__file__).resolve().parents[1]
+            / "static"
+            / "img"
+            / "terapeutas"
+            / "cadastradas"
+        )
+
+        arquivos_salvos = []
+
+        caminhos_fotos = {
+            "foto_perfil": None,
+            "foto_apresentacao": None,
+        }
+
+        fotografias_ensaio = []
+        uploads = []
+
+        # Reúne as fotos individuais.
+        for campo in ("foto_perfil", "foto_apresentacao"):
+            arquivo = request.files.get(campo)
+
+            if arquivo and arquivo.filename:
+                uploads.append((arquivo, campo))
+
+        # Reúne todas as fotos do ensaio.
+        fotos_ensaio = [
+            arquivo
+            for arquivo in request.files.getlist("fotos_ensaio")
+            if arquivo and arquivo.filename
+        ]
+
+        for ordem, arquivo in enumerate(fotos_ensaio, start=1):
+            uploads.append((arquivo, f"ensaio_{ordem}"))
+
+        # Valida todos os arquivos antes de salvar.
+        for arquivo, identificador in uploads:
+            nome_seguro = secure_filename(arquivo.filename)
+            extensao = Path(nome_seguro).suffix.lower()
+
+            if extensao not in extensoes_permitidas:
+                flash(
+                    "As fotos devem estar em JPG, JPEG, PNG ou WEBP.",
+                    "danger",
+                )
+                return exibir_formulario()
+
+            arquivo.stream.seek(0, 2)
+            tamanho = arquivo.stream.tell()
+            arquivo.stream.seek(0)
+
+            if tamanho > limite_foto:
+                flash(
+                    "Cada fotografia deve ter no máximo 8 MB.",
+                    "danger",
+                )
+                return exibir_formulario()
+
+        try:
+            pasta_fotos.mkdir(parents=True, exist_ok=True)
+
+            pasta_ensaio = pasta_fotos / terapeuta_id / "ensaio"
+
+            for arquivo, identificador in uploads:
+                extensao = Path(
+                    secure_filename(arquivo.filename)
+                ).suffix.lower()
+
+                nome_arquivo = uuid.uuid4().hex + extensao
+
+                if identificador.startswith("ensaio_"):
+                    pasta_ensaio.mkdir(parents=True, exist_ok=True)
+
+                    destino = pasta_ensaio / nome_arquivo
+
+                    caminho_relativo = (
+                        f"img/terapeutas/cadastradas/"
+                        f"{terapeuta_id}/ensaio/{nome_arquivo}"
+                    )
+
+                    ordem = int(identificador.split("_")[1])
+
+                    descricao = (
+                        Path(secure_filename(arquivo.filename))
+                        .stem
+                        .replace("_", " ")
+                        .replace("-", " ")
+                        .strip()
+                        .title()
+                    )
+
+                    fotografias_ensaio.append({
+                        "foto": caminho_relativo,
+                        "descricao": descricao or f"Fotografia {ordem}",
+                        "ordem": ordem,
+                    })
+
+                else:
+                    destino = pasta_fotos / nome_arquivo
+
+                    caminho_relativo = (
+                        f"img/terapeutas/cadastradas/{nome_arquivo}"
+                    )
+
+                    caminhos_fotos[identificador] = caminho_relativo
+
+                arquivo.save(destino)
+                arquivos_salvos.append(destino)
+
+            terapeuta = Terapeuta(
+                id=terapeuta_id,
+                nome=nome,
+                signo=signo or None,
+                unidade=unidade or None,
+                idade=idade,
+                experiencia=experiencia or None,
+                status_equipe=status_equipe or None,
+                tipos_atendimento=tipos_atendimento,
+                foto_perfil=caminhos_fotos["foto_perfil"],
+                foto_apresentacao=caminhos_fotos["foto_apresentacao"],
+                ativo=ativo,
+            )
+
+            # Primeiro grava a terapeuta.
+            db.session.add(terapeuta)
+            db.session.flush()
+
+            # Depois grava o ensaio, se houver fotografias.
+            if fotografias_ensaio:
+                ensaio = Ensaio(
+                    id="ENSAIO-" + uuid.uuid4().hex[:8].upper(),
+                    terapeuta_id=terapeuta_id,
+                    nome=f"Ensaio {nome}"[:150],
+                    fotografias=fotografias_ensaio,
+                )
+
+                db.session.add(ensaio)
+
+            db.session.commit()
+
+        except Exception:
+            db.session.rollback()
+
+            for caminho in arquivos_salvos:
+                caminho.unlink(missing_ok=True)
+
+            raise
+
+        flash("Terapeuta cadastrada com sucesso!", "success")
+
+        return redirect(url_for("admin.terapeutas"))
+
+    return exibir_formulario()
+
+
+# ==================================================
+# ATIVAR / DESATIVAR TERAPEUTA
+# ==================================================
+
+@admin_bp.route(
+    "/terapeutas/<string:terapeuta_id>/alternar",
+    methods=["POST"],
+)
+@login_obrigatorio
+def alternar_terapeuta(terapeuta_id):
+    validar_csrf()
+
+    terapeuta = db.session.get(Terapeuta, terapeuta_id)
+
+    if terapeuta is None:
+        abort(404)
+
+    if db.session.get(TerapeutaArquivada, terapeuta_id):
+        abort(404)
+
+    terapeuta.ativo = not terapeuta.ativo
+    db.session.commit()
+
+    flash("Status da terapeuta atualizado.", "success")
+
+    return redirect(url_for("admin.terapeutas"))
+
+
+# ==================================================
+# ARQUIVAR TERAPEUTA
+# ==================================================
+
+@admin_bp.route(
+    "/terapeutas/<string:terapeuta_id>/arquivar",
+    methods=["POST"],
+)
+@login_obrigatorio
+def arquivar_terapeuta(terapeuta_id):
+    validar_csrf()
+
+    terapeuta = db.session.get(Terapeuta, terapeuta_id)
+
+    if terapeuta is None:
+        abort(404)
+
+    if db.session.get(TerapeutaArquivada, terapeuta_id):
+        abort(409)
+
+    dados = {
+        coluna.name: getattr(terapeuta, coluna.name)
+        for coluna in Terapeuta.__table__.columns
+    }
+
+    arquivada = TerapeutaArquivada(**dados)
+    arquivada.ativo = False
+
+    try:
+        db.session.add(arquivada)
+
+        # Mantém o registro original para preservar os ensaios.
+        terapeuta.ativo = False
+
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    flash("Terapeuta arquivada com sucesso.", "success")
+
+    return redirect(url_for("admin.terapeutas"))
+
+
+# ==================================================
+# LISTAGEM DE TERAPEUTAS ARQUIVADAS
+# ==================================================
+
+@admin_bp.route("/terapeutas/arquivadas")
+@login_obrigatorio
+def terapeutas_arquivadas():
+    arquivadas = TerapeutaArquivada.query.all()
+
+    return render_template(
+        "admin/terapeutas_arquivadas.html",
+        terapeutas=arquivadas,
+    )
+
+
+# ==================================================
+# REATIVAR TERAPEUTA ARQUIVADA
+# ==================================================
+
+@admin_bp.route(
+    "/terapeutas/<string:terapeuta_id>/reativar",
+    methods=["POST"],
+)
+@login_obrigatorio
+def reativar_terapeuta(terapeuta_id):
+    validar_csrf()
+
+    arquivada = db.session.get(TerapeutaArquivada, terapeuta_id)
+
+    if arquivada is None:
+        abort(404)
+
+    terapeuta = db.session.get(Terapeuta, terapeuta_id)
+
+    if terapeuta is None:
+        dados = {
+            coluna.name: getattr(arquivada, coluna.name)
+            for coluna in TerapeutaArquivada.__table__.columns
+        }
+
+        terapeuta = Terapeuta(**dados)
+        db.session.add(terapeuta)
+        db.session.flush()
+
+    terapeuta.ativo = True
+
+    try:
+        db.session.delete(arquivada)
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    flash("Terapeuta reativada com sucesso!", "success")
+
+    return redirect(url_for("admin.terapeutas_arquivadas"))

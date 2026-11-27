@@ -1,9 +1,10 @@
 
-/* =====================================
-   LAYOUT PRINCIPAL - ANAVRIN
-===================================== */
+/* =========================================
+   ANAVRIN — LAYOUT PRINCIPAL
+   BASE GLOBAL DO SITE
+========================================= */
 
-/* RESET E CONFIGURAÇÕES GERAIS */
+/* RESET */
 
 *,
 *::before,
@@ -11,11 +12,14 @@
     box-sizing: border-box;
 }
 
+/* DOCUMENTO */
+
 html {
     width: 100%;
     max-width: 100%;
     scroll-behavior: smooth;
     overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -23,8 +27,13 @@ body {
     min-width: 320px;
     margin: 0;
     overflow-x: clip;
-    background: var(--background-color, #f5f5f5);
+    background: var(--massage-bg, #f8f6f1);
+    color: var(--massage-ink, #292820);
+    font-family: var(--font-primary, Arial, sans-serif);
+    -webkit-font-smoothing: antialiased;
 }
+
+/* MÍDIAS */
 
 img,
 video,
@@ -61,7 +70,7 @@ main > section {
     min-width: 0;
 }
 
-/* CONTAINERS */
+/* CONTAINERS PADRONIZADOS */
 
 .container,
 .services-container,
@@ -69,14 +78,19 @@ main > section {
 .therapists-container {
     width: 100%;
     max-width: 1400px;
-    margin-inline: auto;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-/* PROTEÇÃO CONTRA ELEMENTOS ESTOURADOS */
+/* PROTEÇÃO CONTRA ESTOURO DE LAYOUT */
 
+main,
 section,
-div,
-article {
+article,
+.container,
+.services-container,
+.about-container,
+.therapists-container {
     min-width: 0;
 }
 
@@ -87,78 +101,57 @@ p {
     overflow-wrap: break-word;
 }
 
-/* =====================================
-   NOTEBOOKS
-===================================== */
+/* FOCO ACESSÍVEL */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--massage-gold, #b49a68);
+    outline-offset: 4px;
+}
+
+/* NOTEBOOKS */
 
 @media (max-width: 1200px) {
-
     main > section {
         padding-left: 5%;
         padding-right: 5%;
     }
-
 }
 
-/* =====================================
-   TABLETS
-===================================== */
+/* TABLETS */
 
 @media (max-width: 850px) {
-
     main > section {
         padding-left: 5%;
         padding-right: 5%;
     }
-
-    main {
-        overflow-x: clip;
-    }
-
 }
 
-/* =====================================
-   CELULARES
-===================================== */
+/* CELULARES */
 
 @media (max-width: 650px) {
-
     main > section {
         padding-left: 6%;
         padding-right: 6%;
     }
-
-    h1 {
-        font-size: clamp(30px, 8vw, 42px);
-    }
-
-    h2 {
-        font-size: clamp(27px, 7vw, 36px);
-    }
-
-    p {
-        font-size: 14px;
-    }
-
 }
 
-/* =====================================
-   CELULARES PEQUENOS
-===================================== */
+/* CELULARES PEQUENOS */
 
 @media (max-width: 380px) {
-
     main > section {
         padding-left: 16px;
         padding-right: 16px;
     }
+}
 
-    h1 {
-        font-size: 30px;
+/* MOVIMENTO REDUZIDO */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
-
-    h2 {
-        font-size: 27px;
-    }
-
 }

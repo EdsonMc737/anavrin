@@ -1,0 +1,242 @@
+
+/* =========================================
+   ANAVRIN - HISTÓRICO DE ATIVIDADES
+   Design elegante e refinado
+========================================= */
+
+/* APRESENTAÇÃO */
+.history-page .admin-welcome {
+    margin-bottom: 30px;
+}
+
+.history-page .admin-welcome h2 {
+    margin: 0 0 9px;
+    color: #35483b;
+    font-size: 28px;
+    font-weight: 650;
+    letter-spacing: -.5px;
+}
+
+.history-page .admin-welcome p {
+    margin: 0;
+    color: #85877e;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* PAINEL DO HISTÓRICO */
+.history-page .admin-units {
+    padding: 28px;
+    border: 1px solid #e8e6dc;
+    border-radius: 12px;
+    background: #fffefa;
+    box-shadow: 0 3px 12px rgba(38, 48, 38, .035);
+}
+
+.history-page .admin-units h3 {
+    margin: 0 0 12px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #eeece5;
+    color: #35483b;
+    font-size: 18px;
+    font-weight: 650;
+}
+
+/* LISTA */
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* ATIVIDADE */
+.history-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px 12px;
+    border-bottom: 1px solid #eeece5;
+    border-radius: 7px;
+    transition: background .2s ease;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-item:hover {
+    background: #f9f8f3;
+}
+
+/* LINHA DO TEMPO */
+.history-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 29px;
+    top: 65px;
+    bottom: -1px;
+    width: 1px;
+    background: #deded3;
+}
+
+/* ÍCONE */
+.history-icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e1e4d9;
+    border-radius: 50%;
+    background: #f1f2eb;
+    color: #53634f;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* INFORMAÇÕES */
+.history-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding-top: 2px;
+}
+
+/* DESCRIÇÃO */
+.history-details strong {
+    color: #35483b;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.6;
+}
+
+/* ADMINISTRADOR E TERAPEUTA */
+.history-details span {
+    color: #77796f;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* DATA E HORÁRIO */
+.history-details time {
+    display: inline-block;
+    margin-top: 3px;
+    color: #99998e;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ESTADO VAZIO */
+.history-page .unit-empty {
+    margin: 0;
+    padding: 40px 20px;
+    border: 1px dashed #d9dcd0;
+    border-radius: 9px;
+    background: #faf9f5;
+    color: #85877e;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* AÇÕES */
+.history-page .admin-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 25px;
+}
+
+.history-page .secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 0 21px;
+    border: 1px solid #deded3;
+    border-radius: 7px;
+    background: #f7f6f1;
+    color: #35483b;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .2s ease;
+}
+
+.history-page .secondary-button:hover {
+    border-color: #35483b;
+    background: #35483b;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* ACESSIBILIDADE */
+.history-page .secondary-button:focus-visible {
+    outline: 3px solid rgba(133, 140, 114, .3);
+    outline-offset: 3px;
+}
+
+/* TABLETS */
+@media (max-width: 800px) {
+    .history-page .admin-units {
+        padding: 23px;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    .history-page .admin-welcome {
+        margin-bottom: 23px;
+    }
+
+    .history-page .admin-welcome h2 {
+        font-size: 24px;
+    }
+
+    .history-page .admin-units {
+        padding: 19px 13px;
+    }
+
+    .history-page .admin-units h3 {
+        font-size: 16px;
+    }
+
+    .history-item {
+        gap: 13px;
+        padding: 18px 5px;
+    }
+
+    .history-icon {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    .history-item:not(:last-child)::after {
+        left: 21px;
+        top: 59px;
+    }
+
+    .history-details strong {
+        font-size: 13px;
+    }
+
+    .history-details span {
+        font-size: 12px;
+    }
+
+    .history-details time {
+        font-size: 11px;
+    }
+
+    .history-page .admin-actions .secondary-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

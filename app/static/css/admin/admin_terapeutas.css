@@ -1,0 +1,346 @@
+
+/* =========================================
+   ANAVRIN - GERENCIAR TERAPEUTAS
+   Visual elegante e responsivo
+========================================= */
+
+/* TÍTULO DA PÁGINA */
+.admin-page .admin-page-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-bottom: 32px;
+}
+
+.admin-page .admin-page-title h2 {
+    margin: 0 0 8px;
+    color: #35483b;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -.5px;
+}
+
+.admin-page .admin-page-title p {
+    margin: 0;
+    color: #85877e;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* BOTÕES DO TOPO */
+.admin-page .admin-page-title > .therapist-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin-page .secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 18px;
+    border: 1px solid #deded3;
+    border-radius: 7px;
+    background: #f7f6f1;
+    color: #35483b;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.admin-page .secondary-button:hover {
+    border-color: #858c72;
+    background: #eae7dc;
+    transform: translateY(-1px);
+}
+
+/* MENSAGENS */
+.admin-page .admin-alert {
+    margin-bottom: 22px;
+    padding: 14px 17px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.admin-page .admin-alert.success {
+    border-color: #d5e6d8;
+    background: #edf5ee;
+    color: #28643a;
+}
+
+.admin-page .admin-alert.error,
+.admin-page .admin-alert.danger {
+    border-color: #efd6d2;
+    background: #fbefed;
+    color: #9b342b;
+}
+
+.admin-page .admin-alert.warning {
+    border-color: #eee1bf;
+    background: #fff8e9;
+    color: #805d17;
+}
+
+/* LISTA DE TERAPEUTAS */
+.admin-page .therapists-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* CARTÃO */
+.admin-page .therapist-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 23px 25px;
+    border: 1px solid #e8e6dc;
+    border-radius: 12px;
+    background: #fffefa;
+    box-shadow: 0 3px 12px rgba(38, 48, 38, .035);
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.admin-page .therapist-card:hover {
+    border-color: #c9cdbd;
+    box-shadow: 0 8px 22px rgba(38, 48, 38, .07);
+    transform: translateY(-2px);
+}
+
+/* INFORMAÇÕES */
+.admin-page .therapist-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+    flex: 1;
+}
+
+.admin-page .therapist-info > div {
+    min-width: 0;
+}
+
+.admin-page .therapist-info h3 {
+    margin: 0 0 9px;
+    color: #35483b;
+    font-size: 17px;
+    font-weight: 650;
+}
+
+.admin-page .therapist-info p {
+    margin: 0 0 7px;
+    color: #77796f;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* FOTO */
+.admin-page .therapist-photo {
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+    object-fit: cover;
+    object-position: center;
+    border: 3px solid #f0eee6;
+    border-radius: 50%;
+    background: #eae7dc;
+    box-shadow: 0 2px 8px rgba(38, 48, 38, .08);
+}
+
+/* STATUS */
+.admin-page .status-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+.admin-page .status-active {
+    border-color: #d5e6d8;
+    background: #edf5ee;
+    color: #356b43;
+}
+
+.admin-page .status-inactive {
+    border-color: #e5e0d5;
+    background: #f2f0e9;
+    color: #777064;
+}
+
+/* AÇÕES */
+
+/* =========================================
+   BOTÕES DE AÇÃO - ANAVRIN
+========================================= */
+
+.admin-page .therapist-card .therapist-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.admin-page .therapist-actions form {
+    margin: 0;
+}
+
+.admin-page .therapist-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 39px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.admin-page .therapist-actions button:hover {
+    transform: translateY(-1px);
+}
+
+/* ATIVAR - VERDE ANAVRIN */
+.admin-page .activate-button {
+    background: #35483b;
+    border-color: #35483b;
+    color: #ffffff;
+}
+
+.admin-page .activate-button:hover {
+    background: #26382d;
+    border-color: #26382d;
+}
+
+/* DESATIVAR - AREIA */
+.admin-page .deactivate-button {
+    background: #eeeae1;
+    border-color: #e3ddcf;
+    color: #6d604d;
+}
+
+.admin-page .deactivate-button:hover {
+    background: #e4dece;
+    border-color: #d5cbb7;
+}
+
+/* ARQUIVAR - TERRACOTA SUAVE */
+.admin-page .archive-button {
+    background: #f5eeeb;
+    border-color: #eadbd5;
+    color: #95685c;
+}
+
+.admin-page .archive-button:hover {
+    background: #eee1dc;
+    border-color: #dfc9c1;
+}
+.admin-page .danger-button {
+    background: #f8eeeb;
+    border: 1px solid #ead5d0;
+    color: #956056;
+}
+
+.admin-page .danger-button:hover {
+    background: #efded9;
+    border-color: #dfc5bd;
+    color: #854b42;
+}
+
+/* ACESSIBILIDADE */
+.admin-page .therapist-actions button:focus-visible,
+.admin-page .secondary-button:focus-visible {
+    outline: 3px solid rgba(133, 140, 114, .3);
+    outline-offset: 3px;
+}
+
+/* TABLETS */
+@media (max-width: 900px) {
+    .admin-page .therapist-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-page .therapist-card .therapist-actions {
+        width: 100%;
+        justify-content: flex-start;
+        padding-top: 15px;
+        border-top: 1px solid #eeece5;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    .admin-page .admin-page-title {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .admin-page .admin-page-title h2 {
+        font-size: 24px;
+    }
+
+    .admin-page .admin-page-title > .therapist-actions {
+        flex-direction: column;
+    }
+
+    .admin-page .admin-page-title > .therapist-actions a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .admin-page .therapist-card {
+        padding: 18px;
+    }
+
+    .admin-page .therapist-info {
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+    }
+
+    .admin-page .therapist-photo {
+        width: 70px;
+        height: 70px;
+    }
+
+    .admin-page .therapist-info h3 {
+        font-size: 15px;
+    }
+
+    .admin-page .therapist-card .therapist-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .admin-page .therapist-actions button {
+        width: 100%;
+        padding: 0 8px;
+    }
+}
+
+@media (max-width: 380px) {
+    .admin-page .therapist-card .therapist-actions {
+        grid-template-columns: 1fr;
+    }
+}

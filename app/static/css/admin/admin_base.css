@@ -1,0 +1,117 @@
+/* =========================================
+   ANAVRIN - ESTRUTURA BASE ADMINISTRATIVA
+========================================= */
+
+/* Configuração geral */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    background: var(--anavrin-cream, #f7f6f1);
+    color: var(--massage-ink, #292820);
+    font-family: var(--font-primary, Arial, sans-serif);
+}
+
+/* Área principal */
+.admin-page {
+    width: 100%;
+    min-height: calc(100vh - 80px);
+    padding: 35px 5%;
+    background: var(--anavrin-cream, #f7f6f1);
+}
+
+/* Conteúdo interno */
+.admin-content {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px;
+    background: var(--anavrin-white, #ffffff);
+    border: 1px solid var(--anavrin-border, #deded3);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(38, 33, 24, 0.05);
+}
+
+/* Títulos gerais */
+.admin-content h1,
+.admin-content h2,
+.admin-content h3 {
+    color: var(--anavrin-green, #35483b);
+    font-weight: 700;
+}
+
+.admin-content h1 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 27px;
+}
+
+.admin-content h2 {
+    font-size: 21px;
+}
+
+.admin-content p {
+    color: var(--massage-text, #625e54);
+    line-height: 1.6;
+}
+
+/* Links */
+.admin-content a {
+    color: var(--anavrin-green, #35483b);
+    text-decoration: none;
+}
+
+.admin-content a:hover {
+    color: var(--massage-gold, #b49a68);
+}
+
+/* Campos de formulário */
+.admin-content input,
+.admin-content select,
+.admin-content textarea {
+    max-width: 100%;
+    font-family: inherit;
+}
+
+/* Imagens */
+.admin-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .admin-page {
+        padding: 20px 4%;
+    }
+
+    .admin-content {
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .admin-content h1 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-page {
+        padding: 12px 3%;
+    }
+
+    .admin-content {
+        padding: 15px;
+    }
+
+    .admin-content h1 {
+        font-size: 21px;
+    }
+}

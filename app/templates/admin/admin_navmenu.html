@@ -1,0 +1,42 @@
+<header class="admin-header">
+        <div>
+            <h1>ANAVRIN</h1>
+            <span>Painel administrativo</span>
+        </div>
+
+        {% if admin_nome %}
+        <nav class="admin-navigation">
+
+            <a href="{{ url_for('admin.dashboard') }}">
+                Painel
+            </a>
+
+            <a href="{{ url_for('admin.terapeutas') }}">
+                Terapeutas
+            </a>
+            <a href="{{ url_for('admin.agenda') }}">
+                Agenda
+            </a>
+
+            <a href="{{ url_for('admin.historico_atividades') }}">
+                Histórico de atividades
+            </a>
+
+            <form method="POST"
+                  action="{{ url_for('admin.logout') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+                <button type="submit" class="logout-button">
+                    Sair
+                </button>
+
+            </form>
+
+        </nav>
+        {% endif %}
+
+        {% block admin_header %}{% endblock %}
+    </header>

@@ -1,30 +1,17 @@
-
-import json
+import sys
 import uuid
-
 from pathlib import Path
 from getpass import getpass
 
 from werkzeug.security import generate_password_hash
+from sqlalchemy import func
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-arquivo = (
-    Path(__file__).parent
-    / "app"
-    / "data"
-    / "administradores.json"
-)
+from app import create_app
+from app.extensions import db
+from app.models import Administrador
 
-arquivo.parent.mkdir(
-    parents=True,
-    exist_ok=True
-)
-
-if arquivo.exists():
-    with open(arquivo, "r", encoding="utf-8") as f:
-        administradores = json.load(f)
-else:
-    administradores = []
 
 nome = input("Nome do administrador: ").strip()
 email = input("E-mail: ").strip().lower()
@@ -40,27 +27,28 @@ if senha != confirmacao:
 if len(senha) < 12:
     raise SystemExit("Use uma senha com pelo menos 12 caracteres.")
 
-if any(a["email"].lower() == email for a in administradores):
-    raise SystemExit("Este e-mail já está cadastrado.")
+app = create_app()
 
-administradores.append({
-    "id": "ADM-" + uuid.uuid4().hex[:8].upper(),
-    "nome": nome,
-    "email": email,
-    "senha_hash": generate_password_hash(senha),
-    "ativo": True
-})
+with app.app_context():
+    existente = Administrador.query.filter(
+        func.lower(Administrador.email) == email
+    ).first()
 
-temporario = arquivo.with_suffix(".tmp")
+    if existente:
+        raise SystemExit("Este e-mail já está cadastrado.")
 
-with open(temporario, "w", encoding="utf-8") as f:
-    json.dump(
-        administradores,
-        f,
-        ensure_ascii=False,
-        indent=2
+    administrador = Administrador(
+        id="ADM-" + uuid.uuid4().hex[:8].upper(),
+        nome=nome,
+        email=email,
+        senha_hash=generate_password_hash(senha),
+        ativo=True
     )
 
-temporario.replace(arquivo)
-
-print("Administrador cadastrado com sucesso!")
+    try:
+        db.session.add(administrador)
+        db.session.commit()
+        print("Administrador cadastrado com sucesso!")
+    except Exception:
+        db.session.rollback()
+        raise

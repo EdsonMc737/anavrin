@@ -1,100 +1,98 @@
 
-/* ==============================
+/* =========================================
+   ANAVRIN — LUXURY EDITORIAL
    SEÇÃO DE SERVIÇOS
-============================== */
+========================================= */
 
 .services-section {
     width: 100%;
-    padding: 110px 6% 120px;
-    background: #faf9f6;
+    padding: 105px 6% 115px;
     box-sizing: border-box;
+    background: var(--massage-bg, #f8f6f1);
 }
 
 /* CABEÇALHO */
 
 .services-header {
     width: 100%;
-    max-width: 750px;
-    margin: 0 auto 65px;
+    max-width: 760px;
+    margin: 0 auto 58px;
     text-align: center;
 }
 
 .services-label {
-    display: block;
-    margin-bottom: 20px;
-    color: #ad9362;
+    display: inline-block;
+    margin-bottom: 18px;
+    color: var(--massage-gold, #b49a68);
     font-size: 10px;
-    letter-spacing: 3px;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
 }
 
 .services-header h2 {
     margin: 0;
-    color: #292720;
-    font-family: Georgia, serif;
-    font-size: clamp(36px, 4vw, 55px);
+    color: var(--massage-ink, #292820);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 4vw, 50px);
     font-weight: 400;
     line-height: 1.2;
+    letter-spacing: -.7px;
 }
 
 .services-header h2 span {
-    color: #b49a68;
+    color: var(--massage-gold, #b49a68);
     font-style: italic;
 }
 
 .services-header p {
-    max-width: 570px;
+    max-width: 590px;
     margin: 22px auto 0;
-    color: #77736a;
+    color: var(--massage-text, #625e54);
     font-size: 14px;
     line-height: 1.9;
 }
 
-/* GRID */
+/* GRADE */
 
 .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
     width: 100%;
     max-width: 1450px;
     margin: 0 auto;
-
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 22px;
 }
 
 /* CARD */
 
 .service-card {
     position: relative;
-    isolation: isolate;
-    min-width: 0;
-    min-height: 430px;
-
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-
-    padding: 30px 25px;
+    min-width: 0;
+    min-height: 420px;
+    aspect-ratio: 3 / 4;
+    padding: 25px 23px;
     box-sizing: border-box;
-
     overflow: hidden;
-    border: 1px solid rgba(180, 154, 104, 0.3);
-    border-radius: 4px;
-
-    background: #292720;
-
+    isolation: isolate;
+    background: var(--anavrin-green-dark, #26382d);
+    border: 1px solid rgba(180, 154, 104, .28);
+    border-radius: 2px;
     transition:
-        transform 0.4s ease,
-        box-shadow 0.4s ease,
-        border-color 0.4s ease;
+        transform .45s ease,
+        box-shadow .45s ease,
+        border-color .45s ease;
 }
 
-/* IMAGEM DE FUNDO */
+/* IMAGEM */
 
 .service-image {
     position: absolute;
     inset: 0;
     z-index: -2;
-
     width: 100%;
     height: 100%;
     overflow: hidden;
@@ -104,155 +102,159 @@
     display: block;
     width: 100%;
     height: 100%;
-
     object-fit: cover;
     object-position: center;
-
-    transition: transform 0.7s ease;
+    transition: transform .9s cubic-bezier(.2, .65, .3, 1);
 }
 
-/* DEGRADÊ SOBRE A IMAGEM */
+/* DEGRADÊ SUAVE */
 
 .service-card::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-
     background: linear-gradient(
-        to bottom,
-        rgba(20, 20, 18, 0.15) 0%,
-        rgba(20, 20, 18, 0.35) 35%,
-        rgba(20, 20, 18, 0.88) 100%
+        to top,
+        rgba(27, 38, 30, .96) 0%,
+        rgba(27, 38, 30, .78) 23%,
+        rgba(27, 38, 30, .35) 48%,
+        rgba(27, 38, 30, .08) 76%,
+        rgba(27, 38, 30, .02) 100%
     );
-
-    transition: background 0.4s ease;
+    pointer-events: none;
 }
 
-/* NÚMERO */
+/* NUMERAÇÃO */
 
 .service-number {
-    color: #d6b77a;
-    font-family: Georgia, serif;
-    font-size: 18px;
-    opacity: 0.95;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    color: var(--massage-gold-light, #d9c294);
+    background: rgba(38, 56, 45, .72);
+    border: 1px solid rgba(217, 194, 148, .48);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    font-weight: 400;
 }
 
 /* CONTEÚDO */
 
 .service-content {
-    margin-top: 45px;
     position: relative;
     z-index: 1;
+    margin-top: auto;
 }
+
+/* CATEGORIA */
 
 .service-category {
     display: block;
-    margin-bottom: 15px;
-
-    color: #d6b77a;
+    margin-bottom: 13px;
+    color: var(--massage-gold-light, #d9c294);
     font-size: 9px;
+    font-weight: 600;
     letter-spacing: 2px;
+    line-height: 1.7;
+    text-transform: uppercase;
 }
+
+/* TÍTULO */
 
 .service-content h3 {
-    margin: 0 0 18px;
-
-    color: #fff;
-    font-family: Georgia, serif;
-    font-size: 23px;
+    margin: 0 0 14px;
+    color: var(--anavrin-white, #fff);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(19px, 1.7vw, 23px);
     font-weight: 400;
     line-height: 1.3;
-
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
 }
+
+/* DESCRIÇÃO */
 
 .service-content p {
     margin: 0;
-
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 13px;
+    color: rgba(255, 255, 255, .82);
+    font-size: 12px;
+    font-weight: 400;
     line-height: 1.8;
 }
 
-/* HOVER DOS CARDS */
+/* INTERAÇÃO */
 
 .service-card:hover {
-    transform: translateY(-10px);
-    border-color: #c9a96e;
-    box-shadow: 0 20px 40px rgba(40, 35, 25, 0.2);
+    transform: translateY(-5px);
+    border-color: var(--massage-gold, #b49a68);
+    box-shadow: 0 18px 40px rgba(38, 33, 24, .16);
 }
 
 .service-card:hover .service-image img {
-    transform: scale(1.08);
+    transform: scale(1.045);
 }
 
-/* ==============================
-   BOTÃO GERAL DE EXPERIÊNCIAS
-============================== */
+/* BOTÃO GERAL */
 
 .services-footer {
-    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-
-    margin: 55px auto 0;
+    width: 100%;
+    margin: 50px auto 0;
 }
 
 .services-main-button {
-    min-height: 54px;
-    padding: 0 32px;
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 22px;
-
+    gap: 16px;
+    min-height: 53px;
+    padding: 0 32px;
     box-sizing: border-box;
-
-    border: 1px solid #b49a68;
-    background: transparent;
-
-    color: #9d8251;
+    color: var(--anavrin-white, #fff);
+    background: var(--anavrin-green, #35483b);
+    border: 1px solid var(--anavrin-green, #35483b);
+    border-radius: 1px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
     text-decoration: none;
     text-transform: uppercase;
-
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 2px;
-
     transition:
-        background 0.35s ease,
-        color 0.35s ease,
-        border-color 0.35s ease,
-        transform 0.35s ease,
-        box-shadow 0.35s ease;
+        background .35s ease,
+        border-color .35s ease,
+        transform .35s ease;
 }
 
 .services-main-button span {
-    font-size: 18px;
-    line-height: 1;
-
-    transition: transform 0.35s ease;
+    color: var(--massage-gold-light, #d9c294);
+    font-size: 17px;
+    font-weight: 400;
+    transition: transform .35s ease;
 }
 
 .services-main-button:hover {
-    background: #b49a68;
-    border-color: #b49a68;
-    color: #fff;
-
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(180, 154, 104, 0.2);
+    color: var(--anavrin-white, #fff);
+    background: var(--anavrin-green-dark, #26382d);
+    border-color: var(--anavrin-green-dark, #26382d);
+    transform: translateY(-2px);
 }
 
 .services-main-button:hover span {
-    transform: translate(4px, -3px);
+    transform: translate(3px, -3px);
 }
 
-/* ==============================
-   NOTEBOOKS
-============================== */
+.services-main-button:focus-visible {
+    outline: 2px solid var(--massage-gold, #b49a68);
+    outline-offset: 5px;
+}
+
+/* NOTEBOOKS E TABLETS */
 
 @media (max-width: 1100px) {
     .services-section {
@@ -261,33 +263,31 @@
 
     .services-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
+        gap: 18px;
     }
 
     .service-card {
         min-height: 400px;
     }
+
+    .service-content h3 {
+        font-size: 22px;
+    }
 }
 
-/* ==============================
-   TABLETS E CELULARES
-============================== */
+/* CELULARES */
 
 @media (max-width: 650px) {
     .services-section {
-        padding: 70px 6%;
+        padding: 75px 5%;
     }
 
     .services-header {
-        margin-bottom: 40px;
-    }
-
-    .services-label {
-        font-size: 9px;
+        margin-bottom: 38px;
     }
 
     .services-header h2 {
-        font-size: 36px;
+        font-size: 35px;
     }
 
     .services-header p {
@@ -297,23 +297,23 @@
 
     .services-grid {
         grid-template-columns: 1fr;
-        gap: 18px;
+        gap: 17px;
+        max-width: 420px;
     }
 
     .service-card {
         min-height: 390px;
-        padding: 25px 22px;
-    }
-
-    .service-content {
-        margin-top: 35px;
+        aspect-ratio: auto;
+        padding: 24px 22px;
     }
 
     .service-content h3 {
-        font-size: 22px;
+        font-size: 23px;
     }
 
-    /* BOTÃO NO CELULAR */
+    .service-content p {
+        font-size: 13px;
+    }
 
     .services-footer {
         margin-top: 38px;
@@ -323,21 +323,18 @@
         width: 100%;
         max-width: 340px;
         min-height: 52px;
-        padding: 0 18px;
-        gap: 14px;
-
+        padding: 0 15px;
+        gap: 12px;
         font-size: 9px;
-        letter-spacing: 1.5px;
+        letter-spacing: 1.2px;
     }
 }
 
-/* ==============================
-   CELULARES PEQUENOS
-============================== */
+/* CELULARES PEQUENOS */
 
 @media (max-width: 380px) {
     .services-section {
-        padding: 55px 16px;
+        padding: 60px 16px;
     }
 
     .services-header h2 {
@@ -346,7 +343,7 @@
 
     .service-card {
         min-height: 360px;
-        padding: 22px 18px;
+        padding: 21px 18px;
     }
 
     .services-main-button {
@@ -355,13 +352,12 @@
     }
 }
 
-/* ==============================
-   DISPOSITIVOS SEM HOVER
-============================== */
+/* DISPOSITIVOS SEM HOVER */
 
 @media (hover: none) {
     .service-card:hover {
         transform: none;
+        box-shadow: none;
     }
 
     .service-card:hover .service-image img {
@@ -370,7 +366,6 @@
 
     .services-main-button:hover {
         transform: none;
-        box-shadow: none;
     }
 }
 

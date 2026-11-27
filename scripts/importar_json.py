@@ -60,85 +60,73 @@ def importar():
                     f"não está vazia. Importação cancelada."
                 )
 
-        db.session.add_all(
-            [
-                Administrador(
-                    id=item["id"],
-                    nome=item["nome"],
-                    email=item["email"],
-                    senha_hash=item["senha_hash"],
-                    ativo=item.get("ativo", True),
-                )
-                for item in administradores
-            ]
-        )
+        db.session.add_all([
+            Administrador(
+                id=item["id"],
+                nome=item["nome"],
+                email=item["email"],
+                senha_hash=item["senha_hash"],
+                ativo=item.get("ativo", True),
+            )
+            for item in administradores
+        ])
 
-        db.session.add_all(
-            [
-                Terapeuta(
-                    id=item["id"],
-                    status_equipe=item.get("status_equipe"),
-                    foto_apresentacao=item.get("foto_apresentacao"),
-                    foto_perfil=item.get("foto_perfil"),
-                    nome=item["nome"],
-                    signo=item.get("signo"),
-                    unidade=item.get("unidade"),
-                    idade=item.get("idade"),
-                    experiencia=item.get("experiencia"),
-                    tipos_atendimento=item["tipos_atendimento"],
-                    ativo=item.get("ativo", True),
-                )
-                for item in terapeutas
-            ]
-        )
+        db.session.add_all([
+            Terapeuta(
+                id=item["id"],
+                status_equipe=item.get("status_equipe"),
+                foto_apresentacao=item.get("foto_apresentacao"),
+                foto_perfil=item.get("foto_perfil"),
+                nome=item["nome"],
+                signo=item.get("signo"),
+                unidade=item.get("unidade"),
+                idade=item.get("idade"),
+                experiencia=item.get("experiencia"),
+                tipos_atendimento=item["tipos_atendimento"],
+                ativo=item.get("ativo", True),
+            )
+            for item in terapeutas
+        ])
 
         # Garante que os terapeutas existam antes dos ensaios.
         db.session.flush()
 
-        db.session.add_all(
-            [
-                TerapeutaArquivada(
-                    id=item["id"],
-                    status_equipe=item.get("status_equipe"),
-                    foto_apresentacao=item.get("foto_apresentacao"),
-                    foto_perfil=item.get("foto_perfil"),
-                    nome=item["nome"],
-                    signo=item.get("signo"),
-                    unidade=item.get("unidade"),
-                    idade=item.get("idade"),
-                    experiencia=item.get("experiencia"),
-                    tipos_atendimento=item["tipos_atendimento"],
-                    ativo=item.get("ativo", False),
-                )
-                for item in arquivadas
-            ]
-        )
+        db.session.add_all([
+            TerapeutaArquivada(
+                id=item["id"],
+                status_equipe=item.get("status_equipe"),
+                foto_apresentacao=item.get("foto_apresentacao"),
+                foto_perfil=item.get("foto_perfil"),
+                nome=item["nome"],
+                signo=item.get("signo"),
+                unidade=item.get("unidade"),
+                idade=item.get("idade"),
+                experiencia=item.get("experiencia"),
+                tipos_atendimento=item["tipos_atendimento"],
+                ativo=item.get("ativo", False),
+            )
+            for item in arquivadas
+        ])
 
-        db.session.add_all(
-            [
-                Ensaio(
-                    id=item["id"],
-                    terapeuta_id=item["terapeuta_id"],
-                    nome=item["nome"],
-                    fotografias=item["fotografias"],
-                )
-                for item in ensaios
-            ]
-        )
+        db.session.add_all([
+            Ensaio(
+                id=item["id"],
+                terapeuta_id=item["terapeuta_id"],
+                nome=item["nome"],
+                fotografias=item["fotografias"],
+            )
+            for item in ensaios
+        ])
 
-        db.session.add_all(
-            [
-                CatalogoAtendimento(ordem=i, valor=valor)
-                for i, valor in enumerate(catalogo, start=1)
-            ]
-        )
+        db.session.add_all([
+            CatalogoAtendimento(ordem=i, valor=valor)
+            for i, valor in enumerate(catalogo, start=1)
+        ])
 
-        db.session.add_all(
-            [
-                StatusEquipe(ordem=i, valor=valor)
-                for i, valor in enumerate(status, start=1)
-            ]
-        )
+        db.session.add_all([
+            StatusEquipe(ordem=i, valor=valor)
+            for i, valor in enumerate(status, start=1)
+        ])
 
     print("\nIMPORTAÇÃO CONCLUÍDA!")
     print("Registros gravados:")

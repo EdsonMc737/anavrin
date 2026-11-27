@@ -8,11 +8,12 @@
             <span>SPA & BEM-ESTAR</span>
         </a>
 
+      
         <!-- LINKS -->
         <ul class="navbar-menu" id="navbarMenu">
             <li><a href="{{ url_for('home.home_index') }}#massagens">Massagens</a></li>
             <li><a href="{{ url_for('home.terapeutas_pro') }}">Terapeutas</a></li>
-             <a href="{{ url_for('home.unidades') }}#nossas-unidades">Unidades</a></li>
+            <li><a href="{{ url_for('home.unidades') }}#nossas-unidades">Unidades</a></li>
             <li><a href="{{ url_for('home.home_index') }}#a-casa">A Casa</a></li>
 
             <li class="mobile-agendamento">
@@ -21,6 +22,7 @@
                 </a>
             </li>
         </ul>
+
 
         <!-- BOTÃO DESKTOP -->
         <a href="{{ url_for('home.home_index') }}#agendamento"

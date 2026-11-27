@@ -1,0 +1,91 @@
+
+{% extends 'base_admin.html' %}
+
+{% block content %}
+
+<div class="admin-content">
+
+    <section class="admin-welcome">
+        <h2>Histórico de atividades</h2>
+        <p>Acompanhe as alterações realizadas no sistema Anavrin.</p>
+    </section>
+
+    <section class="admin-units">
+
+        <h3>Atividades recentes</h3>
+
+        {% if atividades %}
+
+            <div class="history-list">
+
+                {% for atividade in atividades %}
+
+                    <article class="history-item">
+
+                        <div class="history-icon">
+                            {% if atividade.acao == 'cadastro' %}
+                                +
+                            {% elif atividade.acao == 'edicao' %}
+                                ✎
+                            {% elif atividade.acao == 'exclusao' %}
+                                ×
+                            {% elif atividade.acao == 'arquivamento' %}
+                                ▣
+                            {% elif atividade.acao == 'reativacao' %}
+                                ↻
+                            {% elif atividade.acao == 'ativacao' %}
+                                ✓
+                            {% elif atividade.acao == 'desativacao' %}
+                                −
+                            {% else %}
+                                •
+                            {% endif %}
+                        </div>
+
+                        <div class="history-details">
+
+                            <strong>{{ atividade.descricao }}</strong>
+
+                            <span>
+                                Administrador:
+                                {{ atividade.administrador_nome or 'Sistema' }}
+                            </span>
+
+                            {% if atividade.terapeuta_nome %}
+                                <span>
+                                    Terapeuta:
+                                    {{ atividade.terapeuta_nome }}
+                                </span>
+                            {% endif %}
+
+                            <time>
+                                {{ atividade.data_hora.strftime('%d/%m/%Y às %H:%M') if atividade.data_hora else '' }}
+                            </time>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="unit-empty">
+                Nenhuma atividade registrada até o momento.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+    <section class="admin-actions">
+        <a href="{{ url_for('admin.dashboard') }}" class="secondary-button">
+            Voltar ao painel
+        </a>
+    </section>
+
+</div>
+
+{% endblock %}

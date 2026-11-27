@@ -3,7 +3,6 @@
 @import url('pages/massagens.css');
 @import url('pages/unidades.css');
 
-@import url('pages/admin.css');
 
 @import url('include/navmenu.css');
 @import url('include/banner.css');
@@ -19,6 +18,9 @@
 @import url('include/comp_outras_terapeutas.css');
 @import url('include/comp_banner_perfil.css');
 @import url('include/banner_terapeutas.css');
+
+
+
 :root {
     --primary-color: #1a1a1a;
     --secondary-color: #c9a96e;

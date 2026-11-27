@@ -1,0 +1,181 @@
+
+/* =========================================
+   ANAVRIN - LOGIN ADMINISTRATIVO
+   Identidade visual institucional
+========================================= */
+
+.admin-login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 150px);
+    padding: 45px 20px;
+    box-sizing: border-box;
+    background: #f7f6f1;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+}
+
+.login-card {
+    padding: 42px 38px;
+    border: 1px solid #e8e6dc;
+    border-radius: 15px;
+    background: #fffefa;
+    box-shadow: 0 12px 35px rgba(38, 48, 38, .07);
+}
+
+/* IDENTIDADE */
+.login-card h1 {
+    margin: 0 0 9px;
+    color: #35483b;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.login-subtitle {
+    margin: 0 0 32px;
+    color: #85877e;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* FORMULÁRIO */
+.login-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-card label {
+    margin-bottom: 8px;
+    color: #485348;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.login-card input[type="email"],
+.login-card input[type="password"] {
+    width: 100%;
+    min-height: 46px;
+    margin-bottom: 21px;
+    padding: 12px 14px;
+    border: 1px solid #deded3;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #35483b;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.login-card input:hover {
+    border-color: #b9bda9;
+}
+
+.login-card input:focus {
+    outline: none;
+    border-color: #858c72;
+    box-shadow: 0 0 0 3px rgba(133, 140, 114, .14);
+}
+
+.login-card input::placeholder {
+    color: #aaa99f;
+}
+
+/* BOTÃO ENTRAR */
+.login-card .admin-button {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 5px;
+    padding: 12px 18px;
+    border: 1px solid #35483b;
+    border-radius: 7px;
+    background: #35483b;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.login-card .admin-button:hover {
+    border-color: #26382d;
+    background: #26382d;
+    transform: translateY(-1px);
+}
+
+/* VOLTAR AO SITE */
+.login-card .back-site {
+    display: block;
+    margin-top: 24px;
+    color: #77796f;
+    font-size: 13px;
+    text-align: center;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.login-card .back-site:hover {
+    color: #35483b;
+    text-decoration: underline;
+}
+
+/* MENSAGENS */
+.login-card .admin-alert {
+    margin-bottom: 19px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.login-card .admin-alert.error,
+.login-card .admin-alert.danger {
+    border-color: #ead5d0;
+    background: #f8eeeb;
+    color: #956056;
+}
+
+.login-card .admin-alert.success {
+    border-color: #d5e6d8;
+    background: #edf5ee;
+    color: #356b43;
+}
+
+.login-card .admin-alert.warning {
+    border-color: #eee1bf;
+    background: #fff8e9;
+    color: #805d17;
+}
+
+/* ACESSIBILIDADE */
+.login-card .admin-button:focus-visible,
+.login-card .back-site:focus-visible {
+    outline: 3px solid rgba(133, 140, 114, .3);
+    outline-offset: 3px;
+}
+
+/* CELULARES */
+@media (max-width: 500px) {
+    .admin-login-page {
+        min-height: auto;
+        padding: 35px 15px;
+    }
+
+    .login-card {
+        padding: 30px 23px;
+        border-radius: 12px;
+    }
+
+    .login-card h1 {
+        font-size: 28px;
+    }
+}

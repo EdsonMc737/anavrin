@@ -1,485 +1,418 @@
 
-/* ==================================================
-   SEÇÃO TERAPEUTAS - ANAVRIN
-================================================== */
+/* =========================================
+   ANAVRIN — LUXURY EDITORIAL
+   SEÇÃO DE TERAPEUTAS
+========================================= */
 
 .therapists-section {
     width: 100%;
-    padding: clamp(70px, 8vw, 110px) 6% clamp(80px, 9vw, 120px);
-    background: #f5f3ee;
+    padding: 100px 6%;
+    background: var(--massage-bg, #f8f6f1);
     box-sizing: border-box;
 }
 
-/* ==================================================
-   CABEÇALHO
-================================================== */
+/* CABEÇALHO */
 
 .therapists-header {
-    width: 100%;
-    max-width: 750px;
-    margin: 0 auto clamp(40px, 5vw, 65px);
+    max-width: 760px;
+    margin: 0 auto 55px;
     text-align: center;
 }
 
 .therapists-label {
-    display: block;
-    margin-bottom: 22px;
-    color: #ad9362;
+    display: inline-block;
+    margin-bottom: 17px;
+    color: var(--massage-gold, #b49a68);
     font-size: 10px;
-    letter-spacing: 3px;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
 }
 
 .therapists-header h2 {
-    margin: 0;
-    font-family: Georgia, serif;
-    font-size: clamp(32px, 4vw, 55px);
+    margin: 0 0 20px;
+    color: var(--massage-ink, #292820);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 4vw, 48px);
     font-weight: 400;
     line-height: 1.2;
-    color: #292720;
-}
-
-.therapists-header h2 span {
-    display: block;
-    color: #b49a68;
-    font-style: italic;
+    letter-spacing: -.8px;
 }
 
 .therapists-header p {
-    max-width: 550px;
-    margin: 22px auto 0;
-    color: #77736a;
-    font-size: clamp(13px, 1.2vw, 14px);
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--massage-text, #625e54);
+    font-size: 14px;
+    font-weight: 400;
     line-height: 1.9;
 }
 
-/* ==================================================
-   GRID DOS CARDS
-================================================== */
+/* GRADE */
 
 .therapists-grid {
-    width: 100%;
-    max-width: 1450px;
-    margin: 0 auto;
-
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: clamp(12px, 1.6vw, 22px);
+    gap: 20px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
 }
-
-/* ==================================================
-   LINK - CARD INTEIRO CLICÁVEL
-================================================== */
 
 .therapist-card-link {
     display: block;
-    width: 100%;
     min-width: 0;
-    height: 100%;
-
     color: inherit;
     text-decoration: none;
-    cursor: pointer;
-
-    -webkit-tap-highlight-color: transparent;
-}
-
-.therapist-card-link:focus-visible {
-    outline: 2px solid #858c72;
+    border-radius: 2px;
     outline-offset: 5px;
 }
 
-/* ==================================================
-   CARD
-================================================== */
+.therapist-card-link:focus-visible {
+    outline: 2px solid var(--anavrin-green, #35483b);
+}
+
+/* CARTÃO */
 
 .therapist-card {
     position: relative;
-    width: 100%;
     height: 100%;
-    min-width: 0;
-
-    background: #fff;
+    min-height: 410px;
     overflow: hidden;
-
+    background: var(--anavrin-green-dark, #26382d);
+    border: none;
+    border-radius: 2px;
+    isolation: isolate;
     transition:
-        transform .4s ease,
-        box-shadow .4s ease;
+        transform .45s ease,
+        box-shadow .45s ease;
 }
 
 .therapist-card-link:hover .therapist-card {
-    transform: translateY(-7px);
-    box-shadow: 0 18px 35px rgba(40, 35, 25, .12);
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(38, 33, 24, .16);
 }
 
-/* ==================================================
-   IMAGEM
-================================================== */
+/* FOTOGRAFIA */
 
 .therapist-image {
-    position: relative;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    aspect-ratio: 3 / 4;
+    height: 100%;
+    aspect-ratio: auto;
     overflow: hidden;
-    background: #e7e1d7;
+    background: var(--anavrin-green-dark, #26382d);
 }
 
 .therapist-image img {
     display: block;
     width: 100%;
     height: 100%;
-
     object-fit: cover;
     object-position: center;
-
-    transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+    transition: transform .9s cubic-bezier(.2, .65, .3, 1);
 }
 
 .therapist-card-link:hover .therapist-image img {
-    transform: scale(1.06);
+    transform: scale(1.045);
 }
 
-/* ==================================================
-   NÚMERO DO CARD
-================================================== */
+/* SOMBRA EDITORIAL */
+
+.therapist-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        to top,
+        rgba(27, 38, 30, .96) 0%,
+        rgba(27, 38, 30, .78) 22%,
+        rgba(27, 38, 30, .35) 48%,
+        rgba(27, 38, 30, .08) 75%,
+        rgba(27, 38, 30, .02) 100%
+    );
+    pointer-events: none;
+}
+
+/* NUMERAÇÃO */
 
 .therapist-number {
     position: absolute;
-    top: 15px;
-    left: 15px;
     z-index: 2;
-
-    color: #fff;
-    font-family: Georgia, serif;
-    font-size: 17px;
-
-    text-shadow: 0 1px 5px rgba(0, 0, 0, .4);
+    top: 18px;
+    left: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: var(--anavrin-white, #fff);
+    background: rgba(38, 56, 45, .78);
+    border: 1px solid rgba(255, 255, 255, .28);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12px;
+    font-weight: 400;
 }
 
-/* ==================================================
-   INFORMAÇÕES
-================================================== */
+/* INFORMAÇÕES SOBRE A FOTO */
 
 .therapist-info {
-    padding: clamp(15px, 1.8vw, 25px) clamp(12px, 1.3vw, 18px) 25px;
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 22px 25px;
+    color: var(--anavrin-white, #fff);
 }
+
+/* ESPECIALIDADES */
 
 .therapist-specialty {
     display: block;
+    min-height: 16px;
     margin-bottom: 12px;
-
-    color: #ad9362;
+    color: var(--massage-gold-light, #d9c294);
     font-size: 9px;
-    letter-spacing: 1.5px;
-    line-height: 1.6;
+    font-weight: 600;
+    letter-spacing: 1.7px;
+    line-height: 1.7;
+    text-transform: uppercase;
 }
+
+/* NOME */
 
 .therapist-info h3 {
-    margin: 0;
-
-    color: #292720;
-    font-family: Georgia, serif;
-    font-size: clamp(16px, 1.5vw, 21px);
+    margin: 0 0 17px;
+    color: var(--anavrin-white, #fff);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(19px, 1.7vw, 23px);
     font-weight: 400;
-    line-height: 1.3;
+    line-height: 1.25;
+    letter-spacing: .1px;
+    overflow-wrap: anywhere;
 }
 
-/* ==================================================
-   INDICAÇÃO DE ACESSO AO PERFIL
-================================================== */
+/* LINK CONHECER PERFIL */
 
 .therapist-card-action {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-
-    margin-top: 17px;
-
-    color: #8f774d;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-
-    transition:
-        color .3s ease,
-        gap .3s ease;
-}
-
-.therapist-card-action span {
-    font-size: 17px;
-    transition: transform .3s ease;
-}
-
-.therapist-card-link:hover .therapist-card-action {
-    color: #35483b;
-    gap: 16px;
-}
-
-.therapist-card-link:hover .therapist-card-action span {
-    transform: translate(3px, -3px);
-}
-
-/* ==================================================
-   BOTÃO - CONHEÇA NOSSA EQUIPE
-================================================== */
-
-.therapists-footer {
-    display: flex;
-    justify-content: center;
-    margin-top: 55px;
-}
-
-.therapist-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 25px;
-
-    padding: 17px 32px;
-
-    background: #35483b;
-    color: #fff;
-
-    text-decoration: none;
-    border: 1px solid #35483b;
-    border-radius: 3px;
-
-    font-size: 13px;
+    gap: 12px;
+    padding-top: 12px;
+    color: var(--anavrin-white, #fff);
+    border-top: 1px solid rgba(217, 194, 148, .55);
+    font-size: 10px;
     font-weight: 500;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.1px;
     text-transform: uppercase;
-
-    transition: all .35s ease;
+    transition: color .3s ease;
 }
 
-.therapist-button-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 20px;
-    font-weight: 300;
-
+.therapist-card-action::after {
+    content: "→";
+    color: var(--massage-gold-light, #d9c294);
+    font-size: 16px;
+    font-weight: 400;
     transition: transform .35s ease;
 }
 
-.therapist-button:hover {
-    background: transparent;
-    color: #35483b;
-    transform: translateY(-3px);
+.therapist-card-link:hover .therapist-card-action {
+    color: var(--massage-gold-light, #d9c294);
 }
 
-.therapist-button:hover .therapist-button-icon {
-    transform: translate(4px, -4px);
+.therapist-card-link:hover .therapist-card-action::after {
+    transform: translateX(5px);
 }
 
-/* ==================================================
-   NOTEBOOKS
-================================================== */
+/* MENSAGEM SEM TERAPEUTAS */
 
-@media (max-width: 1200px) {
-    .therapists-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        max-width: 950px;
-        gap: 20px;
-    }
+.team-empty {
+    grid-column: 1 / -1;
+    margin: 20px 0;
+    padding: 40px 20px;
+    color: var(--massage-text, #625e54);
+    background: var(--massage-bg-soft, #eee9df);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.9;
+    text-align: center;
 }
 
-/* ==================================================
-   TABLETS
-================================================== */
-
-@media (max-width: 850px) {
-    .therapists-section {
-        padding-left: 5%;
-        padding-right: 5%;
-    }
-
-    .therapists-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        max-width: 650px;
-        gap: 18px;
-    }
-
-    .therapist-info {
-        padding: 20px 15px 24px;
-    }
-
-    .therapist-info h3 {
-        font-size: 19px;
-    }
-}
-
-/* ==================================================
-   CELULARES
-================================================== */
-
-@media (max-width: 650px) {
-    .therapists-section {
-        padding: 70px 5%;
-    }
-
-    .therapists-header {
-        margin-bottom: 40px;
-    }
-
-    .therapists-label {
-        margin-bottom: 16px;
-        font-size: 9px;
-    }
-
-    .therapists-header h2 {
-        font-size: clamp(30px, 7vw, 38px);
-    }
-
-    .therapists-header p {
-        margin-top: 16px;
-        font-size: 13px;
-        line-height: 1.8;
-    }
-
-    .therapists-grid {
-        gap: 14px;
-    }
-
-    .therapist-info {
-        padding: 17px 12px 20px;
-    }
-
-    .therapist-specialty {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    .therapist-info h3 {
-        font-size: 17px;
-    }
-
-    .therapist-card-action {
-        gap: 7px;
-        margin-top: 13px;
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    .therapists-footer {
-        margin-top: 40px;
-    }
-
-    .therapist-button {
-        gap: 15px;
-        padding: 15px 20px;
-        font-size: 10px;
-    }
-}
-
-/* ==================================================
-   CELULARES PEQUENOS
-================================================== */
-
-@media (max-width: 400px) {
-    .therapists-section {
-        padding: 60px 6%;
-    }
-
-    .therapists-grid {
-        grid-template-columns: 1fr;
-        max-width: 320px;
-        gap: 22px;
-    }
-
-    .therapist-image {
-        aspect-ratio: 4 / 5;
-    }
-
-    .therapist-info {
-        padding: 22px 18px 25px;
-    }
-
-    .therapist-info h3 {
-        font-size: 20px;
-    }
-
-    .therapist-specialty {
-        font-size: 9px;
-    }
-}
-
-/* ==================================================
-   DISPOSITIVOS SEM HOVER
-================================================== */
-
-@media (hover: none) {
-    .therapist-card-link:hover .therapist-card {
-        transform: none;
-        box-shadow: none;
-    }
-
-    .therapist-card-link:hover .therapist-image img {
-        transform: none;
-    }
-}
-
-/* ==================================================
-   ACESSIBILIDADE
-================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-    .therapist-card,
-    .therapist-image img,
-    .therapist-card-action,
-    .therapist-button,
-    .therapist-button-icon {
-        transition: none;
-    }
-}
+/* BOTÃO TODOS OS TERAPEUTAS */
 
 .therapists-more {
     display: flex;
     justify-content: center;
-    align-items: center;
-    margin-top: 45px;
-    width: 100%;
+    margin-top: 50px;
 }
 
 .btn-all-therapists {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    padding: 15px 32px;
-    background: #365c50;
-    color: #fff;
-    text-decoration: none;
-    border-radius: 50px;
-    font-size: 15px;
+    gap: 16px;
+    min-height: 52px;
+    padding: 0 34px;
+    color: var(--anavrin-white, #fff);
+    background: var(--anavrin-green, #35483b);
+    border: 1px solid var(--anavrin-green, #35483b);
+    border-radius: 1px;
+    font-size: 10px;
     font-weight: 600;
-    transition: all 0.3s ease;
-}
-
-.btn-all-therapists:hover {
-    background: #27473d;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+        background .35s ease,
+        border-color .35s ease,
+        transform .35s ease;
 }
 
 .btn-all-therapists span {
-    font-size: 20px;
-    transition: transform 0.3s ease;
+    font-size: 18px;
+    font-weight: 300;
+    transition: transform .35s ease;
+}
+
+.btn-all-therapists:hover {
+    color: var(--anavrin-white, #fff);
+    background: var(--anavrin-green-dark, #26382d);
+    border-color: var(--anavrin-green-dark, #26382d);
+    transform: translateY(-2px);
 }
 
 .btn-all-therapists:hover span {
     transform: translateX(5px);
 }
 
-@media (max-width: 600px) {
-    .therapists-more {
-        margin-top: 30px;
+.btn-all-therapists:focus-visible {
+    outline: 2px solid var(--massage-gold, #b49a68);
+    outline-offset: 5px;
+}
+
+/* RESPONSIVIDADE — TABLETS */
+
+@media (max-width: 1200px) {
+    .therapists-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
     }
 
-    .btn-all-therapists {
-        width: 90%;
-        padding: 14px 20px;
-        font-size: 14px;
+    .therapist-card {
+        min-height: 390px;
+    }
+
+    .therapist-info h3 {
+        font-size: 21px;
     }
 }
 
+/* RESPONSIVIDADE — CELULARES */
+
+@media (max-width: 768px) {
+    .therapists-section {
+        padding: 75px 5%;
+    }
+
+    .therapists-header {
+        margin-bottom: 38px;
+    }
+
+    .therapists-header h2 {
+        font-size: 34px;
+    }
+
+    .therapists-header p {
+        font-size: 13px;
+    }
+
+    .therapists-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .therapist-card {
+        min-height: 350px;
+    }
+
+    .therapist-info {
+        padding: 20px 15px;
+    }
+
+    .therapist-info h3 {
+        font-size: 18px;
+    }
+
+    .therapist-specialty {
+        font-size: 8px;
+        letter-spacing: 1.2px;
+    }
+
+    .therapist-number {
+        top: 12px;
+        left: 12px;
+        width: 29px;
+        height: 29px;
+    }
+
+    .therapists-more {
+        margin-top: 38px;
+    }
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 400px) {
+    .therapists-grid {
+        grid-template-columns: 1fr;
+        max-width: 330px;
+    }
+
+    .therapist-card {
+        min-height: 430px;
+    }
+
+    .therapist-info {
+        padding: 25px 22px;
+    }
+
+    .therapist-info h3 {
+        font-size: 23px;
+    }
+
+    .therapist-specialty {
+        font-size: 9px;
+    }
+
+    .btn-all-therapists {
+        width: 100%;
+        padding: 0 16px;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    .therapist-card,
+    .therapist-image img,
+    .therapist-card-action,
+    .therapist-card-action::after,
+    .btn-all-therapists,
+    .btn-all-therapists span {
+        transition: none;
+    }
+
+    .therapist-card-link:hover .therapist-card {
+        transform: none;
+    }
+
+    .therapist-card-link:hover .therapist-image img {
+        transform: none;
+    }
+}

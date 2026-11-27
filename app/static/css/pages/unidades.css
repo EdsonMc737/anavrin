@@ -1,33 +1,44 @@
 
+/* =====================================================
+   ANAVRIN — PÁGINA DE UNIDADES
+   Identidade Luxury Editorial
+===================================================== */
+
+/* PALETA LOCAL — COMPATÍVEL COM A PALETA GLOBAL */
+
 :root {
-    --olive: #45472f;
-    --olive-dark: #303225;
-    --gold: #a18d60;
-    --beige: #eae4d8;
-    --cream: #f7f5ef;
-    --white: #ffffff;
-    --text: #454538;
+    --olive: var(--anavrin-green, #35483b);
+    --olive-dark: var(--anavrin-green-dark, #26382d);
+    --gold: var(--massage-gold, #b49a68);
+    --beige: var(--massage-bg-soft, #eee9df);
+    --cream: var(--massage-bg, #f8f6f1);
+    --white: var(--massage-white, #fffefa);
+    --text: var(--massage-ink, #292820);
+    --muted: var(--massage-text, #625e54);
+    --line: var(--anavrin-border, #deded3);
 }
 
-* {
-    margin: 0;
-    padding: 0;
+/* =====================================================
+   BASE
+===================================================== */
+
+.unidades-header,
+.unidades-hero,
+.unidades-intro,
+.unidades-section,
+.unidades-cta,
+.unidades-footer {
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
+.unidades-header *,
+.unidades-hero *,
+.unidades-intro *,
+.unidades-section *,
+.unidades-cta *,
+.unidades-footer * {
+    box-sizing: border-box;
 }
-
-body {
-    font-family: "DM Sans", sans-serif;
-    background: var(--cream);
-    color: var(--text);
-}
-
-/* =========================
-   CABEÇALHO
-========================= */
 
 .unidades-header {
     width: 100%;
@@ -60,9 +71,9 @@ body {
 .unidades-nav a {
     text-decoration: none;
     color: var(--text);
-    font-size: 12px;
-    letter-spacing: 1px;
-    transition: .3s;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    transition: color .3s ease;
 }
 
 .unidades-nav a:hover,
@@ -77,12 +88,12 @@ body {
     text-decoration: none;
     font-size: 10px;
     letter-spacing: 1.5px;
-    transition: .3s;
+    transition: all .3s ease;
 }
 
 .header-button:hover {
     background: var(--olive);
-    color: white;
+    color: var(--white);
 }
 
 .menu-toggle {
@@ -94,13 +105,13 @@ body {
     cursor: pointer;
 }
 
-/* =========================
-   BANNER
-========================= */
+/* =====================================================
+   BANNER PRINCIPAL
+===================================================== */
 
 .unidades-hero {
     position: relative;
-    min-height: 570px;
+    min-height: 590px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -116,6 +127,11 @@ body {
     background-size: cover;
     background-repeat: no-repeat;
     transform: scale(1.02);
+    transition: transform 8s ease;
+}
+
+.unidades-hero:hover .unidades-hero-background {
+    transform: scale(1.06);
 }
 
 .unidades-hero-overlay {
@@ -123,9 +139,9 @@ body {
     inset: 0;
     background: linear-gradient(
         90deg,
-        rgba(30, 32, 24, .82),
-        rgba(30, 32, 24, .45),
-        rgba(30, 32, 24, .30)
+        rgba(38, 56, 45, .88),
+        rgba(38, 56, 45, .57),
+        rgba(38, 56, 45, .30)
     );
 }
 
@@ -135,8 +151,8 @@ body {
     max-width: 850px;
     width: 90%;
     text-align: center;
-    padding: 100px 20px;
-    color: white;
+    padding: 110px 20px;
+    color: var(--white);
 }
 
 .hero-eyebrow,
@@ -146,10 +162,11 @@ body {
     font-size: 10px;
     letter-spacing: 4px;
     font-weight: 600;
+    line-height: 1.8;
 }
 
 .hero-eyebrow {
-    color: #d9c9a5;
+    color: var(--massage-gold-light, #d9c294);
     margin-bottom: 25px;
 }
 
@@ -158,19 +175,19 @@ body {
     font-size: clamp(48px, 7vw, 82px);
     line-height: 1.05;
     font-weight: 400;
-    margin-bottom: 25px;
+    margin: 0 0 25px;
 }
 
 .unidades-hero h1 em {
     display: block;
-    color: #d6c39a;
+    color: var(--massage-gold-light, #d9c294);
     font-weight: 400;
 }
 
 .unidades-hero-content p {
     max-width: 600px;
     margin: 0 auto 35px;
-    color: rgba(255,255,255,.85);
+    color: rgba(255, 255, 255, .86);
     font-size: 14px;
     line-height: 2;
 }
@@ -178,19 +195,21 @@ body {
 .hero-button {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 20px;
     padding: 17px 28px;
-    border: 1px solid #c6b387;
-    color: white;
+    border: 1px solid var(--massage-gold-light, #d9c294);
+    color: var(--white);
     text-decoration: none;
     font-size: 10px;
     letter-spacing: 2px;
-    transition: .3s;
+    transition: all .3s ease;
 }
 
 .hero-button:hover {
     background: var(--gold);
     border-color: var(--gold);
+    color: var(--white);
 }
 
 .hero-button span {
@@ -203,19 +222,19 @@ body {
     bottom: 25px;
     width: 100%;
     text-align: center;
-    color: #d6c39a;
+    color: var(--massage-gold-light, #d9c294);
     font-size: 9px;
     letter-spacing: 3px;
 }
 
-/* =========================
+/* =====================================================
    INTRODUÇÃO
-========================= */
+===================================================== */
 
 .unidades-intro {
     max-width: 750px;
     margin: auto;
-    padding: 110px 25px 80px;
+    padding: 110px 25px 85px;
     text-align: center;
 }
 
@@ -224,6 +243,7 @@ body {
 .unidades-cta h2 {
     font-family: "Cormorant Garamond", serif;
     font-size: clamp(40px, 5vw, 58px);
+    line-height: 1.12;
     font-weight: 400;
     color: var(--olive);
     margin: 20px 0;
@@ -233,30 +253,33 @@ body {
 .section-heading h2 em,
 .unidades-cta h2 em {
     color: var(--gold);
+    font-weight: 400;
 }
 
 .unidades-intro p {
     max-width: 620px;
     margin: auto;
-    color: #77766b;
+    color: var(--muted);
     font-size: 14px;
     line-height: 2;
 }
 
-/* =========================
-   SEÇÃO UNIDADES
-========================= */
+/* =====================================================
+   SEÇÃO DE UNIDADES
+===================================================== */
 
 .unidades-section {
-    padding: 50px 7% 120px;
+    padding: 55px 7% 120px;
+    background: var(--cream);
 }
 
 .section-heading {
     max-width: 1250px;
-    margin: 0 auto 45px;
+    margin: 0 auto 48px;
     display: flex;
     align-items: end;
     justify-content: space-between;
+    gap: 25px;
 }
 
 .section-heading h2 {
@@ -279,14 +302,16 @@ body {
 }
 
 .unidade-card {
-    background: white;
+    min-width: 0;
+    background: var(--white);
     overflow: hidden;
-    transition: transform .35s, box-shadow .35s;
+    border: 1px solid rgba(180, 154, 104, .13);
+    transition: transform .35s ease, box-shadow .35s ease;
 }
 
 .unidade-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 18px 45px rgba(40, 40, 25, .09);
+    box-shadow: 0 22px 55px rgba(38, 33, 24, .10);
 }
 
 /* IMAGENS */
@@ -298,12 +323,24 @@ body {
     background: var(--beige);
 }
 
+.unidade-image::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(38, 33, 24, .20)
+    );
+    pointer-events: none;
+}
+
 .unidade-image img {
     width: 100%;
     height: 100%;
     display: block;
     object-fit: cover;
-    transition: transform .6s;
+    transition: transform .7s ease;
 }
 
 .unidade-card:hover .unidade-image img {
@@ -312,6 +349,7 @@ body {
 
 .unidade-number {
     position: absolute;
+    z-index: 1;
     top: 20px;
     left: 20px;
     width: 43px;
@@ -319,7 +357,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255,255,255,.92);
+    background: rgba(255, 254, 250, .94);
     color: var(--olive);
     font-family: "Cormorant Garamond", serif;
     font-size: 22px;
@@ -341,6 +379,7 @@ body {
 .unidade-info h3 {
     font-family: "Cormorant Garamond", serif;
     font-size: 35px;
+    line-height: 1.2;
     font-weight: 400;
     color: var(--olive);
     margin: 12px 0;
@@ -348,12 +387,13 @@ body {
 
 .unidade-info h3 em {
     color: var(--gold);
+    font-weight: 400;
 }
 
 .unidade-description {
     font-size: 13px;
     line-height: 1.9;
-    color: #77766b;
+    color: var(--muted);
     margin-bottom: 25px;
 }
 
@@ -362,14 +402,15 @@ body {
     display: flex;
     align-items: flex-start;
     gap: 15px;
-    padding: 16px 0;
-    border-top: 1px solid #eeeae2;
+    padding: 17px 0;
+    border-top: 1px solid var(--line);
 }
 
 .info-icon {
     color: var(--gold);
     font-size: 23px;
     min-width: 20px;
+    line-height: 1.2;
 }
 
 .unidade-address strong,
@@ -378,13 +419,15 @@ body {
     color: var(--olive);
     font-size: 11px;
     margin-bottom: 6px;
+    letter-spacing: .3px;
 }
 
 .unidade-address p,
 .unidade-hours p {
-    color: #88877d;
+    color: var(--muted);
     font-size: 12px;
-    line-height: 1.6;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
 }
 
 /* BOTÕES */
@@ -405,12 +448,13 @@ body {
     text-decoration: none;
     font-size: 9px;
     letter-spacing: 1.5px;
-    transition: .3s;
+    transition: all .3s ease;
+    text-align: center;
 }
 
 .unit-button-primary {
     background: var(--olive);
-    color: white;
+    color: var(--white);
     border: 1px solid var(--olive);
     flex: 1;
 }
@@ -418,23 +462,25 @@ body {
 .unit-button-primary:hover {
     background: var(--gold);
     border-color: var(--gold);
+    color: var(--white);
 }
 
 .unit-button-secondary {
-    border: 1px solid #d8d2c6;
+    border: 1px solid var(--line);
     color: var(--olive);
 }
 
 .unit-button-secondary:hover {
     background: var(--beige);
+    border-color: var(--gold);
 }
 
-/* =========================
+/* =====================================================
    CHAMADA FINAL
-========================= */
+===================================================== */
 
 .unidades-cta {
-    padding: 100px 25px;
+    padding: 105px 25px;
     background: var(--beige);
     text-align: center;
 }
@@ -446,7 +492,7 @@ body {
 .unidades-cta p {
     max-width: 550px;
     margin: 0 auto 30px;
-    color: #77766b;
+    color: var(--muted);
     font-size: 13px;
     line-height: 2;
 }
@@ -455,48 +501,62 @@ body {
     display: inline-block;
     padding: 17px 30px;
     background: var(--olive);
-    color: white;
+    color: var(--white);
     text-decoration: none;
     font-size: 10px;
     letter-spacing: 2px;
-    transition: .3s;
+    transition: all .3s ease;
 }
 
 .cta-button:hover {
     background: var(--gold);
+    color: var(--white);
 }
 
-/* =========================
-   RODAPÉ
-========================= */
+/* =====================================================
+   RODAPÉ DA PÁGINA
+===================================================== */
 
 .unidades-footer {
     padding: 55px 20px;
     background: var(--olive-dark);
     text-align: center;
-    color: white;
+    color: var(--white);
 }
 
 .footer-logo {
-    color: #e4d8bd;
+    color: var(--massage-gold-light, #d9c294);
 }
 
 .unidades-footer p {
     margin: 12px 0 25px;
-    color: #c8c3b5;
+    color: var(--anavrin-sand, #eae7dc);
     font-family: "Cormorant Garamond", serif;
     font-size: 19px;
 }
 
 .unidades-footer span {
-    color: #aaa995;
+    color: var(--massage-muted, #898274);
     font-size: 9px;
     letter-spacing: 2px;
 }
 
-/* =========================
-   RESPONSIVIDADE
-========================= */
+/* =====================================================
+   ACESSIBILIDADE
+===================================================== */
+
+.unidades-header a:focus-visible,
+.unidades-header button:focus-visible,
+.unidades-hero a:focus-visible,
+.unidades-section a:focus-visible,
+.unidades-cta a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* =====================================================
+   RESPONSIVIDADE — TABLETS
+===================================================== */
 
 @media (max-width: 1000px) {
     .unidades-header {
@@ -518,7 +578,15 @@ body {
     .unidade-info {
         padding: 25px;
     }
+
+    .unidade-info h3 {
+        font-size: 32px;
+    }
 }
+
+/* =====================================================
+   RESPONSIVIDADE — CELULARES
+===================================================== */
 
 @media (max-width: 768px) {
     .unidades-header {
@@ -540,7 +608,7 @@ body {
         flex-direction: column;
         align-items: flex-start;
         gap: 22px;
-        box-shadow: 0 12px 20px rgba(0,0,0,.07);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, .07);
     }
 
     .unidades-nav.open {
@@ -552,11 +620,11 @@ body {
     }
 
     .unidades-hero-overlay {
-        background: rgba(30,32,24,.65);
+        background: rgba(38, 56, 45, .68);
     }
 
     .unidades-hero-content {
-        padding: 80px 20px;
+        padding: 85px 20px;
     }
 
     .hero-eyebrow {
@@ -565,11 +633,11 @@ body {
     }
 
     .unidades-intro {
-        padding: 80px 25px 55px;
+        padding: 80px 25px 60px;
     }
 
     .unidades-section {
-        padding: 40px 5% 80px;
+        padding: 45px 5% 85px;
     }
 
     .section-heading {
@@ -588,7 +656,7 @@ body {
     }
 
     .unidade-image {
-        height: 280px;
+        height: 300px;
     }
 
     .unidades-cta {
@@ -633,5 +701,26 @@ body {
     .hero-caption {
         font-size: 8px;
         letter-spacing: 2px;
+    }
+}
+
+/* =====================================================
+   MOVIMENTO REDUZIDO
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .unidades-hero-background,
+    .unidade-card,
+    .unidade-image img,
+    .unidades-nav a,
+    .unit-button,
+    .hero-button,
+    .cta-button {
+        transition: none;
+    }
+
+    .unidades-hero:hover .unidades-hero-background,
+    .unidade-card:hover .unidade-image img {
+        transform: none;
     }
 }

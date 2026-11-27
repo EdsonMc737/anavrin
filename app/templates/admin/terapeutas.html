@@ -1,23 +1,7 @@
 
 {% extends 'base_admin.html' %}
 
-{% block admin_header %}
-    <div class="admin-user">
-        <span>Olá, {{ admin_nome }}</span>
-
-        <form method="POST" action="{{ url_for('admin.logout') }}">
-            <input
-                type="hidden"
-                name="csrf_token"
-                value="{{ csrf_token }}"
-            >
-
-            <button type="submit" class="logout-button">
-                Sair
-            </button>
-        </form>
-    </div>
-{% endblock %}
+{% block title %}Gerenciar terapeutas | Anavrin{% endblock %}
 
 
 {% block content %}
@@ -26,10 +10,17 @@
 
         <div>
             <h2>Terapeutas</h2>
-            <p>Ative, desative ou arquive profissionais.</p>
+            <p>Ative, desative, edite ou arquive profissionais.</p>
         </div>
 
         <div class="therapist-actions">
+
+            <a
+                href="{{ url_for('admin.adicionar_terapeuta') }}"
+                class="secondary-button"
+            >
+                + Adicionar terapeuta
+            </a>
 
             <a
                 href="{{ url_for('admin.dashboard') }}"
@@ -49,7 +40,6 @@
 
     </div>
 
-
     {% with mensagens = get_flashed_messages(with_categories=true) %}
         {% if mensagens %}
             {% for categoria, mensagem in mensagens %}
@@ -59,7 +49,6 @@
             {% endfor %}
         {% endif %}
     {% endwith %}
-
 
     <section class="therapists-list">
 
@@ -97,11 +86,20 @@
 
                 </div>
 
-
                 <div class="therapist-actions">
 
-                    <!-- ATIVAR / DESATIVAR -->
+                    <!-- EDITAR -->
+                    <a
+                        href="{{ url_for(
+                            'admin.editar_terapeuta',
+                            terapeuta_id=terapeuta.id
+                        ) }}"
+                        class="secondary-button"
+                    >
+                        Editar
+                    </a>
 
+                    <!-- ATIVAR / DESATIVAR -->
                     <form
                         method="POST"
                         action="{{ url_for(
@@ -109,7 +107,6 @@
                             terapeuta_id=terapeuta.id
                         ) }}"
                     >
-
                         <input
                             type="hidden"
                             name="csrf_token"
@@ -122,12 +119,9 @@
                         >
                             {{ 'Desativar' if terapeuta.get('ativo', true) else 'Ativar' }}
                         </button>
-
                     </form>
 
-
                     <!-- ARQUIVAR -->
-
                     <form
                         method="POST"
                         action="{{ url_for(
@@ -136,7 +130,6 @@
                         ) }}"
                         onsubmit="return confirm('Deseja realmente arquivar esta terapeuta? Ela será retirada do cadastro público.');"
                     >
-
                         <input
                             type="hidden"
                             name="csrf_token"
@@ -149,7 +142,29 @@
                         >
                             Arquivar
                         </button>
+                    </form>
 
+                    <!-- EXCLUIR DEFINITIVAMENTE -->
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'admin.excluir_terapeuta',
+                            terapeuta_id=terapeuta.id
+                        ) }}"
+                        onsubmit="return confirm('ATENÇÃO! Esta ação é IRREVERSÍVEL. O cadastro, os ensaios e as fotografias exclusivas desta terapeuta serão excluídos definitivamente. Deseja continuar?');"
+                    >
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token }}"
+                        >
+
+                        <button
+                            type="submit"
+                            class="danger-button"
+                        >
+                            Excluir definitivamente
+                        </button>
                     </form>
 
                 </div>

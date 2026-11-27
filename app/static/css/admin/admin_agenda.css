@@ -1,0 +1,300 @@
+/* =========================================
+   ANAVRIN - AGENDA ADMINISTRATIVA
+========================================= */
+
+/* BARRA DE FERRAMENTAS */
+
+.agenda-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 100%;
+    margin: 25px 0;
+    padding: 18px 22px;
+    background: var(--anavrin-white, #ffffff);
+    border: 1px solid var(--anavrin-border, #deded3);
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+/* FILTRO DE TERAPEUTA */
+
+.agenda-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.agenda-filters label {
+    color: var(--anavrin-green, #35483b);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#filtro-terapeuta {
+    min-width: 230px;
+    height: 43px;
+    padding: 0 38px 0 13px;
+    border: 1px solid var(--anavrin-border, #deded3);
+    border-radius: 6px;
+    background-color: var(--massage-white, #fffefa);
+    color: var(--anavrin-green, #35483b);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+#filtro-terapeuta:focus-visible {
+    outline: 2px solid var(--anavrin-olive, #858c72);
+    outline-offset: 2px;
+    border-color: var(--anavrin-olive, #858c72);
+    box-shadow: 0 0 0 3px rgba(133, 140, 114, .15);
+}
+
+/* BOTÕES MÊS, SEMANA E DIA */
+
+.agenda-views {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px;
+    background: var(--massage-bg-soft, #eee9df);
+    border: 1px solid var(--anavrin-border, #deded3);
+    border-radius: 7px;
+}
+
+.agenda-view {
+    min-width: 76px;
+    height: 37px;
+    padding: 0 15px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--anavrin-green, #35483b);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.agenda-view:hover {
+    background: var(--anavrin-sand, #eae7dc);
+    color: var(--anavrin-green-dark, #26382d);
+}
+
+.agenda-view:focus-visible {
+    outline: 2px solid var(--anavrin-olive, #858c72);
+    outline-offset: 2px;
+}
+
+/* BOTÃO ATIVO */
+
+.agenda-view.active {
+    background: var(--anavrin-green, #35483b);
+    border-color: var(--anavrin-green, #35483b);
+    color: var(--anavrin-white, #ffffff);
+    box-shadow: 0 2px 5px rgba(38, 56, 45, .15);
+}
+
+.agenda-view.active:hover {
+    background: var(--anavrin-green-dark, #26382d);
+    color: var(--anavrin-white, #ffffff);
+}
+
+/* BOTÃO NOVO AGENDAMENTO */
+
+.agenda-toolbar .admin-button {
+    min-height: 42px;
+    padding: 0 20px;
+    border: 1px solid var(--anavrin-green, #35483b);
+    border-radius: 6px;
+    background: var(--anavrin-green, #35483b);
+    color: var(--anavrin-white, #ffffff);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.agenda-toolbar .admin-button:hover {
+    background: var(--anavrin-green-dark, #26382d);
+    border-color: var(--anavrin-green-dark, #26382d);
+}
+
+.agenda-toolbar .admin-button:focus-visible {
+    outline: 2px solid var(--anavrin-olive, #858c72);
+    outline-offset: 3px;
+}
+
+/* ÁREA DO CALENDÁRIO */
+
+.agenda-calendar {
+    width: 100%;
+    margin-top: 20px;
+    padding: 22px;
+    border: 1px solid var(--anavrin-border, #deded3);
+    border-radius: 10px;
+    background: var(--anavrin-white, #ffffff);
+    box-sizing: border-box;
+}
+
+/* CABEÇALHO E NAVEGAÇÃO */
+
+.agenda-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--anavrin-border, #deded3);
+}
+
+.agenda-calendar-header h3 {
+    margin: 0;
+    color: var(--anavrin-green, #35483b);
+    font-size: 20px;
+    font-weight: 650;
+    text-align: center;
+    text-transform: capitalize;
+}
+
+#agenda-anterior,
+#agenda-proximo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--anavrin-border, #deded3);
+    border-radius: 6px;
+    background: var(--anavrin-cream, #f7f6f1);
+    color: var(--anavrin-green, #35483b);
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+#agenda-anterior:hover,
+#agenda-proximo:hover {
+    background: var(--anavrin-green, #35483b);
+    border-color: var(--anavrin-green, #35483b);
+    color: var(--anavrin-white, #ffffff);
+}
+
+#agenda-anterior:focus-visible,
+#agenda-proximo:focus-visible {
+    outline: 2px solid var(--anavrin-olive, #858c72);
+    outline-offset: 3px;
+}
+
+/* FULLCALENDAR */
+
+#agenda-calendario {
+    width: 100%;
+    min-height: 400px;
+}
+
+#agenda-calendario .fc {
+    font-family: inherit;
+    color: var(--massage-ink, #292820);
+}
+
+#agenda-calendario .fc-col-header-cell {
+    padding: 11px 5px;
+    background: var(--anavrin-sand, #eae7dc);
+}
+
+#agenda-calendario .fc-col-header-cell-cushion {
+    color: var(--anavrin-green, #35483b);
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+#agenda-calendario .fc-daygrid-day-number {
+    padding: 9px;
+    color: var(--anavrin-green, #35483b);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+#agenda-calendario .fc-day-today {
+    background: var(--anavrin-cream, #f7f6f1) !important;
+}
+
+#agenda-calendario .fc-scrollgrid,
+#agenda-calendario .fc-scrollgrid td,
+#agenda-calendario .fc-scrollgrid th {
+    border-color: var(--anavrin-border, #deded3);
+}
+
+#agenda-calendario .fc-event {
+    padding: 3px 5px;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 800px) {
+    .agenda-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .agenda-filters {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    #filtro-terapeuta {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .agenda-views {
+        justify-content: center;
+    }
+
+    .agenda-view {
+        flex: 1;
+    }
+
+    .agenda-toolbar .admin-button {
+        width: 100%;
+    }
+
+    .agenda-calendar {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .agenda-toolbar {
+        padding: 14px;
+    }
+
+    .agenda-view {
+        min-width: 0;
+        padding: 0 9px;
+        font-size: 12px;
+    }
+
+    .agenda-calendar-header h3 {
+        font-size: 16px;
+    }
+
+    #agenda-calendario {
+        min-height: 350px;
+    }
+}

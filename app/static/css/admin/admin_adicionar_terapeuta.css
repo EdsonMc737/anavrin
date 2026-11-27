@@ -1,0 +1,270 @@
+s
+/* =========================================
+   ANAVRIN - CADASTRO DE TERAPEUTAS
+   Visual elegante e responsivo
+========================================= */
+
+/* FORMULÁRIO */
+.admin-page .therapist-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* SEÇÕES */
+.admin-page .form-section {
+    padding: 28px;
+    border: 1px solid #e8e6dc;
+    border-radius: 12px;
+    background: #fffefa;
+    box-shadow: 0 3px 12px rgba(38, 48, 38, .035);
+}
+
+.admin-page .form-section h3 {
+    margin: 0 0 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #eeece5;
+    color: #35483b;
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -.2px;
+}
+
+/* DESCRIÇÃO */
+.admin-page .form-description {
+    margin: 0 0 22px;
+    color: #85877e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* GRADE */
+.admin-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* CAMPOS */
+.admin-page .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.admin-page .form-field label {
+    color: #485348;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.admin-page .form-field input,
+.admin-page .form-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid #deded3;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #35483b;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.admin-page .form-field input:hover,
+.admin-page .form-field select:hover {
+    border-color: #b9bda9;
+}
+
+.admin-page .form-field input:focus,
+.admin-page .form-field select:focus {
+    outline: none;
+    border-color: #858c72;
+    box-shadow: 0 0 0 3px rgba(133, 140, 114, .14);
+}
+
+.admin-page .form-field input::placeholder {
+    color: #aaa99f;
+}
+
+.admin-page .form-field small {
+    color: #898b80;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* CAIXAS DE SELEÇÃO */
+.admin-page .form-checkboxes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.admin-page .form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #e8e6dc;
+    border-radius: 7px;
+    background: #faf9f5;
+    color: #536052;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.admin-page .form-checkbox:hover {
+    border-color: #c7cbb9;
+    background: #f3f3ec;
+}
+
+.admin-page .form-checkbox input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #35483b;
+    cursor: pointer;
+}
+
+/* AÇÕES */
+.admin-page .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 5px;
+}
+
+.admin-page .admin-submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 25px;
+    border: 1px solid #35483b;
+    border-radius: 7px;
+    background: #35483b;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.admin-page .admin-submit-button:hover {
+    border-color: #26382d;
+    background: #26382d;
+    transform: translateY(-1px);
+}
+
+/* BOTÃO SECUNDÁRIO, CASO EXISTA */
+.admin-page .form-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid #deded3;
+    border-radius: 7px;
+    background: #f7f6f1;
+    color: #536052;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .2s ease;
+}
+
+.admin-page .form-actions a:hover {
+    border-color: #858c72;
+    background: #eae7dc;
+}
+
+/* ACESSIBILIDADE */
+.admin-page .form-actions button:focus-visible,
+.admin-page .form-actions a:focus-visible,
+.admin-page .form-checkbox input:focus-visible {
+    outline: 3px solid rgba(133, 140, 114, .3);
+    outline-offset: 3px;
+}
+/* =========================================
+   FOTOGRAFIA ATUAL - TELA DE EDIÇÃO
+========================================= */
+
+.admin-page .current-photo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 5px 0 12px;
+}
+
+.admin-page .current-photo p {
+    margin: 0;
+    color: #85877e;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-page .edit-current-photo {
+    display: block;
+    width: 150px;
+    height: 180px;
+    object-fit: cover;
+    border: 3px solid #eae7dc;
+    border-radius: 10px;
+    background: #f7f6f1;
+    box-shadow: 0 4px 12px rgba(38, 48, 38, .08);
+}
+
+@media (max-width: 600px) {
+    .admin-page .edit-current-photo {
+        width: 130px;
+        height: 155px;
+    }
+}
+
+/* TABLETS */
+@media (max-width: 800px) {
+    .admin-page .form-section {
+        padding: 23px;
+    }
+
+    .admin-page .form-grid {
+        gap: 18px;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    .admin-page .form-grid,
+    .admin-page .form-checkboxes {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-page .form-section {
+        padding: 19px;
+    }
+
+    .admin-page .form-section h3 {
+        font-size: 16px;
+    }
+
+    .admin-page .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .admin-page .form-actions a,
+    .admin-page .form-actions button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

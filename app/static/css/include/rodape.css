@@ -1,21 +1,26 @@
 
-/* ==============================
-   FOOTER ANAVRIN
-============================== */
+/* =========================================
+   ANAVRIN — LUXURY EDITORIAL
+   RODAPÉ
+========================================= */
 
 .footer {
-    background: #eee9df;
-    color: #1a1a1a;
-    padding: 85px 7% 0;
-    border-top: 1px solid rgba(201, 169, 110, 0.35);
+    width: 100%;
+    padding: 80px 7% 0;
+    box-sizing: border-box;
+    color: var(--massage-white, #fffefa);
+    background: var(--anavrin-green-dark, #26382d);
+    border-top: 1px solid rgba(217, 194, 148, .35);
 }
 
+/* CONTAINER PRINCIPAL */
+
 .footer-container {
-    max-width: 1400px;
-    margin: 0 auto;
     display: grid;
     grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-    gap: 55px;
+    gap: 48px;
+    max-width: 1400px;
+    margin: 0 auto;
     padding-bottom: 65px;
 }
 
@@ -24,30 +29,36 @@
 .footer-logo {
     display: inline-flex;
     flex-direction: column;
-    text-decoration: none;
-    color: #1a1a1a;
-    font-family: Georgia, serif;
+    color: var(--massage-white, #fffefa);
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 32px;
+    font-weight: 400;
     letter-spacing: 5px;
-    font-weight: 500;
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.footer-logo:hover {
+    color: var(--massage-gold-light, #d9c294);
 }
 
 .footer-logo span {
+    margin-top: 8px;
+    color: var(--massage-gold-light, #d9c294);
     font-family: Arial, sans-serif;
     font-size: 9px;
-    letter-spacing: 4px;
-    margin-top: 7px;
-    color: #9a8055;
+    font-weight: 500;
+    letter-spacing: 3.5px;
 }
 
 /* DESCRIÇÃO */
 
 .footer-brand > p {
     max-width: 340px;
-    margin: 28px 0;
-    color: #777166;
-    font-size: 14px;
-    line-height: 1.9;
+    margin: 27px 0;
+    color: rgba(255, 254, 250, .68);
+    font-size: 13px;
+    line-height: 1.95;
 }
 
 /* REDES SOCIAIS */
@@ -55,64 +66,77 @@
 .footer-social {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
     flex-wrap: wrap;
 }
 
 .footer-social a {
-    width: 40px;
-    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
-
-    border: 1px solid rgba(201, 169, 110, 0.65);
+    width: 38px;
+    height: 38px;
+    box-sizing: border-box;
+    color: var(--massage-gold-light, #d9c294);
+    background: transparent;
+    border: 1px solid rgba(217, 194, 148, .42);
     border-radius: 50%;
-
-    color: #9a8055;
-    font-size: 15px;
+    font-size: 14px;
     text-decoration: none;
-
-    transition: all 0.3s ease;
+    transition:
+        background .3s ease,
+        color .3s ease,
+        border-color .3s ease,
+        transform .3s ease;
 }
 
 .footer-social a:hover {
-    background: #c9a96e;
-    color: #fff;
-    border-color: #c9a96e;
-    transform: translateY(-4px);
+    color: var(--anavrin-green-dark, #26382d);
+    background: var(--massage-gold-light, #d9c294);
+    border-color: var(--massage-gold-light, #d9c294);
+    transform: translateY(-3px);
+}
+
+.footer-social a:focus-visible {
+    outline: 2px solid var(--massage-gold-light, #d9c294);
+    outline-offset: 4px;
 }
 
 /* COLUNAS */
 
 .footer-column h3 {
-    color: #9a8055;
-    font-family: Georgia, serif;
+    margin: 5px 0 27px;
+    color: var(--massage-gold-light, #d9c294);
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 19px;
     font-weight: 400;
-    margin-bottom: 28px;
+    line-height: 1.4;
 }
 
 .footer-column ul {
-    list-style: none;
-    padding: 0;
     margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .footer-column li {
-    margin-bottom: 16px;
+    margin-bottom: 15px;
 }
 
 .footer-column li a {
-    color: #777166;
+    display: inline-block;
+    color: rgba(255, 254, 250, .7);
+    font-size: 13px;
+    line-height: 1.6;
     text-decoration: none;
-    font-size: 14px;
-    transition: all 0.3s ease;
+    transition:
+        color .3s ease,
+        transform .3s ease;
 }
 
 .footer-column li a:hover {
-    color: #9a8055;
-    padding-left: 5px;
+    color: var(--massage-gold-light, #d9c294);
+    transform: translateX(4px);
 }
 
 /* CONTATO */
@@ -121,85 +145,98 @@
     display: flex;
     align-items: flex-start;
     gap: 13px;
-    margin-bottom: 20px;
-
-    color: #777166;
-    font-size: 14px;
-    line-height: 1.6;
+    margin: 0 0 19px;
+    color: rgba(255, 254, 250, .7);
+    font-size: 13px;
+    line-height: 1.7;
 }
 
 .footer-contact p i {
-    color: #c9a96e;
-    font-size: 15px;
+    flex-shrink: 0;
     margin-top: 3px;
+    color: var(--massage-gold-light, #d9c294);
+    font-size: 14px;
 }
+
+.footer-contact p span {
+    overflow-wrap: anywhere;
+}
+
+/* LINK DE AGENDAMENTO */
 
 .footer-appointment {
     display: inline-flex;
     align-items: center;
-    gap: 15px;
-
+    gap: 13px;
     margin-top: 12px;
     padding-bottom: 8px;
-
-    border-bottom: 1px solid #c9a96e;
-
-    color: #9a8055;
+    color: var(--massage-gold-light, #d9c294);
+    border-bottom: 1px solid rgba(217, 194, 148, .6);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .5px;
     text-decoration: none;
-    font-size: 13px;
-    letter-spacing: 0.5px;
-
-    transition: gap 0.3s ease;
+    transition:
+        color .3s ease,
+        gap .3s ease;
 }
 
 .footer-appointment:hover {
-    gap: 23px;
-    color: #1a1a1a;
+    gap: 20px;
+    color: var(--massage-white, #fffefa);
+}
+
+.footer-appointment span {
+    font-size: 17px;
 }
 
 /* RODAPÉ INFERIOR */
 
 .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
     max-width: 1400px;
     margin: 0 auto;
-    padding: 25px 0;
-
-    border-top: 1px solid rgba(201, 169, 110, 0.4);
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
+    padding: 24px 0;
+    border-top: 1px solid rgba(217, 194, 148, .25);
 }
 
 .footer-bottom p,
 .footer-bottom-links a {
-    color: #898174;
-    font-size: 12px;
+    margin: 0;
+    color: rgba(255, 254, 250, .52);
+    font-size: 11px;
+    line-height: 1.7;
     text-decoration: none;
 }
 
 .footer-bottom-links {
     display: flex;
+    align-items: center;
     gap: 25px;
+    flex-wrap: wrap;
 }
 
 .footer-bottom-links a {
-    transition: color 0.3s ease;
+    transition: color .3s ease;
 }
 
 .footer-bottom-links a:hover {
-    color: #9a8055;
+    color: var(--massage-gold-light, #d9c294);
 }
 
-/* RESPONSIVIDADE */
+/* NOTEBOOKS */
 
 @media (max-width: 1100px) {
     .footer-container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 50px 40px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 45px 40px;
     }
 }
+
+/* CELULARES */
 
 @media (max-width: 650px) {
     .footer {
@@ -208,7 +245,7 @@
 
     .footer-container {
         grid-template-columns: 1fr;
-        gap: 42px;
+        gap: 38px;
         padding-bottom: 45px;
     }
 
@@ -223,19 +260,20 @@
     .footer-bottom {
         flex-direction: column;
         align-items: flex-start;
-        gap: 15px;
+        gap: 13px;
         padding: 22px 0;
     }
 
     .footer-bottom-links {
-        flex-wrap: wrap;
-        gap: 15px;
+        gap: 15px 22px;
     }
 }
 
+/* CELULARES PEQUENOS */
+
 @media (max-width: 380px) {
     .footer-logo {
-        font-size: 27px;
+        font-size: 28px;
     }
 
     .footer-social {
@@ -245,5 +283,22 @@
     .footer-social a {
         width: 36px;
         height: 36px;
+    }
+
+    .footer-bottom p,
+    .footer-bottom-links a {
+        font-size: 10px;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-logo,
+    .footer-social a,
+    .footer-column li a,
+    .footer-appointment,
+    .footer-bottom-links a {
+        transition: none;
     }
 }

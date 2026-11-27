@@ -1,0 +1,178 @@
+
+/* =========================================
+   ANAVRIN - MENU ADMINISTRATIVO
+   Visual moderno e sofisticado
+========================================= */
+
+.admin-header {
+    width: 100%;
+    padding: 0 5%;
+    background: #35483b;
+    color: #ffffff;
+    box-sizing: border-box;
+}
+
+/* Identidade da marca */
+.admin-header > div:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 90px;
+    padding: 0;
+}
+
+.admin-header h1 {
+    margin: 0;
+    color: #ffffff;
+    font-family: var(--font-primary, Arial, sans-serif);
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.admin-header > div:first-child span {
+    display: block;
+    margin-top: 5px;
+    color: #d9c294;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+/* Navegação */
+.admin-header .admin-navigation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 62px;
+    padding: 0;
+    border-top: 1px solid rgba(255, 255, 255, .13);
+}
+
+/* Links do menu */
+.admin-header .admin-navigation a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 62px;
+    padding: 0 18px;
+    color: #f4f5f1;
+    background: transparent;
+    font-family: var(--font-primary, Arial, sans-serif);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+/* Detalhe inferior dos links */
+.admin-header .admin-navigation a::after {
+    content: "";
+    position: absolute;
+    right: 18px;
+    bottom: 0;
+    left: 18px;
+    height: 2px;
+    background: #d9c294;
+    transform: scaleX(0);
+    transition: transform .2s ease;
+}
+
+.admin-header .admin-navigation a:hover {
+    color: #d9c294;
+}
+
+.admin-header .admin-navigation a:hover::after {
+    transform: scaleX(1);
+}
+
+/* Formulário de saída */
+.admin-header .admin-navigation form {
+    margin: 0 0 0 auto;
+}
+
+/* Botão sair */
+.admin-header .logout-button {
+    min-height: 38px;
+    padding: 0 22px;
+    border: 1px solid rgba(217, 194, 148, .65);
+    border-radius: 5px;
+    background: transparent;
+    color: #e8d8b5;
+    font-family: var(--font-primary, Arial, sans-serif);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.admin-header .logout-button:hover {
+    background: #d9c294;
+    border-color: #d9c294;
+    color: #26382d;
+}
+
+/* Foco acessível */
+.admin-header .admin-navigation a:focus-visible,
+.admin-header .logout-button:focus-visible {
+    outline: 2px solid #d9c294;
+    outline-offset: 3px;
+}
+
+/* Área adicional do cabeçalho */
+.admin-header .admin-user {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    color: #ffffff;
+}
+
+/* Responsividade */
+@media (max-width: 700px) {
+    .admin-header {
+        padding: 0 4%;
+    }
+
+    .admin-header > div:first-child {
+        min-height: 78px;
+    }
+
+    .admin-header h1 {
+        font-size: 23px;
+    }
+
+    .admin-header .admin-navigation {
+        flex-wrap: wrap;
+        gap: 0;
+        padding: 8px 0;
+    }
+
+    .admin-header .admin-navigation a {
+        min-height: 43px;
+        flex: 1 1 40%;
+        justify-content: center;
+        padding: 0 8px;
+        font-size: 12px;
+    }
+
+    .admin-header .admin-navigation a::after {
+        right: 15px;
+        left: 15px;
+    }
+
+    .admin-header .admin-navigation form {
+        flex: 1 1 100%;
+        margin: 8px 0 2px;
+    }
+
+    .admin-header .logout-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .admin-header .admin-navigation a {
+        flex-basis: 50%;
+    }
+}

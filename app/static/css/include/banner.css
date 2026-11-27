@@ -1,25 +1,25 @@
 
-/* =====================================
-   HERO SECTION
-===================================== */
+/* ==================================================
+   ANAVRIN — HERO PRINCIPAL
+   Luxury Editorial
+================================================== */
 
 .hero {
     position: relative;
-    width: 100%;
-    min-height: 680px;
-    min-height: min(680px, calc(100svh - 90px));
-    height: calc(100vh - 90px);
-
     display: flex;
     align-items: center;
     justify-content: center;
-
+    width: 100%;
+    min-height: 680px;
+    min-height: min(760px, calc(100svh - 90px));
+    height: calc(100vh - 90px);
+    overflow: hidden;
+    isolation: isolate;
+    background-color: var(--anavrin-green-dark, #26382d);
     background-image: url("/static/img/banner/Banner.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
-    overflow: hidden;
     text-align: center;
 }
 
@@ -29,13 +29,19 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-
-    background: linear-gradient(
-        90deg,
-        rgba(20, 19, 16, 0.65) 0%,
-        rgba(20, 19, 16, 0.48) 50%,
-        rgba(20, 19, 16, 0.65) 100%
-    );
+    background:
+        linear-gradient(
+            90deg,
+            rgba(27, 35, 26, .68) 0%,
+            rgba(27, 35, 26, .38) 50%,
+            rgba(27, 35, 26, .62) 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(20, 25, 19, .15) 0%,
+            rgba(20, 25, 19, .08) 55%,
+            rgba(20, 25, 19, .48) 100%
+        );
 }
 
 /* CONTEÚDO */
@@ -43,33 +49,28 @@
 .hero-content {
     position: relative;
     z-index: 2;
-
-    width: min(90%, 1000px);
-    padding: 40px 20px;
-    margin: 0 auto;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
-    color: #fff;
+    width: min(90%, 1000px);
+    margin: 0 auto;
+    padding: 55px 20px;
+    color: var(--massage-white, #fffefa);
 }
 
 /* ETIQUETA */
 
 .hero-label {
     display: inline-block;
-
+    margin-bottom: 38px;
     padding: 13px 25px;
-    margin-bottom: 35px;
-
-    border: 1px solid rgba(218, 196, 151, 0.8);
-
-    color: #e3d1ad;
-
-    font-size: 10px;
+    border: 1px solid rgba(217, 194, 148, .72);
+    color: var(--massage-gold-light, #d9c294);
+    font-size: 9px;
+    font-weight: 400;
     letter-spacing: 3px;
+    line-height: 1.5;
     text-transform: uppercase;
 }
 
@@ -78,22 +79,19 @@
 .hero-content h1 {
     width: 100%;
     max-width: 900px;
-
     margin: 0 auto;
-
-    font-family: Georgia, serif;
-    font-size: clamp(42px, 7vw, 100px);
+    color: var(--massage-white, #fffefa);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(58px, 8vw, 108px);
     font-weight: 400;
-
-    line-height: 1.1;
-    letter-spacing: -3px;
+    line-height: 1.05;
+    letter-spacing: -2px;
     text-align: center;
-
     overflow-wrap: break-word;
 }
 
 .hero-content h1 span {
-    color: #d3b783;
+    color: var(--massage-gold-light, #d9c294);
     font-style: italic;
 }
 
@@ -102,14 +100,12 @@
 .hero-description {
     width: 100%;
     max-width: 540px;
-
-    margin: 25px auto 0;
-
-    color: rgba(255,255,255,0.85);
-
-    font-size: clamp(14px, 1.2vw, 16px);
-    line-height: 1.9;
+    margin: 28px auto 0;
+    color: rgba(255, 254, 250, .88);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
     font-weight: 300;
+    line-height: 1.9;
     text-align: center;
 }
 
@@ -117,12 +113,11 @@
 
 .hero-buttons {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 18px;
-
-    margin-top: 40px;
+    gap: 16px;
+    margin-top: 42px;
 }
 
 .hero-btn-primary,
@@ -130,86 +125,84 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     min-height: 54px;
-    padding: 0 28px;
-
+    padding: 0 30px;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
     text-decoration: none;
     text-transform: uppercase;
-
-    font-size: 10px;
-    letter-spacing: 1.5px;
-
-    transition: all 0.3s ease;
+    transition:
+        background .3s ease,
+        color .3s ease,
+        border-color .3s ease;
 }
 
 /* BOTÃO PRINCIPAL */
 
 .hero-btn-primary {
-    background: #b49a68;
-    border: 1px solid #b49a68;
-    color: #fff;
+    border: 1px solid var(--massage-gold, #b49a68);
+    background: var(--massage-gold, #b49a68);
+    color: var(--massage-white, #fffefa);
 }
 
 .hero-btn-primary:hover {
-    background: #9c8050;
-    border-color: #9c8050;
+    border-color: var(--massage-gold-light, #d9c294);
+    background: var(--massage-gold-light, #d9c294);
+    color: var(--anavrin-green-dark, #26382d);
 }
 
 /* BOTÃO SECUNDÁRIO */
 
 .hero-btn-secondary {
-    border: 1px solid rgba(255,255,255,0.7);
-    color: #fff;
+    border: 1px solid rgba(255, 254, 250, .65);
+    background: transparent;
+    color: var(--massage-white, #fffefa);
 }
 
 .hero-btn-secondary:hover {
-    background: #fff;
-    color: #292720;
+    border-color: var(--massage-white, #fffefa);
+    background: var(--massage-white, #fffefa);
+    color: var(--massage-ink, #292820);
 }
 
-/* INDICADOR INFERIOR */
+/* INDICADOR */
 
 .hero-indicator {
     position: absolute;
-    bottom: 35px;
+    bottom: 34px;
     left: 50%;
-    transform: translateX(-50%);
-
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 15px;
-
-    z-index: 2;
+    transform: translateX(-50%);
     white-space: nowrap;
 }
 
 .hero-indicator span {
     width: 35px;
     height: 1px;
-    background: #d3b783;
+    background: var(--massage-gold-light, #d9c294);
 }
 
 .hero-indicator p {
-    color: #fff;
-
-    font-size: 9px;
-    letter-spacing: 3px;
     margin: 0;
+    color: var(--massage-white, #fffefa);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 3px;
 }
 
-/* =====================================
+/* ==================================================
    NOTEBOOKS E TABLETS
-===================================== */
+================================================== */
 
 @media (max-width: 1024px) {
-
     .hero {
         min-height: 620px;
         height: calc(100svh - 80px);
-
-        background-position: center;
     }
 
     .hero-content {
@@ -217,7 +210,7 @@
     }
 
     .hero-content h1 {
-        font-size: clamp(48px, 8vw, 76px);
+        font-size: clamp(55px, 8vw, 85px);
     }
 
     .hero-description {
@@ -225,96 +218,92 @@
     }
 }
 
-/* =====================================
-   TABLETS PEQUENOS
-===================================== */
+/* ==================================================
+   TABLETS
+================================================== */
 
 @media (max-width: 768px) {
-
     .hero {
         min-height: 600px;
         height: calc(100svh - 75px);
-
         background-position: 60% center;
     }
 
     .hero-overlay {
-        background: rgba(20, 19, 16, 0.58);
+        background: rgba(27, 35, 26, .58);
     }
 
     .hero-content {
         width: 90%;
-        padding: 35px 10px;
+        padding: 40px 10px;
     }
 
     .hero-label {
+        margin-bottom: 28px;
         padding: 12px 20px;
         font-size: 9px;
         letter-spacing: 2px;
-        margin-bottom: 28px;
     }
 
     .hero-content h1 {
-        font-size: clamp(45px, 8vw, 65px);
-        letter-spacing: -2px;
+        font-size: clamp(48px, 8vw, 68px);
+        letter-spacing: -1.5px;
     }
 
     .hero-description {
-        font-size: 15px;
+        margin-top: 22px;
+        font-size: 14px;
         line-height: 1.8;
-        margin-top: 20px;
     }
 
     .hero-buttons {
         gap: 12px;
-        margin-top: 30px;
+        margin-top: 32px;
     }
 }
 
-/* =====================================
+/* ==================================================
    CELULARES
-===================================== */
+================================================== */
 
 @media (max-width: 650px) {
-
     .hero {
         min-height: 620px;
         height: calc(100svh - 75px);
-
         background-position: 60% center;
     }
 
     .hero-content {
         width: 92%;
-        padding: 25px 5px;
+        padding: 35px 5px;
     }
 
     .hero-label {
-        font-size: 8px;
-        padding: 11px 15px;
-        letter-spacing: 2px;
         margin-bottom: 25px;
+        padding: 11px 15px;
+        font-size: 8px;
+        letter-spacing: 2px;
     }
 
     .hero-content h1 {
-        font-size: clamp(40px, 10vw, 58px);
+        font-size: clamp(42px, 10vw, 60px);
         line-height: 1.12;
-        letter-spacing: -2px;
+        letter-spacing: -1px;
     }
 
     .hero-description {
         max-width: 420px;
-        font-size: 14px;
-        line-height: 1.8;
         margin-top: 20px;
+        font-size: 13px;
+        line-height: 1.8;
     }
 
     .hero-buttons {
         width: 100%;
+        margin-top: 28px;
         flex-direction: column;
         align-items: center;
         gap: 12px;
-        margin-top: 28px;
     }
 
     .hero-btn-primary,
@@ -341,12 +330,11 @@
     }
 }
 
-/* =====================================
+/* ==================================================
    CELULARES PEQUENOS
-===================================== */
+================================================== */
 
 @media (max-width: 380px) {
-
     .hero {
         min-height: 580px;
     }
@@ -356,18 +344,17 @@
     }
 
     .hero-label {
-        font-size: 7px;
         padding: 10px 12px;
+        font-size: 7px;
         letter-spacing: 1.5px;
     }
 
     .hero-content h1 {
-        font-size: 39px;
-        letter-spacing: -1.5px;
+        font-size: 40px;
     }
 
     .hero-description {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .hero-btn-primary,
@@ -377,12 +364,11 @@
     }
 }
 
-/* =====================================
-   TELAS MUITO BAIXAS
-===================================== */
+/* ==================================================
+   TELAS COM POUCA ALTURA
+================================================== */
 
 @media (max-height: 550px) and (min-width: 651px) {
-
     .hero {
         min-height: 500px;
         height: auto;
@@ -402,5 +388,20 @@
 
     .hero-indicator {
         bottom: 12px;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+.hero a:focus-visible {
+    outline: 2px solid var(--massage-gold-light, #d9c294);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero *,
+    .hero *::before,
+    .hero *::after {
+        transition-duration: .01ms !important;
     }
 }

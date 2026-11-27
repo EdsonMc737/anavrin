@@ -1,57 +1,127 @@
+
 {% extends 'base_admin.html' %}
 
 {% block content %}
 
+<div class="dashboard-content">
 
+    <!-- BOAS-VINDAS -->
+    <section class="admin-welcome">
+        <h2>Visão geral</h2>
+        <p>Acompanhe os principais indicadores da equipe Anavrin.</p>
+    </section>
 
-    <main class="admin-content">
+    <!-- INDICADORES -->
+    <section class="admin-stats">
 
-        <section class="admin-welcome">
-            <h2>Dashboard</h2>
-            <p>Gerencie a equipe e acompanhe as profissionais da Anavrin.</p>
-        </section>
+        <article class="stat-card">
+            <span>Terapeutas cadastradas</span>
+            <strong>{{ total }}</strong>
+        </article>
 
-        <section class="admin-stats">
+        <article class="stat-card">
+            <span>Ativas</span>
+            <strong>{{ ativas }}</strong>
+        </article>
 
-            <article class="stat-card">
-                <span>Total cadastradas</span>
-                <strong>{{ total }}</strong>
-            </article>
+        <article class="stat-card">
+            <span>Inativas</span>
+            <strong>{{ inativas }}</strong>
+        </article>
 
-            <article class="stat-card">
-                <span>Ativas</span>
-                <strong>{{ ativas }}</strong>
-            </article>
+        <article class="stat-card">
+            <span>Arquivadas</span>
+            <strong>{{ arquivadas }}</strong>
+        </article>
 
-            <article class="stat-card">
-                <span>Inativas</span>
-                <strong>{{ inativas }}</strong>
-            </article>
+        <article class="stat-card">
+            <span>Ensaios cadastrados</span>
+            <strong>{{ total_ensaios }}</strong>
+        </article>
 
-            <article class="stat-card">
-                <span>Arquivadas</span>
-                <strong>{{ arquivadas }}</strong>
-            </article>
+        <article class="stat-card">
+            <span>Total de fotografias</span>
+            <strong>{{ total_fotografias }}</strong>
+        </article>
 
-        </section>
+    </section>
 
-        <section class="admin-actions">
+    <!-- TERAPEUTAS POR UNIDADE -->
+    <section class="admin-units">
 
-            <h3>Gerenciamento</h3>
+        <h3>Terapeutas por unidade</h3>
 
-            <a href="{{ url_for('admin.terapeutas') }}"
-               class="admin-button">
-                Gerenciar terapeutas
-            </a>
+        {% if terapeutas_por_unidade %}
 
-            <a href="{{ url_for('home.home_index') }}"
-               class="secondary-button">
-                Visualizar site
-            </a>
+            {% set maior_quantidade = terapeutas_por_unidade | map(attribute='quantidade') | max %}
 
-        </section>
+            {% for unidade in terapeutas_por_unidade %}
 
-    </main>
+                {% set percentual = (unidade.quantidade * 100 / maior_quantidade) | round(0) %}
+
+                <div class="unit-item">
+
+                    <div class="unit-info">
+                        <span>{{ unidade.unidade }}</span>
+                        <strong>{{ unidade.quantidade }}</strong>
+                    </div>
+
+                    <div class="unit-bar">
+                        <div
+                            class="unit-bar-fill"
+                            data-percentual="{{ percentual }}">
+                        </div>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="unit-empty">
+                Nenhuma unidade cadastrada.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+    <!-- ATALHOS -->
+    <section class="admin-actions">
+
+        <h3>Gerenciamento</h3>
+
+        <a href="{{ url_for('admin.adicionar_terapeuta') }}"
+           class="admin-button">
+            Cadastrar terapeuta
+        </a>
+
+        <a href="{{ url_for('admin.terapeutas') }}"
+           class="admin-button">
+            Gerenciar terapeutas
+        </a>
+
+        <a href="{{ url_for('home.home_index') }}"
+           class="secondary-button">
+            Visualizar site
+        </a>
+
+    </section>
+
+</div>
+
+<!-- APLICAÇÃO DAS LARGURAS DAS BARRAS -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    document.querySelectorAll('.unit-bar-fill').forEach(function (barra) {
+
+        barra.style.width = barra.dataset.percentual + '%';
+
+    });
+
+});
+</script>
+
 {% endblock %}
-
-

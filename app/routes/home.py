@@ -1,68 +1,78 @@
 
-import json
 from pathlib import Path
 
 from flask import Blueprint, abort, current_app, render_template
+
+from app.models import (
+    Terapeuta,
+    CatalogoAtendimento,
+    Ensaio,
+)
 
 
 home_bp = Blueprint("home", __name__)
 
 
 # ==================================================
-# CARREGAMENTO DOS DADOS
+# CARREGAMENTO DOS DADOS PELO POSTGRESQL
 # ==================================================
 
 def carregar_terapeutas():
-    arquivo_json = (
-        Path(current_app.root_path)
-        / "data"
-        / "terapeutas.json"
+
+    return (
+        Terapeuta.query
+        .filter_by(ativo=True)
+        .order_by(Terapeuta.nome)
+        .all()
     )
-
-    with open(arquivo_json, "r", encoding="utf-8") as arquivo:
-        dados = json.load(arquivo)
-
-    return dados
-
-
-def terapeutas_ativas(dados):
-    """
-    Retorna somente terapeutas ativas.
-
-    Cadastros antigos sem o campo 'ativo'
-    continuam ativos por padrão.
-    """
-    return [
-        terapeuta
-        for terapeuta in dados.get("terapeutas", [])
-        if terapeuta.get("ativo", True)
-    ]
 
 
 def carregar_catalogo_atendimentos():
-    dados = carregar_terapeutas()
-    return dados.get("catalogo_atendimentos", [])
 
-
-def carregar_ensaios():
-    arquivo_json = (
-        Path(current_app.root_path)
-        / "data"
-        / "ensaios_terapeutas.json"
+    return (
+        CatalogoAtendimento.query
+        .order_by(CatalogoAtendimento.ordem)
+        .all()
     )
-
-    with open(arquivo_json, "r", encoding="utf-8") as arquivo:
-        dados = json.load(arquivo)
-
-    return dados.get("ensaios", [])
 
 
 # ==================================================
-# CARREGAMENTO AUTOMÁTICO DAS FOTOS DO ENSAIO
+# CARREGAMENTO DAS FOTOGRAFIAS DO ENSAIO
 # ==================================================
 
 def carregar_fotografias_ensaio(terapeuta):
 
+    ensaio = (
+        Ensaio.query
+        .filter_by(terapeuta_id=terapeuta.id)
+        .order_by(Ensaio.chave)
+        .first()
+    )
+
+    # Se existe registro no banco, verificar quais fotos existem.
+    if ensaio is not None:
+
+        fotografias = ensaio.fotografias or []
+        fotografias_validas = []
+
+        for foto in fotografias:
+
+            caminho = foto.get("foto", "")
+
+            if not caminho:
+                continue
+
+            arquivo = Path(current_app.static_folder) / caminho
+
+            if arquivo.is_file():
+                fotografias_validas.append(foto)
+
+        return sorted(
+            fotografias_validas,
+            key=lambda foto: foto.get("ordem", 0)
+        )
+
+    # Compatibilidade com terapeutas sem registro de ensaio.
     foto_principal = (
         terapeuta.get("foto_perfil")
         or terapeuta.get("foto_apresentacao")
@@ -92,12 +102,10 @@ def carregar_fotografias_ensaio(terapeuta):
         / "ensaio"
     )
 
-    fotografias = []
-
-    extensoes = {".jpg", ".jpeg", ".png", ".webp"}
-
     if not pasta_ensaio.exists() or not pasta_ensaio.is_dir():
         return []
+
+    extensoes = {".jpg", ".jpeg", ".png", ".webp"}
 
     arquivos = sorted(
         [
@@ -111,23 +119,23 @@ def carregar_fotografias_ensaio(terapeuta):
         key=lambda arquivo: arquivo.name.lower(),
     )
 
+    fotografias = []
+
     for ordem, arquivo in enumerate(arquivos, start=1):
 
-        fotografias.append(
-            {
-                "foto": (
-                    f"img/terapeutas/{pasta_terapeuta}"
-                    f"/ensaio/{arquivo.name}"
-                ),
-                "descricao": (
-                    arquivo.stem
-                    .replace("_", " ")
-                    .replace("-", " ")
-                    .title()
-                ),
-                "ordem": ordem,
-            }
-        )
+        fotografias.append({
+            "foto": (
+                f"img/terapeutas/{pasta_terapeuta}"
+                f"/ensaio/{arquivo.name}"
+            ),
+            "descricao": (
+                arquivo.stem
+                .replace("_", " ")
+                .replace("-", " ")
+                .title()
+            ),
+            "ordem": ordem,
+        })
 
     return fotografias
 
@@ -139,9 +147,7 @@ def carregar_fotografias_ensaio(terapeuta):
 @home_bp.route("/")
 def home_index():
 
-    dados = carregar_terapeutas()
-
-    terapeutas = terapeutas_ativas(dados)
+    terapeutas = carregar_terapeutas()
 
     return render_template(
         "pages/index.html",
@@ -157,14 +163,8 @@ def home_index():
 @home_bp.route("/terapeutas")
 def terapeutas_pro():
 
-    dados = carregar_terapeutas()
-
-    terapeutas = terapeutas_ativas(dados)
-
-    catalogo_atendimentos = dados.get(
-        "catalogo_atendimentos",
-        [],
-    )
+    terapeutas = carregar_terapeutas()
+    catalogo_atendimentos = carregar_catalogo_atendimentos()
 
     return render_template(
         "pages/profissionais.html",
@@ -181,44 +181,27 @@ def terapeutas_pro():
 @home_bp.route("/terapeutas/<string:terapeuta_id>")
 def perfil_terapeuta(terapeuta_id):
 
-    dados = carregar_terapeutas()
+    terapeuta = Terapeuta.query.filter_by(
+        id=terapeuta_id,
+        ativo=True,
+    ).first()
 
-    terapeutas = terapeutas_ativas(dados)
-
-    terapeuta = next(
-        (
-            item
-            for item in terapeutas
-            if item.get("id") == terapeuta_id
-        ),
-        None,
-    )
-
-    # Terapeuta inexistente ou desativada
     if terapeuta is None:
         abort(404)
 
-    ensaios = carregar_ensaios()
-
-    ensaio = next(
-        (
-            item
-            for item in ensaios
-            if (
-                item.get("id") == terapeuta.get("ensaio_id")
-                and item.get("terapeuta_id") == terapeuta_id
-            )
-        ),
-        None,
+    ensaio = (
+        Ensaio.query
+        .filter_by(terapeuta_id=terapeuta.id)
+        .order_by(Ensaio.chave)
+        .first()
     )
 
     fotografias = carregar_fotografias_ensaio(terapeuta)
 
-    # Outras terapeutas: somente as ativas
     outras_terapeutas = [
         item
-        for item in terapeutas
-        if item.get("id") != terapeuta_id
+        for item in carregar_terapeutas()
+        if item.id != terapeuta_id
     ]
 
     return render_template(
@@ -231,10 +214,7 @@ def perfil_terapeuta(terapeuta_id):
         ensaio=ensaio,
         fotografias=fotografias,
         outras_terapeutas=outras_terapeutas,
-        catalogo_atendimentos=dados.get(
-            "catalogo_atendimentos",
-            [],
-        ),
+        catalogo_atendimentos=carregar_catalogo_atendimentos(),
     )
 
 
@@ -245,15 +225,8 @@ def perfil_terapeuta(terapeuta_id):
 @home_bp.route("/massagens")
 def massagens():
 
-    dados = carregar_terapeutas()
-
-    catalogo_atendimentos = dados.get(
-        "catalogo_atendimentos",
-        [],
-    )
-
-    # Somente terapeutas ativas
-    terapeutas = terapeutas_ativas(dados)
+    catalogo_atendimentos = carregar_catalogo_atendimentos()
+    terapeutas = carregar_terapeutas()
 
     terapeutas_por_atendimento = {}
 
@@ -283,9 +256,7 @@ def massagens():
 @home_bp.route("/unidades")
 def unidades():
 
-    dados = carregar_terapeutas()
-
-    outras_terapeutas = terapeutas_ativas(dados)
+    outras_terapeutas = carregar_terapeutas()
 
     return render_template(
         "pages/unidades.html",

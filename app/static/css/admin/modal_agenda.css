@@ -1,0 +1,338 @@
+/* =========================================
+   ANAVRIN - MODAIS ADMINISTRATIVOS
+========================================= */
+
+/* =========================================
+   MODAL NOVO AGENDAMENTO
+========================================= */
+
+#modal-agendamento {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: min(600px, calc(100% - 30px));
+    max-width: 600px;
+    max-height: 88vh;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    border: 1px solid var(--anavrin-border, #deded3);
+    border-radius: 14px;
+    background: var(--anavrin-white, #ffffff);
+    color: var(--anavrin-green, #35483b);
+    box-shadow: 0 20px 60px rgba(38, 33, 24, .22);
+    box-sizing: border-box;
+}
+
+/* FUNDO ESCURECIDO */
+
+#modal-agendamento::backdrop,
+#modal-detalhes-agendamento::backdrop {
+    background: rgba(38, 48, 38, .62);
+    backdrop-filter: blur(3px);
+}
+
+/* FORMULÁRIO */
+
+#modal-agendamento form {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    margin: 0;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* TÍTULO */
+
+#modal-agendamento h2 {
+    margin: 0 0 15px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--anavrin-border, #deded3);
+    color: var(--anavrin-green, #35483b);
+    font-size: 23px;
+    font-weight: 650;
+}
+
+/* LABELS */
+
+#modal-agendamento label {
+    display: block;
+    margin-top: 9px;
+    color: var(--massage-text, #625e54);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* CAMPOS */
+
+#modal-agendamento input,
+#modal-agendamento select,
+#modal-agendamento textarea {
+    display: block;
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid var(--anavrin-border, #deded3);
+    border-radius: 6px;
+    background: var(--massage-white, #fffefa);
+    color: var(--anavrin-green, #35483b);
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+#modal-agendamento textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+/* FOCO DOS CAMPOS */
+
+#modal-agendamento input:focus-visible,
+#modal-agendamento select:focus-visible,
+#modal-agendamento textarea:focus-visible {
+    outline: 2px solid var(--anavrin-olive, #858c72);
+    outline-offset: 1px;
+    border-color: var(--anavrin-olive, #858c72);
+    background: var(--anavrin-white, #ffffff);
+    box-shadow: 0 0 0 3px rgba(133, 140, 114, .15);
+}
+
+/* =========================================
+   MODAL DE DETALHES
+========================================= */
+
+#modal-detalhes-agendamento {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: min(560px, calc(100% - 30px));
+    max-width: 560px;
+    max-height: 90vh;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    border: 1px solid var(--anavrin-border, #deded3);
+    border-radius: 14px;
+    background: var(--anavrin-white, #ffffff);
+    color: var(--anavrin-green, #35483b);
+    box-shadow: 0 20px 60px rgba(38, 33, 24, .22);
+}
+
+#modal-detalhes-agendamento .agenda-modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px;
+}
+
+#modal-detalhes-agendamento h2 {
+    margin: 0 0 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--anavrin-border, #deded3);
+    color: var(--anavrin-green, #35483b);
+    font-size: 23px;
+    font-weight: 650;
+}
+
+#modal-detalhes-agendamento .agenda-modal-content > p {
+    margin: 0;
+    padding: 11px 13px;
+    border-radius: 7px;
+    background: var(--anavrin-cream, #f7f6f1);
+    color: var(--massage-text, #625e54);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#modal-detalhes-agendamento .agenda-modal-content > p strong {
+    color: var(--anavrin-green, #35483b);
+}
+
+/* =========================================
+   SELETOR DE STATUS
+========================================= */
+
+#form-status-agendamento {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 8px 0;
+    padding: 20px;
+    border: 1px solid var(--anavrin-border, #deded3);
+    border-radius: 10px;
+    background: var(--anavrin-cream, #f7f6f1);
+}
+
+#form-status-agendamento label {
+    display: block;
+    margin: 0;
+    color: var(--anavrin-green, #35483b);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+#form-status-agendamento select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid var(--anavrin-border, #deded3);
+    border-radius: 7px;
+    background: var(--anavrin-white, #ffffff);
+    color: var(--anavrin-green, #35483b);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+#form-status-agendamento select:hover {
+    border-color: var(--anavrin-olive, #858c72);
+}
+
+#form-status-agendamento select:focus-visible {
+    outline: 2px solid var(--anavrin-olive, #858c72);
+    outline-offset: 1px;
+    border-color: var(--anavrin-olive, #858c72);
+    box-shadow: 0 0 0 3px rgba(133, 140, 114, .16);
+}
+
+#form-status-agendamento select option {
+    background: var(--anavrin-white, #ffffff);
+    color: var(--anavrin-green, #35483b);
+    font-size: 14px;
+}
+
+#form-status-agendamento .admin-button {
+    align-self: flex-start;
+    margin-top: 5px;
+}
+
+/* =========================================
+   BOTÕES DOS MODAIS
+========================================= */
+
+/* ÁREA DOS BOTÕES */
+
+#modal-agendamento .agenda-modal-actions,
+#modal-detalhes-agendamento .agenda-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid var(--anavrin-border, #deded3);
+}
+
+/* BOTÕES PRINCIPAIS */
+
+#modal-agendamento .agenda-modal-actions .admin-button,
+#modal-detalhes-agendamento .agenda-modal-actions .admin-button,
+#form-status-agendamento .admin-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 0 22px;
+    border: 1px solid var(--anavrin-green, #35483b);
+    border-radius: 6px;
+    background: var(--anavrin-green, #35483b);
+    color: var(--anavrin-white, #ffffff);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+#modal-agendamento .agenda-modal-actions .admin-button:hover,
+#modal-detalhes-agendamento .agenda-modal-actions .admin-button:hover,
+#form-status-agendamento .admin-button:hover {
+    background: var(--anavrin-green-dark, #26382d);
+    border-color: var(--anavrin-green-dark, #26382d);
+}
+
+/* BOTÕES SECUNDÁRIOS */
+
+#modal-agendamento .agenda-modal-actions .agenda-view,
+#modal-detalhes-agendamento .agenda-modal-actions .agenda-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 0 22px;
+    border: 1px solid var(--anavrin-border, #deded3);
+    border-radius: 6px;
+    background: var(--anavrin-cream, #f7f6f1);
+    color: var(--massage-text, #625e54);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+#modal-agendamento .agenda-modal-actions .agenda-view:hover,
+#modal-detalhes-agendamento .agenda-modal-actions .agenda-view:hover {
+    background: var(--anavrin-sand, #eae7dc);
+    border-color: var(--anavrin-olive, #858c72);
+    color: var(--anavrin-green, #35483b);
+}
+
+/* FOCO ACESSÍVEL */
+
+#modal-agendamento button:focus-visible,
+#modal-detalhes-agendamento button:focus-visible,
+#form-status-agendamento button:focus-visible {
+    outline: 2px solid var(--anavrin-olive, #858c72);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 600px) {
+    #modal-agendamento,
+    #modal-detalhes-agendamento {
+        width: calc(100% - 20px);
+        max-height: 92vh;
+    }
+
+    #modal-agendamento form {
+        padding: 20px;
+    }
+
+    #modal-agendamento h2,
+    #modal-detalhes-agendamento h2 {
+        font-size: 20px;
+    }
+
+    #modal-detalhes-agendamento .agenda-modal-content {
+        padding: 20px;
+    }
+
+    #modal-agendamento .agenda-modal-actions,
+    #modal-detalhes-agendamento .agenda-modal-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #modal-agendamento .agenda-modal-actions button,
+    #modal-detalhes-agendamento .agenda-modal-actions button {
+        width: 100%;
+    }
+
+    #form-status-agendamento .admin-button {
+        width: 100%;
+    }
+}

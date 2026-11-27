@@ -1,14 +1,14 @@
 
 /* =========================================
    OUTRAS TERAPEUTAS — ANAVRIN
-   Editorial Premium
+   Luxury Editorial
 ========================================= */
 
 .anavrin-other-therapists {
     width: 100%;
     padding: 100px 0 110px;
     overflow: hidden;
-    background: #EAE4D8;
+    background: var(--massage-bg-soft, #eee9df);
 }
 
 /* =========================================
@@ -25,8 +25,7 @@
 .other-therapists-header > span {
     display: block;
     margin-bottom: 18px;
-
-    color: #A18D60;
+    color: var(--massage-gold, #b49a68);
     font-family: Arial, sans-serif;
     font-size: 10px;
     font-weight: 400;
@@ -36,25 +35,24 @@
 
 .other-therapists-header h2 {
     margin: 0;
-
-    color: #45472F;
+    color: var(--anavrin-green, #35483b);
     font-family: "Cormorant Garamond", Georgia, serif;
     font-size: clamp(48px, 7vw, 78px);
     font-weight: 400;
-    line-height: 0.95;
+    line-height: .95;
     letter-spacing: -1px;
 }
 
 .other-therapists-header h2 em {
     font-weight: 400;
     font-style: italic;
+    color: var(--massage-gold, #b49a68);
 }
 
 .other-therapists-header p {
     max-width: 440px;
     margin: 22px 0 0;
-
-    color: #77715E;
+    color: var(--massage-text, #625e54);
     font-family: "Cormorant Garamond", Georgia, serif;
     font-size: 21px;
     line-height: 1.4;
@@ -69,8 +67,6 @@
     overflow: hidden;
     position: relative;
 }
-
-/* Degradê suave nas laterais */
 
 .other-therapists-window::before,
 .other-therapists-window::after {
@@ -87,8 +83,8 @@
     left: 0;
     background: linear-gradient(
         to right,
-        #EAE4D8 0%,
-        rgba(234, 228, 216, 0) 100%
+        var(--massage-bg-soft, #eee9df) 0%,
+        rgba(238, 233, 223, 0) 100%
     );
 }
 
@@ -96,8 +92,8 @@
     right: 0;
     background: linear-gradient(
         to left,
-        #EAE4D8 0%,
-        rgba(234, 228, 216, 0) 100%
+        var(--massage-bg-soft, #eee9df) 0%,
+        rgba(238, 233, 223, 0) 100%
     );
 }
 
@@ -108,9 +104,7 @@
 .other-therapists-track {
     display: flex;
     width: max-content;
-
     animation: anavrin-therapists-scroll 45s linear infinite;
-
     will-change: transform;
 }
 
@@ -118,12 +112,9 @@
     display: flex;
     align-items: flex-start;
     flex-shrink: 0;
-
     gap: 30px;
     padding: 0 15px;
 }
-
-/* Movimento contínuo da direita para esquerda */
 
 @keyframes anavrin-therapists-scroll {
     from {
@@ -134,8 +125,6 @@
         transform: translateX(-50%);
     }
 }
-
-/* Pausa ao passar o mouse */
 
 .other-therapists-window:hover .other-therapists-track {
     animation-play-state: paused;
@@ -148,12 +137,10 @@
 .other-therapist-card {
     display: flex;
     flex-direction: column;
-
     width: 270px;
     flex-shrink: 0;
-
     text-decoration: none;
-    color: #45472F;
+    color: var(--anavrin-green, #35483b);
 }
 
 /* =========================================
@@ -163,24 +150,18 @@
 .other-therapist-photo {
     width: 100%;
     height: 350px;
-
     overflow: hidden;
-    background: #DDD4C4;
+    background: var(--anavrin-sand, #eae7dc);
 }
 
 .other-therapist-photo img {
     display: block;
-
     width: 100%;
     height: 100%;
-
     object-fit: cover;
     object-position: center top;
-
-    transition: transform 0.8s cubic-bezier(0.2, 0.65, 0.3, 1);
+    transition: transform .8s cubic-bezier(.2, .65, .3, 1);
 }
-
-/* Zoom delicado */
 
 .other-therapist-card:hover .other-therapist-photo img {
     transform: scale(1.055);
@@ -192,17 +173,14 @@
 
 .other-therapist-name {
     display: block;
-
     margin-top: 20px;
-
-    color: #45472F;
+    color: var(--anavrin-green, #35483b);
     font-family: "Cormorant Garamond", Georgia, serif;
     font-size: 29px;
     font-weight: 400;
     font-style: italic;
     line-height: 1.1;
-
-    transition: color 0.35s ease;
+    transition: color .35s ease;
 }
 
 /* =========================================
@@ -211,10 +189,8 @@
 
 .other-therapist-role {
     display: block;
-
     margin-top: 9px;
-
-    color: #A18D60;
+    color: var(--massage-gold, #b49a68);
     font-family: Arial, sans-serif;
     font-size: 9px;
     font-weight: 400;
@@ -222,10 +198,17 @@
     text-transform: uppercase;
 }
 
-/* Efeito no hover */
-
 .other-therapist-card:hover .other-therapist-name {
-    color: #9A8253;
+    color: var(--anavrin-olive, #858c72);
+}
+
+/* =========================================
+   FOCO ACESSÍVEL
+========================================= */
+
+.other-therapist-card:focus-visible {
+    outline: 2px solid var(--massage-gold, #b49a68);
+    outline-offset: 5px;
 }
 
 /* =========================================
@@ -233,7 +216,6 @@
 ========================================= */
 
 @media (max-width: 768px) {
-
     .anavrin-other-therapists {
         padding: 75px 0 85px;
     }
@@ -277,7 +259,6 @@
 ========================================= */
 
 @media (max-width: 480px) {
-
     .anavrin-other-therapists {
         padding: 65px 0 75px;
     }
@@ -327,7 +308,6 @@
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
     .other-therapists-track {
         animation: none;
         transform: none;

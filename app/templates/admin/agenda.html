@@ -1,0 +1,446 @@
+
+{% extends 'base_admin.html' %}
+
+{% block title %}Anavrin | Agenda{% endblock %}
+
+{% block content %}
+
+<section class="admin-welcome">
+    <h2>Agenda</h2>
+    <p>Gerencie os horários e atendimentos de todas as terapeutas.</p>
+</section>
+
+<section class="agenda-toolbar">
+
+    <div class="agenda-filters">
+        <label for="filtro-terapeuta">Terapeuta</label>
+
+        <select id="filtro-terapeuta">
+            <option value="">Todas as terapeutas</option>
+
+            {% for terapeuta in terapeutas %}
+                <option value="{{ terapeuta.id }}">
+                    {{ terapeuta.nome }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="agenda-views">
+        <button type="button" class="agenda-view active" data-view="month">
+            Mês
+        </button>
+
+        <button type="button" class="agenda-view" data-view="week">
+            Semana
+        </button>
+
+        <button type="button" class="agenda-view" data-view="day">
+            Dia
+        </button>
+    </div>
+
+    <button type="button" class="admin-button" id="novo-agendamento">
+        + Novo agendamento
+    </button>
+
+</section>
+
+<section class="agenda-calendar">
+
+    <div class="agenda-calendar-header">
+        <button type="button" id="agenda-anterior">‹</button>
+
+        <h3 id="agenda-periodo">Carregando calendário...</h3>
+
+        <button type="button" id="agenda-proximo">›</button>
+    </div>
+
+    <div id="agenda-calendario">
+        <p>O calendário será carregado aqui.</p>
+    </div>
+
+</section>
+
+<!-- FORMULÁRIO DE NOVO AGENDAMENTO -->
+
+<dialog id="modal-agendamento">
+
+        <form
+            id="form-agendamento"
+            method="POST"
+            action="{{ url_for('admin.novo_agendamento') }}"
+        >
+
+        <h2 id="titulo-form-agendamento">Novo agendamento</h2>
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <label for="ag-terapeuta">Terapeuta *</label>
+        <select id="ag-terapeuta" name="terapeuta_id" required>
+            <option value="">Selecione</option>
+
+            {% for terapeuta in terapeutas %}
+                <option value="{{ terapeuta.id }}">
+                    {{ terapeuta.nome }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="ag-cliente">Nome da cliente *</label>
+        <input
+            id="ag-cliente"
+            type="text"
+            name="cliente_nome"
+            maxlength="150"
+            required
+        >
+
+        <label for="ag-telefone">Telefone</label>
+        <input
+            id="ag-telefone"
+            type="text"
+            name="cliente_telefone"
+            maxlength="30"
+        >
+
+        <label for="ag-tipo">Tipo de atendimento *</label>
+        <input
+            id="ag-tipo"
+            type="text"
+            name="tipo_atendimento"
+            maxlength="150"
+            required
+        >
+
+        <label for="ag-data">Data *</label>
+        <input id="ag-data" type="date" name="data" required>
+
+        <label for="ag-inicio">Horário de início *</label>
+        <input id="ag-inicio" type="time" name="hora_inicio" required>
+
+        <label for="ag-fim">Horário de término *</label>
+        <input id="ag-fim" type="time" name="hora_fim" required>
+
+        <label for="ag-status">Status</label>
+        <select id="ag-status" name="status">
+            <option value="agendado">Agendado</option>
+            <option value="confirmado">Confirmado</option>
+            <option value="realizado">Realizado</option>
+            <option value="cancelado">Cancelado</option>
+        </select>
+
+        <label for="ag-observacoes">Observações</label>
+        <textarea
+            id="ag-observacoes"
+            name="observacoes"
+            rows="3"
+        ></textarea>
+
+        <div class="agenda-modal-actions">
+            <button type="submit" class="admin-button">
+                Salvar agendamento
+            </button>
+
+            <button
+                type="button"
+                id="fechar-modal-agendamento"
+                class="agenda-view"
+            >
+                Fechar
+            </button>
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- MODAL DE DETALHES DO AGENDAMENTO -->
+
+<dialog id="modal-detalhes-agendamento">
+
+    <div class="agenda-modal-content">
+
+        <h2>Detalhes do agendamento</h2>
+
+        <p><strong>Cliente:</strong> <span id="det-cliente"></span></p>
+        <p><strong>Telefone:</strong> <span id="det-telefone"></span></p>
+        <p><strong>Terapeuta:</strong> <span id="det-terapeuta"></span></p>
+        <p><strong>Atendimento:</strong> <span id="det-tipo"></span></p>
+        <p><strong>Data:</strong> <span id="det-data"></span></p>
+        <p><strong>Horário:</strong> <span id="det-horario"></span></p>
+        <p><strong>Status:</strong> <span id="det-status"></span></p>
+        <form
+    id="form-status-agendamento"
+    method="POST"
+>
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token }}"
+    >
+
+    <label for="novo-status-agendamento">
+        Alterar status
+    </label>
+
+    <select
+        id="novo-status-agendamento"
+        name="status"
+        required
+    >
+        <option value="agendado">Agendado</option>
+        <option value="confirmado">Confirmado</option>
+        <option value="realizado">Realizado</option>
+        <option value="cancelado">Cancelado</option>
+    </select>
+
+    <button type="submit" class="admin-button">
+        Salvar status
+    </button>
+</form>
+        <p><strong>Observações:</strong> <span id="det-observacoes"></span></p>
+
+        <div class="agenda-modal-actions">
+            <button
+                type="button"
+                id="editar-agendamento"
+                class="admin-button"
+>
+                Editar agendamento
+            </button>
+
+            <button
+                type="button"
+                id="fechar-detalhes-agendamento"
+                class="agenda-view"
+            >
+                Fechar
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+<!-- BIBLIOTECA DO CALENDÁRIO -->
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+
+<script>
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const elemento = document.getElementById("agenda-calendario");
+    const modalAgendamento = document.getElementById("modal-agendamento");
+    const modalDetalhes = document.getElementById("modal-detalhes-agendamento");
+
+    let agendamentoSelecionado = null;
+
+    const formulario = document.getElementById("form-agendamento");
+    const formularioStatus = document.getElementById("form-status-agendamento");
+
+    // Endereços gerados pelo Flask
+    const urlNovoAgendamento = "{{ url_for('admin.novo_agendamento') }}";
+    const urlEditarModelo = "{{ url_for('admin.editar_agendamento', agendamento_id='__ID__') }}";
+    const urlStatusModelo = "{{ url_for('admin.alterar_status_agendamento', agendamento_id='__ID__') }}";
+
+    const calendario = new FullCalendar.Calendar(elemento, {
+        initialView: "dayGridMonth",
+        locale: "pt-br",
+        height: "auto",
+        headerToolbar: false,
+
+        buttonText: {
+            today: "Hoje",
+            month: "Mês",
+            week: "Semana",
+            day: "Dia"
+        },
+
+        events: {
+            url: "{{ url_for('admin.eventos_agenda') }}",
+            extraParams: function () {
+                return {
+                    terapeuta_id: document.getElementById("filtro-terapeuta").value
+                };
+            }
+        },
+
+        eventClick: function (info) {
+
+            const evento = info.event;
+            const propriedades = evento.extendedProps;
+
+            agendamentoSelecionado = evento;
+
+            // Configurar formulário de alteração de status
+            formularioStatus.action =
+                urlStatusModelo.replace("__ID__", encodeURIComponent(evento.id));
+
+            document.getElementById("novo-status-agendamento").value =
+                propriedades.status || "agendado";
+
+            // Preencher detalhes
+            document.getElementById("det-cliente").textContent =
+                propriedades.cliente_nome || evento.title.split(" - ")[0];
+
+            document.getElementById("det-telefone").textContent =
+                propriedades.telefone || "Não informado";
+
+            document.getElementById("det-terapeuta").textContent =
+                propriedades.terapeuta || "Não informado";
+
+            document.getElementById("det-tipo").textContent =
+                propriedades.tipo || "Não informado";
+
+            document.getElementById("det-data").textContent =
+                evento.start.toLocaleDateString("pt-BR");
+
+            const inicio = evento.start.toLocaleTimeString("pt-BR", {
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+            const fim = evento.end
+                ? evento.end.toLocaleTimeString("pt-BR", {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                })
+                : "";
+
+            document.getElementById("det-horario").textContent =
+                inicio + (fim ? " até " + fim : "");
+
+            document.getElementById("det-status").textContent =
+                propriedades.status || "Não informado";
+
+            document.getElementById("det-observacoes").textContent =
+                propriedades.observacoes || "Nenhuma observação";
+
+            modalDetalhes.showModal();
+        },
+
+        datesSet: function (info) {
+            const titulo = document.getElementById("agenda-periodo");
+
+            if (titulo) {
+                titulo.textContent = info.view.title;
+            }
+        }
+    });
+
+    calendario.render();
+
+    // Filtro por terapeuta
+    const filtroTerapeuta = document.getElementById("filtro-terapeuta");
+
+    filtroTerapeuta.addEventListener("change", function () {
+        calendario.refetchEvents();
+    });
+
+    // Navegação
+    document.getElementById("agenda-anterior").addEventListener("click", function () {
+        calendario.prev();
+    });
+
+    document.getElementById("agenda-proximo").addEventListener("click", function () {
+        calendario.next();
+    });
+
+    // Visualizações
+    document.querySelectorAll(".agenda-view[data-view]").forEach(function (botao) {
+        botao.addEventListener("click", function () {
+
+            const visualizacao = {
+                month: "dayGridMonth",
+                week: "timeGridWeek",
+                day: "timeGridDay"
+            };
+
+            calendario.changeView(visualizacao[this.dataset.view]);
+
+            document.querySelectorAll(".agenda-view[data-view]").forEach(function (item) {
+                item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+        });
+    });
+
+    // Novo agendamento
+    document.getElementById("novo-agendamento").addEventListener("click", function () {
+
+        formulario.reset();
+        formulario.action = urlNovoAgendamento;
+
+        document.getElementById("titulo-form-agendamento").textContent =
+            "Novo agendamento";
+
+        modalAgendamento.showModal();
+    });
+
+    // Fechar formulário
+    document.getElementById("fechar-modal-agendamento").addEventListener("click", function () {
+        modalAgendamento.close();
+    });
+
+    // Fechar detalhes
+    document.getElementById("fechar-detalhes-agendamento").addEventListener("click", function () {
+        modalDetalhes.close();
+    });
+
+    // Editar agendamento
+    document.getElementById("editar-agendamento").addEventListener("click", function () {
+
+        if (!agendamentoSelecionado) {
+            return;
+        }
+
+        const evento = agendamentoSelecionado;
+        const propriedades = evento.extendedProps;
+
+        formulario.action =
+            urlEditarModelo.replace("__ID__", encodeURIComponent(evento.id));
+
+        document.getElementById("titulo-form-agendamento").textContent =
+            "Editar agendamento";
+
+        document.getElementById("ag-cliente").value =
+            propriedades.cliente_nome || evento.title.split(" - ")[0];
+
+        document.getElementById("ag-telefone").value =
+            propriedades.telefone || "";
+
+        document.getElementById("ag-terapeuta").value =
+            propriedades.terapeuta_id || "";
+
+        document.getElementById("ag-tipo").value =
+            propriedades.tipo || "";
+
+        document.getElementById("ag-data").value =
+            evento.startStr.substring(0, 10);
+
+        document.getElementById("ag-inicio").value =
+            evento.start.toTimeString().substring(0, 5);
+
+        document.getElementById("ag-fim").value =
+            evento.end ? evento.end.toTimeString().substring(0, 5) : "";
+
+        document.getElementById("ag-status").value =
+            propriedades.status || "agendado";
+
+        document.getElementById("ag-observacoes").value =
+            propriedades.observacoes || "";
+
+        modalDetalhes.close();
+        modalAgendamento.showModal();
+    });
+
+});
+
+</script>
+
+{% endblock %}

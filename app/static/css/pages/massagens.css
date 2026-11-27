@@ -1,23 +1,10 @@
 
 /* =========================================
    ANAVRIN — PÁGINA DE MASSAGENS
-   Identidade visual premium
+   LUXURY EDITORIAL
 ========================================= */
 
-:root {
-    --massage-bg: #faf9f6;
-    --massage-bg-secondary: #f1ede5;
-    --massage-dark: #292720;
-    --massage-text: #555148;
-    --massage-muted: #817b70;
-    --massage-gold: #b49a68;
-    --massage-gold-light: #d6b77a;
-    --massage-white: #ffffff;
-}
-
-/* =========================================
-   CONFIGURAÇÃO GERAL
-========================================= */
+/* BASE */
 
 .massage-hero,
 .massage-introduction,
@@ -25,6 +12,7 @@
 .massage-brand-section,
 .massage-final {
     width: 100%;
+    min-width: 0;
     box-sizing: border-box;
 }
 
@@ -50,22 +38,17 @@
 .massage-hero {
     position: relative;
     isolation: isolate;
-
-    width: 100%;
-    min-height: 680px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
+    width: 100%;
+    min-height: 680px;
     padding: 100px 6%;
-
     overflow: hidden;
-
     background:
         linear-gradient(
-            rgba(25, 24, 20, 0.45),
-            rgba(25, 24, 20, 0.65)
+            rgba(25, 24, 20, .45),
+            rgba(25, 24, 20, .65)
         ),
         url("../img/massagens/banner-massagens.jpg")
         center 50% / cover no-repeat;
@@ -75,46 +58,37 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-
     background: linear-gradient(
         90deg,
-        rgba(20, 19, 16, 0.68) 0%,
-        rgba(20, 19, 16, 0.32) 60%,
-        rgba(20, 19, 16, 0.15) 100%
+        rgba(20, 19, 16, .68) 0%,
+        rgba(20, 19, 16, .32) 60%,
+        rgba(20, 19, 16, .15) 100%
     );
 }
 
 .massage-hero-content {
     position: relative;
     z-index: 2;
-
     width: 100%;
     max-width: 850px;
-
     margin: 0 auto;
-
     text-align: center;
-
     animation: massageFadeUp 1s ease both;
 }
 
 .massage-eyebrow {
     display: block;
     margin-bottom: 30px;
-
-    color: var(--massage-gold-light);
-
+    color: var(--massage-gold-light, #d9c294);
     font-size: 10px;
-    letter-spacing: 4px;
     font-weight: 500;
+    letter-spacing: 4px;
 }
 
 .massage-hero h1 {
     margin: 0;
-
-    color: var(--massage-white);
-
-    font-family: Georgia, serif;
+    color: var(--massage-white, #fffefa);
+    font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(48px, 7vw, 88px);
     font-weight: 400;
     line-height: 1.08;
@@ -122,54 +96,44 @@
 
 .massage-hero h1 em {
     display: block;
-
-    color: var(--massage-gold-light);
+    color: var(--massage-gold-light, #d9c294);
     font-weight: 400;
 }
 
 .massage-hero-content p {
     max-width: 570px;
-
     margin: 30px auto 38px;
-
-    color: rgba(255, 255, 255, 0.88);
-
+    color: rgba(255, 255, 255, .88);
     font-size: 14px;
     line-height: 2;
 }
 
 .massage-hero-button {
     min-height: 55px;
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 25px;
-
     padding: 0 30px;
-
-    border: 1px solid var(--massage-gold-light);
-
-    color: var(--massage-white);
+    border: 1px solid var(--massage-gold-light, #d9c294);
+    color: var(--massage-white, #fffefa);
     text-decoration: none;
-
     font-size: 9px;
     letter-spacing: 2px;
-
     transition:
-        background 0.35s ease,
-        color 0.35s ease,
-        transform 0.35s ease;
+        background .35s ease,
+        color .35s ease,
+        transform .35s ease;
 }
 
 .massage-hero-button span {
     font-size: 18px;
-    transition: transform 0.35s ease;
+    transition: transform .35s ease;
 }
 
 .massage-hero-button:hover {
-    background: var(--massage-gold);
-    color: var(--massage-white);
+    background: var(--massage-gold, #b49a68);
+    color: #fff;
     transform: translateY(-3px);
 }
 
@@ -181,9 +145,7 @@
     position: absolute;
     right: 6%;
     bottom: 35px;
-
-    color: rgba(255, 255, 255, 0.7);
-
+    color: rgba(255, 255, 255, .7);
     font-size: 8px;
     letter-spacing: 3px;
 }
@@ -194,19 +156,14 @@
 
 .massage-introduction {
     padding: 115px 6% 110px;
-
-    background: var(--massage-bg);
-
+    background: var(--massage-bg, #f8f6f1);
     text-align: center;
 }
 
 .massage-section-eyebrow {
     display: block;
-
     margin-bottom: 22px;
-
-    color: var(--massage-gold);
-
+    color: var(--massage-gold, #b49a68);
     font-size: 9px;
     font-weight: 500;
     letter-spacing: 3px;
@@ -217,10 +174,8 @@
 .massage-brand-content h2,
 .massage-final h2 {
     margin: 0;
-
-    color: var(--massage-dark);
-
-    font-family: Georgia, serif;
+    color: var(--massage-ink, #292820);
+    font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(34px, 4vw, 54px);
     font-weight: 400;
     line-height: 1.2;
@@ -230,17 +185,14 @@
 .massage-experiences-header h2 em,
 .massage-brand-content h2 em,
 .massage-final h2 em {
-    color: var(--massage-gold);
+    color: var(--massage-gold, #b49a68);
     font-weight: 400;
 }
 
 .massage-introduction p {
     max-width: 620px;
-
     margin: 25px auto 0;
-
-    color: var(--massage-muted);
-
+    color: var(--massage-muted, #898274);
     font-size: 14px;
     line-height: 2;
 }
@@ -251,19 +203,16 @@
 
 .massage-experiences {
     padding: 100px 6% 120px;
-
-    background: var(--massage-bg-secondary);
+    background: var(--massage-bg-soft, #eee9df);
 }
 
 .massage-experiences-header {
     width: 100%;
     max-width: 1450px;
-
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: 35px;
-
     margin: 0 auto 55px;
 }
 
@@ -273,129 +222,92 @@
 
 .massage-experiences-header > p {
     max-width: 330px;
-
     margin: 0 0 8px;
-
-    color: var(--massage-muted);
-
+    color: var(--massage-muted, #898274);
     font-size: 13px;
     line-height: 1.9;
 }
 
-/* GRID */
-
 .massage-experiences-grid {
     width: 100%;
     max-width: 1450px;
-
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-
     gap: 25px;
-
     margin: 0 auto;
 }
 
 /* =========================================
-   CARD
+   CARDS
 ========================================= */
 
 .massage-card {
     min-width: 0;
-
     display: flex;
     flex-direction: column;
-
     overflow: hidden;
-
-    background: var(--massage-bg);
-
-    border: 1px solid rgba(180, 154, 104, 0.22);
-
+    background: var(--massage-white, #fffefa);
+    border: 1px solid rgba(180, 154, 104, .22);
     transition:
-        transform 0.4s ease,
-        box-shadow 0.4s ease,
-        border-color 0.4s ease;
+        transform .4s ease,
+        box-shadow .4s ease,
+        border-color .4s ease;
 }
 
 .massage-card:hover {
-    transform: translateY(-8px);
-
-    border-color: rgba(180, 154, 104, 0.7);
-
-    box-shadow: 0 18px 40px rgba(48, 42, 30, 0.10);
+    transform: translateY(-6px);
+    border-color: rgba(180, 154, 104, .65);
+    box-shadow: 0 18px 40px rgba(48, 42, 30, .09);
 }
-
-/* IMAGEM DO CARD */
 
 .massage-card-image {
     position: relative;
-
     width: 100%;
     height: 260px;
-
     overflow: hidden;
-
-    background: #d8d0c2;
+    background: var(--massage-bg-soft, #eee9df);
 }
 
 .massage-card-image img {
     width: 100%;
     height: 100%;
-
     object-fit: cover;
     object-position: center;
-
-    transition: transform 0.8s ease;
+    transition: transform .8s ease;
 }
 
 .massage-card:hover .massage-card-image img {
-    transform: scale(1.07);
+    transform: scale(1.06);
 }
-
-/* NÚMERO */
 
 .massage-card-number {
     position: absolute;
     top: 18px;
     left: 18px;
-
     width: 38px;
     height: 38px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
-    background: rgba(41, 39, 32, 0.82);
-
-    border: 1px solid rgba(214, 183, 122, 0.7);
-
-    color: var(--massage-gold-light);
-
+    background: rgba(38, 56, 45, .88);
+    border: 1px solid rgba(217, 194, 148, .7);
+    color: var(--massage-gold-light, #d9c294);
     font-family: Georgia, serif;
     font-size: 15px;
 }
 
-/* CONTEÚDO */
-
 .massage-card-content {
     flex: 1;
-
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-
     padding: 28px 25px 30px;
 }
 
 .massage-card-category {
     display: block;
-
     margin-bottom: 15px;
-
-    color: var(--massage-gold);
-
+    color: var(--massage-gold, #b49a68);
     font-size: 8px;
     font-weight: 500;
     letter-spacing: 2px;
@@ -403,10 +315,8 @@
 
 .massage-card-content h3 {
     margin: 0 0 17px;
-
-    color: var(--massage-dark);
-
-    font-family: Georgia, serif;
+    color: var(--massage-ink, #292820);
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 24px;
     font-weight: 400;
     line-height: 1.25;
@@ -414,62 +324,58 @@
 
 .massage-card-content p {
     margin: 0 0 28px;
-
-    color: var(--massage-muted);
-
+    color: var(--massage-muted, #898274);
     font-size: 12px;
     line-height: 1.9;
 }
 
-/* BOTÃO DO CARD */
-
 .massage-card-button {
     min-height: 43px;
-
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-
     margin-top: auto;
     padding: 0 16px;
-
-    border: 1px solid var(--massage-gold);
-
-    color: #9d8251;
+    border: 1px solid var(--massage-gold, #b49a68);
+    color: var(--anavrin-green, #35483b);
     text-decoration: none;
-
     font-size: 8px;
     font-weight: 500;
     letter-spacing: 1.3px;
-
     transition:
-        background 0.35s ease,
-        color 0.35s ease,
-        border-color 0.35s ease;
+        background .35s ease,
+        color .35s ease,
+        border-color .35s ease;
 }
 
 .massage-card-button span {
     font-size: 16px;
-
-    transition: transform 0.35s ease;
+    transition: transform .35s ease;
 }
 
 .massage-card-button:hover {
-    background: var(--massage-gold);
-    border-color: var(--massage-gold);
-    color: var(--massage-white);
+    background: var(--anavrin-green, #35483b);
+    border-color: var(--anavrin-green, #35483b);
+    color: var(--massage-white, #fffefa);
 }
 
 .massage-card-button:hover span {
     transform: translate(3px, -3px);
 }
 
+.massage-card-button:focus-visible,
+.massage-hero-button:focus-visible,
+.massage-brand-content > a:focus-visible,
+.massage-final > a:focus-visible {
+    outline: 2px solid var(--massage-gold, #b49a68);
+    outline-offset: 4px;
+}
+
 /* CARD LARGO — SESSÃO CASAL */
 
 .massage-card-wide {
     grid-column: span 2;
-
     display: grid;
     grid-template-columns: 1fr 1fr;
 }
@@ -481,7 +387,6 @@
 
 .massage-card-wide .massage-card-content {
     justify-content: center;
-
     padding: 35px;
 }
 
@@ -490,17 +395,13 @@
 ========================================= */
 
 .massage-brand-section {
-    width: 100%;
-
     display: grid;
     grid-template-columns: 1fr 1fr;
-
-    background: var(--massage-dark);
+    background: var(--anavrin-green-dark, #26382d);
 }
 
 .massage-brand-image {
     min-height: 580px;
-
     overflow: hidden;
 }
 
@@ -508,10 +409,8 @@
     width: 100%;
     height: 100%;
     min-height: 580px;
-
     object-fit: cover;
-
-    transition: transform 0.8s ease;
+    transition: transform .8s ease;
 }
 
 .massage-brand-section:hover .massage-brand-image img {
@@ -523,55 +422,44 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-
     padding: 90px 12%;
 }
 
 .massage-brand-content .massage-section-eyebrow {
-    color: var(--massage-gold-light);
+    color: var(--massage-gold-light, #d9c294);
 }
 
 .massage-brand-content h2 {
-    color: var(--massage-white);
-
+    color: var(--massage-white, #fffefa);
     font-size: clamp(38px, 4vw, 55px);
 }
 
 .massage-brand-content h2 em {
-    color: var(--massage-gold-light);
+    color: var(--massage-gold-light, #d9c294);
 }
 
 .massage-brand-content p {
     max-width: 470px;
-
     margin: 25px 0 35px;
-
-    color: rgba(255, 255, 255, 0.72);
-
+    color: rgba(255, 255, 255, .76);
     font-size: 13px;
     line-height: 2;
 }
 
 .massage-brand-content > a {
     min-height: 50px;
-
     display: inline-flex;
     align-items: center;
     gap: 22px;
-
     padding: 0 24px;
-
-    border: 1px solid var(--massage-gold-light);
-
-    color: var(--massage-gold-light);
+    border: 1px solid var(--massage-gold-light, #d9c294);
+    color: var(--massage-gold-light, #d9c294);
     text-decoration: none;
-
     font-size: 9px;
     letter-spacing: 1.5px;
-
     transition:
-        background 0.35s ease,
-        color 0.35s ease;
+        background .35s ease,
+        color .35s ease;
 }
 
 .massage-brand-content > a span {
@@ -579,29 +467,24 @@
 }
 
 .massage-brand-content > a:hover {
-    background: var(--massage-gold);
-    color: var(--massage-white);
+    background: var(--massage-gold, #b49a68);
+    color: var(--massage-white, #fffefa);
 }
 
 /* =========================================
-   FINAL
+   CHAMADA FINAL
 ========================================= */
 
 .massage-final {
     padding: 110px 6% 120px;
-
-    background: var(--massage-bg);
-
+    background: var(--massage-bg, #f8f6f1);
     text-align: center;
 }
 
 .massage-final > span {
     display: block;
-
     margin-bottom: 24px;
-
-    color: var(--massage-gold);
-
+    color: var(--massage-gold, #b49a68);
     font-size: 9px;
     letter-spacing: 3px;
 }
@@ -612,48 +495,38 @@
 
 .massage-final p {
     max-width: 500px;
-
     margin: 23px auto 32px;
-
-    color: var(--massage-muted);
-
+    color: var(--massage-muted, #898274);
     font-size: 13px;
     line-height: 1.9;
 }
 
 .massage-final > a {
     min-height: 53px;
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     padding: 0 30px;
-
-    background: var(--massage-gold);
-    border: 1px solid var(--massage-gold);
-
-    color: var(--massage-white);
+    background: var(--anavrin-green, #35483b);
+    border: 1px solid var(--anavrin-green, #35483b);
+    color: var(--massage-white, #fffefa);
     text-decoration: none;
-
     font-size: 9px;
     letter-spacing: 2px;
-
     transition:
-        background 0.35s ease,
-        color 0.35s ease,
-        transform 0.35s ease;
+        background .35s ease,
+        color .35s ease,
+        transform .35s ease;
 }
 
 .massage-final > a:hover {
     background: transparent;
-    color: var(--massage-gold);
-
+    color: var(--anavrin-green, #35483b);
     transform: translateY(-3px);
 }
 
 /* =========================================
-   ANIMAÇÕES
+   ANIMAÇÃO
 ========================================= */
 
 @keyframes massageFadeUp {
@@ -673,7 +546,6 @@
 ========================================= */
 
 @media (max-width: 1200px) {
-
     .massage-experiences-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -692,7 +564,6 @@
 ========================================= */
 
 @media (max-width: 900px) {
-
     .massage-hero {
         min-height: 600px;
     }
@@ -727,12 +598,9 @@
 ========================================= */
 
 @media (max-width: 650px) {
-
     .massage-hero {
         min-height: 570px;
-
         padding: 90px 7%;
-
         background-position: center;
     }
 
@@ -742,7 +610,6 @@
 
     .massage-eyebrow {
         margin-bottom: 25px;
-
         font-size: 8px;
         letter-spacing: 2.5px;
     }
@@ -753,17 +620,14 @@
 
     .massage-hero-content p {
         margin: 25px auto 30px;
-
         font-size: 12px;
         line-height: 1.9;
     }
 
     .massage-hero-button {
         min-height: 50px;
-
         padding: 0 18px;
         gap: 12px;
-
         font-size: 8px;
         letter-spacing: 1.3px;
     }
@@ -772,14 +636,10 @@
         right: 0;
         left: 0;
         bottom: 22px;
-
         text-align: center;
-
         font-size: 7px;
         letter-spacing: 2px;
     }
-
-    /* INTRODUÇÃO */
 
     .massage-introduction {
         padding: 80px 7%;
@@ -793,8 +653,6 @@
         font-size: 12px;
         line-height: 1.9;
     }
-
-    /* EXPERIÊNCIAS */
 
     .massage-experiences {
         padding: 75px 6% 85px;
@@ -839,14 +697,10 @@
 
     .massage-card-button {
         width: 100%;
-        justify-content: space-between;
     }
-
-    /* CARD CASAL */
 
     .massage-card-wide {
         grid-column: auto;
-
         display: flex;
         flex-direction: column;
     }
@@ -859,8 +713,6 @@
     .massage-card-wide .massage-card-content {
         padding: 25px 22px 27px;
     }
-
-    /* BRAND */
 
     .massage-brand-image,
     .massage-brand-image img {
@@ -880,8 +732,6 @@
         font-size: 12px;
     }
 
-    /* FINAL */
-
     .massage-final {
         padding: 80px 7% 90px;
     }
@@ -897,7 +747,6 @@
     .massage-final > a {
         min-height: 50px;
         padding: 0 20px;
-
         font-size: 8px;
         letter-spacing: 1.5px;
     }
@@ -908,7 +757,6 @@
 ========================================= */
 
 @media (max-width: 380px) {
-
     .massage-hero h1 {
         font-size: 40px;
     }
@@ -942,7 +790,6 @@
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
     .massage-hero-content {
         animation: none;
     }
@@ -955,142 +802,5 @@
     .massage-brand-content > a,
     .massage-final > a {
         transition: none;
-    }
-}
-.massage-hero {
-    position: relative;
-    width: 100%;
-    min-height: 600px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background: #25251d;
-}
-
-/* Imagem de fundo */
-.massage-hero-background {
-    position: absolute;
-    inset: 0;
-    background-image: url("/static/img/banner/MassagemRelaxante.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    z-index: 0;
-}
-
-/* Camada escura para destacar o texto */
-.massage-hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        rgba(25, 25, 19, 0.78) 0%,
-        rgba(25, 25, 19, 0.48) 55%,
-        rgba(25, 25, 19, 0.30) 100%
-    );
-    z-index: 1;
-}
-
-/* Conteúdo */
-.massage-hero-content {
-    position: relative;
-    z-index: 2;
-    width: 90%;
-    max-width: 900px;
-    text-align: center;
-    padding: 100px 20px;
-    color: #fff;
-}
-
-.massage-eyebrow {
-    display: block;
-    margin-bottom: 25px;
-    color: #d4c29a;
-    font-size: 12px;
-    letter-spacing: 4px;
-}
-
-.massage-hero-content h1 {
-    font-family: "Cormorant Garamond", serif;
-    font-size: clamp(48px, 7vw, 82px);
-    font-weight: 400;
-    line-height: 1.05;
-    margin-bottom: 25px;
-}
-
-.massage-hero-content h1 em {
-    display: block;
-    color: #d4c29a;
-    font-weight: 400;
-}
-
-.massage-hero-content p {
-    max-width: 600px;
-    margin: 0 auto 35px;
-    font-size: 16px;
-    line-height: 1.9;
-    color: rgba(255, 255, 255, 0.88);
-}
-
-.massage-hero-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 18px;
-    padding: 16px 28px;
-    border: 1px solid #c5b184;
-    color: #fff;
-    text-decoration: none;
-    font-size: 11px;
-    letter-spacing: 2px;
-    transition: 0.3s ease;
-}
-
-.massage-hero-button:hover {
-    background: #a18d60;
-    border-color: #a18d60;
-}
-
-.massage-hero-button span {
-    font-size: 18px;
-}
-
-.massage-hero-caption {
-    position: absolute;
-    z-index: 2;
-    bottom: 25px;
-    left: 0;
-    width: 100%;
-    text-align: center;
-    color: #d4c29a;
-    font-size: 10px;
-    letter-spacing: 3px;
-}
-
-/* Responsividade */
-@media (max-width: 768px) {
-    .massage-hero {
-        min-height: 520px;
-    }
-
-    .massage-hero-background {
-        background-position: center;
-    }
-
-    .massage-hero-overlay {
-        background: rgba(25, 25, 19, 0.62);
-    }
-
-    .massage-hero-content {
-        padding: 80px 20px;
-    }
-
-    .massage-hero-content p {
-        font-size: 14px;
-    }
-
-    .massage-eyebrow {
-        font-size: 10px;
-        letter-spacing: 2px;
     }
 }
