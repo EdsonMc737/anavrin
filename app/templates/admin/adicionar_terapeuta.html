@@ -3,8 +3,6 @@
 
 {% block title %}Adicionar terapeuta | Anavrin{% endblock %}
 
-
-
 {% block content %}
 
 <div class="admin-page-title">
@@ -56,8 +54,25 @@
             </div>
 
             <div class="form-field">
-                <label for="unidade">Unidade</label>
-                <input type="text" id="unidade" name="unidade" maxlength="100">
+                <label for="unidade_id">Unidade *</label>
+
+                {% if administrador.perfil == "central" %}
+                    <select id="unidade_id" name="unidade_id" required>
+                        <option value="">Selecione a unidade</option>
+
+                        {% for unidade in unidades %}
+                            <option value="{{ unidade.id }}">
+                                {{ unidade.nome }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                {% else %}
+                    <input
+                        type="text"
+                        value="{{ administrador.unidade.nome if administrador.unidade else '' }}"
+                        disabled
+                    >
+                {% endif %}
             </div>
 
             <div class="form-field">

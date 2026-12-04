@@ -21,6 +21,11 @@
             <a href="{{ url_for('admin.historico_atividades') }}">
                 Histórico de atividades
             </a>
+           {% if administrador and administrador.perfil == "central" %}
+                <a href="{{ url_for('admin.administradores') }}">
+                    Administradores
+                </a>
+            {% endif %}
 
             <form method="POST"
                   action="{{ url_for('admin.logout') }}">

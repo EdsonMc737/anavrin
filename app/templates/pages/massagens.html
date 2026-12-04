@@ -3,10 +3,6 @@
 
 {% block title %}Massagens e Experiências | Anavrin{% endblock %}
 
-{% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/massagens.css') }}">
-{% endblock %}
-
 {% block content %}
 
 {% include 'include/banner_massagem.html' %}
@@ -267,6 +263,7 @@
     </div>
 
 </section>
+{% include 'include/comp_outras_terapeuta.html' %}
 {% include 'include/banner_rodape.html' %}
 
 {% endblock %}

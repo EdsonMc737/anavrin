@@ -171,6 +171,74 @@
     color: var(--anavrin-white, #fff);
 }
 
+/* INDICADOR DE PRESENÇA */
+
+.team-presence {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 13px;
+    padding: 7px 10px;
+    border-radius: 3px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 1;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+/* PRESENTE — PONTO VERDE PULSANTE */
+
+.team-presence-inside {
+    background: #35483b;
+}
+
+.team-presence-inside::before {
+    content: "";
+    display: inline-block;
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #65e58a;
+    box-shadow: 0 0 7px rgba(101, 229, 138, .8);
+    animation: anavrin-team-online-pulse 1.8s ease-in-out infinite;
+}
+
+/* FORA — PONTO VERMELHO */
+
+.team-presence-outside {
+    background: #77766f;
+}
+
+.team-presence-outside::before {
+    content: "";
+    display: inline-block;
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff5555;
+    box-shadow: 0 0 5px rgba(255, 85, 85, .5);
+}
+
+/* ANIMAÇÃO DO PONTO VERDE */
+
+@keyframes anavrin-team-online-pulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 7px rgba(101, 229, 138, .8);
+    }
+
+    50% {
+        opacity: .45;
+        box-shadow: 0 0 2px rgba(101, 229, 138, .4);
+    }
+}
+
 /* ESPECIALIDADES */
 
 .therapist-specialty {
@@ -414,5 +482,9 @@
 
     .therapist-card-link:hover .therapist-image img {
         transform: none;
+    }
+
+    .team-presence-inside::before {
+        animation: none;
     }
 }

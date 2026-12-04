@@ -39,6 +39,15 @@
                     </span>
 
                     <h3>{{ terapeuta.nome }}</h3>
+                  {% if terapeuta.presenca == "dentro" %}
+                    <span class="team-presence team-presence-inside">
+                        Presente na casa
+                    </span>
+                {% else %}
+                    <span class="team-presence team-presence-outside">
+                        Fora da casa
+                    </span>
+                {% endif %}
 
                     {% if terapeuta.status_equipe == "NOVA" %}
                         <span class="team-status">Nova integrante</span>

@@ -11,9 +11,7 @@
     background: var(--massage-bg-soft, #eee9df);
 }
 
-/* =========================================
-   CABEÇALHO
-========================================= */
+/* CABEÇALHO */
 
 .other-therapists-header {
     max-width: 1200px;
@@ -58,9 +56,7 @@
     line-height: 1.4;
 }
 
-/* =========================================
-   JANELA DO CARROSSEL
-========================================= */
+/* JANELA DO CARROSSEL */
 
 .other-therapists-window {
     width: 100%;
@@ -97,9 +93,7 @@
     );
 }
 
-/* =========================================
-   FAIXA ANIMADA
-========================================= */
+/* FAIXA ANIMADA */
 
 .other-therapists-track {
     display: flex;
@@ -130,9 +124,7 @@
     animation-play-state: paused;
 }
 
-/* =========================================
-   CARD
-========================================= */
+/* CARD */
 
 .other-therapist-card {
     display: flex;
@@ -143,11 +135,11 @@
     color: var(--anavrin-green, #35483b);
 }
 
-/* =========================================
-   FOTOGRAFIA
-========================================= */
+/* FOTOGRAFIA */
 
 .other-therapist-photo {
+    position: relative;
+    display: block;
     width: 100%;
     height: 350px;
     overflow: hidden;
@@ -155,6 +147,8 @@
 }
 
 .other-therapist-photo img {
+    position: relative;
+    z-index: 0;
     display: block;
     width: 100%;
     height: 100%;
@@ -167,9 +161,77 @@
     transform: scale(1.055);
 }
 
-/* =========================================
-   NOME DA TERAPEUTA
-========================================= */
+/* STATUS ONLINE / OFFLINE */
+
+.other-therapist-presence {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 3px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #fff;
+    line-height: 1;
+    pointer-events: none;
+}
+
+/* ONLINE — PONTO VERDE PULSANTE */
+
+.other-therapist-presence.inside {
+    background: #35483b;
+}
+
+.other-therapist-presence.inside::before {
+    content: "";
+    display: inline-block;
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #65e58a;
+    box-shadow: 0 0 7px rgba(101, 229, 138, 0.8);
+    animation: anavrin-online-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes anavrin-online-pulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 7px rgba(101, 229, 138, 0.8);
+    }
+
+    50% {
+        opacity: .45;
+        box-shadow: 0 0 2px rgba(101, 229, 138, 0.4);
+    }
+}
+
+/* OFFLINE — PONTO VERMELHO */
+
+.other-therapist-presence.outside {
+    background: #77766f;
+}
+
+.other-therapist-presence.outside::before {
+    content: "";
+    display: inline-block;
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #ff5555;
+    box-shadow: 0 0 5px rgba(255, 85, 85, 0.5);
+}
+
+/* NOME DA TERAPEUTA */
 
 .other-therapist-name {
     display: block;
@@ -183,9 +245,7 @@
     transition: color .35s ease;
 }
 
-/* =========================================
-   IDENTIFICAÇÃO
-========================================= */
+/* IDENTIFICAÇÃO */
 
 .other-therapist-role {
     display: block;
@@ -202,18 +262,14 @@
     color: var(--anavrin-olive, #858c72);
 }
 
-/* =========================================
-   FOCO ACESSÍVEL
-========================================= */
+/* FOCO ACESSÍVEL */
 
 .other-therapist-card:focus-visible {
     outline: 2px solid var(--massage-gold, #b49a68);
     outline-offset: 5px;
 }
 
-/* =========================================
-   TABLETS
-========================================= */
+/* TABLETS */
 
 @media (max-width: 768px) {
     .anavrin-other-therapists {
@@ -254,9 +310,7 @@
     }
 }
 
-/* =========================================
-   CELULARES
-========================================= */
+/* CELULARES */
 
 @media (max-width: 480px) {
     .anavrin-other-therapists {
@@ -290,7 +344,7 @@
     }
 
     .other-therapist-photo {
-        height: 265px;
+        height: 300px;
     }
 
     .other-therapist-name {
@@ -303,9 +357,7 @@
     }
 }
 
-/* =========================================
-   ACESSIBILIDADE
-========================================= */
+/* ACESSIBILIDADE */
 
 @media (prefers-reduced-motion: reduce) {
     .other-therapists-track {
@@ -315,5 +367,9 @@
 
     .other-therapist-photo img {
         transition: none;
+    }
+
+    .other-therapist-presence.inside::before {
+        animation: none;
     }
 }

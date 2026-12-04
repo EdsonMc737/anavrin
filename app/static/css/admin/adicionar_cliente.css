@@ -1,0 +1,233 @@
+
+/* =========================================
+   ANAVRIN - CADASTRO DE CLIENTE
+========================================= */
+
+.gestao-admin {
+    width: 100%;
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 40px;
+    background: var(--anavrin-white);
+    border: 1px solid var(--anavrin-border);
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(38, 33, 24, 0.06);
+    box-sizing: border-box;
+}
+
+/* CABEÇALHO */
+
+.gestao-admin__cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--massage-line);
+}
+
+.gestao-admin__cabecalho h2 {
+    margin: 0 0 8px;
+    color: var(--anavrin-green);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.gestao-admin__cabecalho p {
+    margin: 0;
+    color: var(--anavrin-text);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* FORMULÁRIO */
+
+.gestao-admin__formulario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 22px;
+}
+
+/* CAMPOS */
+
+.gestao-admin__formulario .form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 9px;
+}
+
+.gestao-admin__formulario .form-group label {
+    color: var(--anavrin-green);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.gestao-admin__formulario input,
+.gestao-admin__formulario select,
+.gestao-admin__formulario textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    background: var(--anavrin-cream);
+    border: 1px solid var(--anavrin-border);
+    border-radius: 9px;
+    color: var(--massage-ink);
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.25s ease;
+}
+
+/* PLACEHOLDER */
+
+.gestao-admin__formulario input::placeholder,
+.gestao-admin__formulario textarea::placeholder {
+    color: var(--massage-muted);
+}
+
+/* FOCO */
+
+.gestao-admin__formulario input:focus,
+.gestao-admin__formulario select:focus,
+.gestao-admin__formulario textarea:focus {
+    background: var(--anavrin-white);
+    border-color: var(--massage-gold);
+    box-shadow: 0 0 0 3px rgba(180, 154, 104, 0.13);
+}
+
+/* CAMPOS DESABILITADOS */
+
+.gestao-admin__formulario input:disabled {
+    background: var(--anavrin-sand);
+    color: var(--anavrin-text);
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+/* SELECT */
+
+.gestao-admin__formulario select {
+    cursor: pointer;
+}
+
+/* TEXTAREA */
+
+.gestao-admin__formulario .form-group:has(textarea) {
+    grid-column: 1 / -1;
+}
+
+.gestao-admin__formulario textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* AÇÕES */
+
+.gestao-admin__acoes {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+    padding-top: 25px;
+    border-top: 1px solid var(--anavrin-border);
+}
+
+/* BOTÕES */
+
+.gestao-admin__botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 145px;
+    padding: 13px 24px;
+    border: 1px solid var(--anavrin-green);
+    border-radius: 9px;
+    background: var(--anavrin-green);
+    color: var(--anavrin-white);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.gestao-admin__botao:hover {
+    background: var(--anavrin-green-dark);
+    border-color: var(--anavrin-green-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(38, 56, 45, 0.16);
+}
+
+/* BOTÃO CANCELAR */
+
+.gestao-admin__acoes a.gestao-admin__botao {
+    background: transparent;
+    color: var(--anavrin-green);
+    border-color: var(--anavrin-border);
+}
+
+.gestao-admin__acoes a.gestao-admin__botao:hover {
+    background: var(--anavrin-sand);
+    border-color: var(--massage-gold);
+    color: var(--anavrin-green-dark);
+    box-shadow: none;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .gestao-admin {
+        margin: 20px auto;
+        padding: 25px 20px;
+        border-radius: 13px;
+    }
+
+    .gestao-admin__cabecalho h2 {
+        font-size: 1.5rem;
+    }
+
+    .gestao-admin__formulario {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .gestao-admin__formulario .form-group:has(textarea) {
+        grid-column: auto;
+    }
+
+    .gestao-admin__acoes {
+        grid-column: auto;
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .gestao-admin__botao {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .gestao-admin {
+        padding: 20px 15px;
+    }
+
+    .gestao-admin__cabecalho h2 {
+        font-size: 1.35rem;
+    }
+
+    .gestao-admin__formulario input,
+    .gestao-admin__formulario select,
+    .gestao-admin__formulario textarea {
+        padding: 12px;
+    }
+}

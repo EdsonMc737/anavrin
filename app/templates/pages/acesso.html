@@ -1,0 +1,62 @@
+
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/acesso.css') }}">
+{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="pagina-acesso">
+    <div class="acesso-container">
+
+        <span class="acesso-subtitulo">ANAVRIN SPA & BEM-ESTAR</span>
+
+        <h1>Bem-vindo à Anavrin</h1>
+
+        <p class="acesso-descricao">
+            Escolha como deseja acessar nossa plataforma.
+        </p>
+
+        <div class="acesso-opcoes">
+
+           <a href="{{ url_for('home.area_paciente') }}" class="acesso-card">
+                <span class="acesso-icone">
+                    <i class="fa-solid fa-spa"></i>
+                </span>
+                <h2>Área do Paciente</h2>
+                <p>Acesse sua conta ou faça seu cadastro.</p>
+                <span class="acesso-link">ACESSAR</span>
+            </a>
+
+            <a href="{{ url_for('home.area_terapeuta_login') }}"
+               class="acesso-card">
+               <span class="acesso-icone">
+                    <i class="fa-solid fa-leaf"></i>
+                </span>
+                <h2>Área da Terapeuta</h2>
+                <p>Consulte sua agenda e registre sua presença.</p>
+                <span class="acesso-link">ACESSAR</span>
+            </a>
+
+            <a href="{{ url_for('admin.login') }}"
+               class="acesso-card">
+              <span class="acesso-icone">
+                    <i class="fa-solid fa-gem"></i>
+                </span>
+                                <h2>Área Administrativa</h2>
+                <p>Acesso restrito à equipe administrativa.</p>
+                <span class="acesso-link">ACESSAR</span>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block footer %}{% endblock %}

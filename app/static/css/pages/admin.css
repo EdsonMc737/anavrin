@@ -17,6 +17,9 @@
 @import url('../admin/admin_arquivadas.css');
 @import url('../admin/admin_historico.css');
 @import url('../admin/admin_agenda.css');
+@import url('../admin/administradores.css');
+@import url('../admin/adicionar_cliente.css');
+
 
 /* 4. MODAIS */
 @import url('../admin/modal_agenda.css');

@@ -2,6 +2,7 @@
 @import url('pages/index.css');
 @import url('pages/massagens.css');
 @import url('pages/unidades.css');
+@import url('pages/acesso.css');
 
 
 @import url('include/navmenu.css');
@@ -18,6 +19,8 @@
 @import url('include/comp_outras_terapeutas.css');
 @import url('include/comp_banner_perfil.css');
 @import url('include/banner_terapeutas.css');
+@import url('include/area_terapeuta_login.css');
+@import url('include/area_terapeuta.css');
 
 
 
@@ -26,6 +29,7 @@
     --secondary-color: #c9a96e;
     --background-color: #f5f5f5;
     --font-primary: Arial, sans-serif;
+
     --anavrin-green: #35483b;
     --anavrin-green-dark: #26382d;
     --anavrin-olive: #858c72;
@@ -46,3 +50,4 @@
     --massage-line: rgba(180, 154, 104, .28);
     --massage-shadow: 0 24px 65px rgba(38, 33, 24, .11);
 }
+

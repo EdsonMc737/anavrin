@@ -1,6 +1,8 @@
 
 {% extends 'base_admin.html' %}
 
+{% block admin_menu %}{% endblock %}
+
 {% block content %}
 
 <div class="admin-login-page">
@@ -39,6 +41,7 @@
                 >
 
                 <label for="senha">Senha</label>
+               <div class="login-senha-container">
                 <input
                     type="password"
                     id="senha"
@@ -47,6 +50,16 @@
                     autocomplete="current-password"
                     required
                 >
+
+                <button
+                    type="button"
+                    id="alternar-senha"
+                    class="login-mostrar-senha"
+                    aria-label="Mostrar senha"
+                >
+                    Mostrar
+                </button>
+            </div>
 
                 <button type="submit" class="admin-button">
                     Entrar no painel
@@ -66,3 +79,4 @@
 </div>
 
 {% endblock %}
+<script src="{{ url_for('static', filename='js/include/login-admin.js') }}"></script>

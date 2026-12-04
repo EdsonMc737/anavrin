@@ -1,13 +1,30 @@
 
 from pathlib import Path
+from datetime import date
 
-from flask import Blueprint, abort, current_app, render_template
+from flask import (
+    Blueprint,
+    abort,
+    current_app,
+    flash,
+    redirect,
+    render_template,
+    request,
+    session,
+    url_for,
+)
 
 from app.models import (
     Terapeuta,
     CatalogoAtendimento,
     Ensaio,
+    AcessoTerapeuta,
+    AcessoCliente,
+    HistoricoPresencaTerapeuta,
+    Agendamento,
 )
+
+from werkzeug.security import check_password_hash, generate_password_hash
 
 
 home_bp = Blueprint("home", __name__)
@@ -18,23 +35,37 @@ home_bp = Blueprint("home", __name__)
 # ==================================================
 
 def carregar_terapeutas():
-
-    return (
+    terapeutas = (
         Terapeuta.query
         .filter_by(ativo=True)
         .order_by(Terapeuta.nome)
         .all()
     )
 
+    acessos = {
+        acesso.terapeuta_id: acesso
+        for acesso in AcessoTerapeuta.query.filter(
+            AcessoTerapeuta.terapeuta_id.in_(
+                [terapeuta.id for terapeuta in terapeutas]
+            )
+        ).all()
+    } if terapeutas else {}
+
+    for terapeuta in terapeutas:
+        acesso = acessos.get(terapeuta.id)
+        terapeuta.presenca = acesso.presenca if acesso else "fora"
+
+    return terapeutas
 
 def carregar_catalogo_atendimentos():
-
-    return (
-        CatalogoAtendimento.query
-        .order_by(CatalogoAtendimento.ordem)
-        .all()
-    )
-
+    return [
+        atendimento.valor
+        for atendimento in (
+            CatalogoAtendimento.query
+            .order_by(CatalogoAtendimento.ordem)
+            .all()
+        )
+    ]
 
 # ==================================================
 # CARREGAMENTO DAS FOTOGRAFIAS DO ENSAIO
@@ -235,9 +266,7 @@ def massagens():
         terapeutas_por_atendimento[atendimento] = [
             terapeuta
             for terapeuta in terapeutas
-            if atendimento in (
-                terapeuta.get("tipos_atendimento") or []
-            )
+            if atendimento in (terapeuta.tipos_atendimento or [])
         ]
 
     return render_template(
@@ -245,7 +274,9 @@ def massagens():
         title="Massagens e Experiências | Anavrin",
         catalogo_atendimentos=catalogo_atendimentos,
         terapeutas=terapeutas,
+        outras_terapeutas=terapeutas,
         terapeutas_por_atendimento=terapeutas_por_atendimento,
+        
     )
 
 
@@ -262,4 +293,229 @@ def unidades():
         "pages/unidades.html",
         title="Nossas Unidades | Anavrin",
         outras_terapeutas=outras_terapeutas,
+    )
+
+# ==================================================
+# ÁREA DA TERAPEUTA
+# ==================================================
+
+@home_bp.route("/area-terapeuta", methods=["GET", "POST"])
+def area_terapeuta_login():
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+        senha = request.form.get("senha", "")
+
+        acesso = AcessoTerapeuta.query.filter_by(email=email).first()
+
+        if not acesso or not check_password_hash(acesso.senha_hash, senha):
+            flash("E-mail ou senha inválidos.", "danger")
+            return redirect(url_for("home.area_terapeuta_login"))
+
+        terapeuta = Terapeuta.query.filter_by(
+            id=acesso.terapeuta_id,
+            ativo=True
+        ).first()
+
+        if not terapeuta:
+            flash("Acesso indisponível. Entre em contato com a administração.", "danger")
+            return redirect(url_for("home.area_terapeuta_login"))
+
+        session.pop("admin_id", None)
+        session.pop("admin_nome", None)
+
+        session["terapeuta_id"] = terapeuta.id
+        session["terapeuta_nome"] = terapeuta.nome
+
+        return redirect(url_for("home.area_terapeuta_painel"))
+
+    return render_template(
+        "pages/area_terapeuta_login.html",
+        title="Área da Terapeuta | Anavrin",
+    )
+@home_bp.route("/area-terapeuta/sair")
+def area_terapeuta_logout():
+    session.pop("terapeuta_id", None)
+    session.pop("terapeuta_nome", None)
+
+    flash("Você saiu da sua área com segurança.", "success")
+
+    return redirect(url_for("home.area_terapeuta_login"))
+
+@home_bp.route("/area-terapeuta/painel")
+def area_terapeuta_painel():
+    terapeuta_id = session.get("terapeuta_id")
+
+    if not terapeuta_id:
+        return redirect(url_for("home.area_terapeuta_login"))
+
+    terapeuta = Terapeuta.query.filter_by(
+        id=terapeuta_id,
+        ativo=True
+    ).first()
+
+    if not terapeuta:
+        session.pop("terapeuta_id", None)
+        session.pop("terapeuta_nome", None)
+        flash("Acesso indisponível. Faça login novamente.", "danger")
+        return redirect(url_for("home.area_terapeuta_login"))
+
+    acesso = AcessoTerapeuta.query.filter_by(
+        terapeuta_id=terapeuta.id
+    ).first()
+
+    if not acesso:
+        session.pop("terapeuta_id", None)
+        session.pop("terapeuta_nome", None)
+        return redirect(url_for("home.area_terapeuta_login"))
+
+    historico_presenca = (
+        HistoricoPresencaTerapeuta.query
+        .filter_by(terapeuta_id=terapeuta.id)
+        .order_by(HistoricoPresencaTerapeuta.registrado_em.desc())
+        .limit(30)
+        .all()
+    )
+    agendamentos = (
+        Agendamento.query
+        .filter_by(terapeuta_id=terapeuta.id)
+        .order_by(
+            Agendamento.data.asc(),
+            Agendamento.hora_inicio.asc()
+        )
+        .all()
+    )
+    hoje = date.today()
+
+    agendamentos_hoje = [
+        a for a in agendamentos
+        if a.data == hoje and a.status != "cancelado"
+    ]
+
+    proximos_agendamentos = [
+        a for a in agendamentos
+        if a.data > hoje and a.status != "cancelado"
+    ]
+    print(
+        "DEBUG AGENDA:",
+        repr(terapeuta.id),
+        Agendamento.query.filter_by(terapeuta_id=terapeuta.id).count(),
+        len(agendamentos)
+    )
+
+    return render_template(
+        "pages/area_terapeuta_painel.html",
+        title="Meu Painel | Anavrin",
+        terapeuta=terapeuta,
+        acesso=acesso,
+        agendamentos=agendamentos,
+        agendamentos_hoje=agendamentos_hoje,
+        proximos_agendamentos=proximos_agendamentos,
+        historico_presenca=historico_presenca,
+    )
+
+@home_bp.route("/area-terapeuta/presenca", methods=["POST"])
+def alterar_presenca():
+    terapeuta_id = session.get("terapeuta_id")
+
+    if not terapeuta_id:
+        return redirect(url_for("home.area_terapeuta_login"))
+
+    terapeuta = Terapeuta.query.filter_by(
+        id=terapeuta_id,
+        ativo=True
+    ).first()
+
+    if not terapeuta:
+        session.pop("terapeuta_id", None)
+        session.pop("terapeuta_nome", None)
+        return redirect(url_for("home.area_terapeuta_login"))
+
+    acesso = AcessoTerapeuta.query.filter_by(
+        terapeuta_id=terapeuta.id
+    ).first()
+
+    if not acesso:
+        return redirect(url_for("home.area_terapeuta_login"))
+
+    nova_presenca = request.form.get("presenca")
+
+    if nova_presenca not in ("dentro", "fora"):
+        abort(400)
+
+    # Não registra novamente se a presença já estiver nesse estado.
+    if nova_presenca == acesso.presenca:
+        flash("Sua presença já está registrada dessa forma.", "info")
+        return redirect(url_for("home.area_terapeuta_painel"))
+
+    from datetime import datetime
+    from app import db
+
+    agora = datetime.now()
+
+    acesso.presenca = nova_presenca
+    acesso.ultima_alteracao_presenca = agora
+
+    registro = HistoricoPresencaTerapeuta(
+        terapeuta_id=terapeuta.id,
+        presenca=nova_presenca,
+        registrado_em=agora
+    )
+
+    db.session.add(registro)
+    db.session.commit()
+
+    flash("Sua presença foi atualizada com sucesso.", "success")
+
+    return redirect(url_for("home.area_terapeuta_painel"))
+
+@home_bp.route("/acesso")
+def acesso():
+    return render_template(
+        "pages/acesso.html",
+        title="Acesso | Anavrin"
+    )
+@home_bp.route("/area-paciente")
+def area_paciente():
+    return render_template(
+        "pages/area_paciente.html",
+        title="Área do Paciente | Anavrin"
+    )
+@home_bp.route("/area-paciente/login", methods=["GET", "POST"])
+def area_paciente_login():
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+        senha = request.form.get("senha", "")
+
+        acesso = AcessoCliente.query.filter_by(email=email).first()
+
+        if not acesso or not check_password_hash(acesso.senha_hash, senha):
+            flash("E-mail ou senha inválidos.", "danger")
+            return redirect(url_for("home.area_paciente_login"))
+
+        if not acesso.email_verificado:
+            flash(
+                "Seu e-mail ainda não foi verificado.",
+                "warning"
+            )
+            return redirect(url_for("home.area_paciente_login"))
+
+        cliente = acesso.cliente
+
+        if not cliente or not cliente.ativo:
+            flash("Acesso indisponível.", "danger")
+            return redirect(url_for("home.area_paciente_login"))
+
+        session.pop("admin_id", None)
+        session.pop("admin_nome", None)
+        session.pop("terapeuta_id", None)
+        session.pop("terapeuta_nome", None)
+
+        session["paciente_id"] = cliente.id
+        session["paciente_nome"] = cliente.nome
+
+        return redirect(url_for("home.area_paciente"))
+
+    return render_template(
+        "pages/login_paciente.html",
+        title="Login do Paciente | Anavrin"
     )

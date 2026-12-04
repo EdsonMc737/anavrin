@@ -1,0 +1,394 @@
+/* =========================================
+   ANAVRIN SPA — PÁGINA DE ACESSO
+   Estética: Spa Boutique / Luxo Natural
+========================================= */
+
+.pagina-acesso {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    padding: 90px 28px;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 10% 15%,
+            rgba(190, 174, 137, 0.13),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #f8f6f0 0%,
+            #efede4 100%
+        );
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.acesso-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* IDENTIDADE DA MARCA */
+
+.acesso-subtitulo {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #a58b60;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+/* TÍTULO */
+
+.acesso-container h1 {
+    margin: 0 0 17px;
+    color: #34483b;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(38px, 5vw, 54px);
+    font-weight: 400;
+    letter-spacing: -1.2px;
+    line-height: 1.15;
+}
+
+/* DESCRIÇÃO */
+
+.acesso-descricao {
+    margin: 0 auto 65px;
+    color: #858579;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: .3px;
+    line-height: 1.8;
+}
+
+/* CARTÕES */
+
+.acesso-opcoes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+    align-items: stretch;
+}
+
+/* CARTÃO INDIVIDUAL */
+
+.acesso-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 315px;
+    padding: 48px 30px 38px;
+    box-sizing: border-box;
+
+    border: 1px solid rgba(165, 139, 96, 0.24);
+    border-radius: 4px;
+
+    background: rgba(255, 254, 250, 0.82);
+
+    color: inherit;
+    text-decoration: none;
+
+    box-shadow: 0 12px 35px rgba(48, 58, 45, 0.035);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease,
+        background .35s ease;
+}
+
+.acesso-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 42px;
+    height: 2px;
+    background: #b49a6b;
+    transform: translateX(-50%);
+    transition: width .35s ease;
+}
+
+.acesso-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(165, 139, 96, 0.55);
+    background: #fffefa;
+    box-shadow: 0 22px 50px rgba(48, 58, 45, 0.09);
+}
+
+.acesso-card:hover::before {
+    width: 75px;
+}
+
+/* NUMERAÇÃO */
+
+.acesso-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 54px;
+    height: 54px;
+    margin-bottom: 30px;
+
+    border: 1px solid rgba(165, 139, 96, 0.45);
+    border-radius: 50%;
+
+    background: transparent;
+    color: #a58b60;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 1px;
+
+    transition:
+        background .35s ease,
+        color .35s ease,
+        border-color .35s ease;
+}
+
+.acesso-card:hover .acesso-icone {
+    background: #34483b;
+    border-color: #34483b;
+    color: #fffefa;
+}
+
+/* TÍTULOS DOS CARTÕES */
+
+.acesso-card h2 {
+    margin: 0 0 15px;
+    color: #34483b;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+/* TEXTOS DOS CARTÕES */
+
+.acesso-card p {
+    max-width: 250px;
+    margin: 0 0 32px;
+
+    color: #858579;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+/* LINK DE ACESSO */
+
+.acesso-link {
+    position: relative;
+    display: inline-block;
+    margin-top: auto;
+    padding-bottom: 7px;
+
+    color: #a58b60;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+
+    transition: color .3s ease;
+}
+
+.acesso-link::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+
+    background: #b49a6b;
+    transform: scaleX(.45);
+    transform-origin: center;
+
+    transition: transform .3s ease;
+}
+
+.acesso-card:hover .acesso-link {
+    color: #34483b;
+}
+
+.acesso-card:hover .acesso-link::after {
+    transform: scaleX(1);
+}
+
+/* ACESSIBILIDADE */
+
+.acesso-card:focus-visible {
+    outline: 2px solid #a58b60;
+    outline-offset: 5px;
+}
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+    .acesso-opcoes {
+        gap: 18px;
+    }
+
+    .acesso-card {
+        padding: 40px 20px 32px;
+        min-height: 300px;
+    }
+
+    .acesso-card h2 {
+        font-size: 19px;
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 700px) {
+    .pagina-acesso {
+        min-height: 100vh;
+        padding: 65px 22px;
+    }
+
+    .acesso-container h1 {
+        font-size: 38px;
+    }
+
+    .acesso-descricao {
+        margin-bottom: 42px;
+    }
+
+    .acesso-opcoes {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+        margin: 0 auto;
+        gap: 18px;
+    }
+
+    .acesso-card {
+        min-height: 265px;
+        padding: 36px 25px 30px;
+    }
+
+    .acesso-icone {
+        margin-bottom: 22px;
+    }
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 380px) {
+    .pagina-acesso {
+        padding: 50px 16px;
+    }
+
+    .acesso-subtitulo {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .acesso-container h1 {
+        font-size: 32px;
+    }
+}
+
+/* RESPEITA A PREFERÊNCIA DE MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+    .acesso-card,
+    .acesso-icone,
+    .acesso-link,
+    .acesso-link::after,
+    .acesso-card::before {
+        transition: none;
+    }
+}
+/* CENTRALIZAÇÃO DOS CARDS DA ÁREA DO PACIENTE */
+
+.pagina-acesso:has(.acesso-opcoes .acesso-card:nth-child(2):last-child)
+.acesso-opcoes {
+    grid-template-columns: repeat(2, minmax(0, 340px));
+    justify-content: center;
+    gap: 30px;
+}
+/* LOGIN DO PACIENTE */
+
+.form-login-paciente {
+    max-width: 420px;
+    margin: 38px auto 0;
+    text-align: left;
+}
+
+.campo-login {
+    margin-bottom: 22px;
+}
+
+.campo-login label {
+    display: block;
+    margin-bottom: 9px;
+    color: #244638;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campo-login input {
+    width: 100%;
+    padding: 15px 16px;
+    border: 1px solid #dedbd0;
+    border-radius: 8px;
+    background: #fffefa;
+    color: #244638;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.campo-login input:focus {
+    border-color: #b59a62;
+    box-shadow: 0 0 0 3px rgba(181, 154, 98, 0.12);
+}
+
+.botao-login-paciente {
+    width: 100%;
+    margin-top: 12px;
+    padding: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #244638;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.25s;
+}
+
+.botao-login-paciente:hover {
+    background: #315c49;
+    transform: translateY(-2px);
+}
+
+.form-login-paciente + p a {
+    color: #a58a53;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.form-login-paciente + p a:hover {
+    text-decoration: underline;
+}

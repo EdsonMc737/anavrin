@@ -1,0 +1,143 @@
+
+{% extends "base_admin.html" %}
+
+{% block title %}Anavrin | Novo administrador{% endblock %}
+
+{% block content %}
+
+<section class="gestao-admin">
+
+    <div class="gestao-admin__intro">
+        <span class="gestao-admin__eyebrow">CONTROLE DE ACESSO</span>
+        <h1>Novo administrador</h1>
+        <p>Cadastre uma nova conta para acessar o painel Anavrin.</p>
+    </div>
+
+    <article class="gestao-admin__card">
+
+        <form method="POST" action="{{ url_for('admin.adicionar_administrador') }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token }}">
+
+            <div class="gestao-admin__campos">
+
+                <div class="gestao-admin__campo">
+                    <label for="nome">Nome completo</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        maxlength="150"
+                        placeholder="Nome do administrador"
+                        required
+                    >
+                </div>
+
+                <div class="gestao-admin__campo">
+                    <label for="email">E-mail de acesso</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        maxlength="255"
+                        placeholder="email@exemplo.com"
+                        required
+                    >
+                </div>
+
+                <div class="gestao-admin__campo">
+                    <label for="perfil">Perfil de acesso</label>
+                    <select id="perfil" name="perfil" required>
+                        <option value="">Selecione o perfil</option>
+                        <option value="central">Administração central</option>
+                        <option value="responsavel_unidade">Responsável por unidade</option>
+                    </select>
+                </div>
+
+                <div class="gestao-admin__campo" id="campo-unidade">
+                    <label for="unidade_id">Unidade</label>
+                    <select id="unidade_id" name="unidade_id">
+                        <option value="">Selecione a unidade</option>
+                        {% for unidade in unidades %}
+                            <option value="{{ unidade.id }}">
+                                {{ unidade.nome }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="gestao-admin__campo">
+                    <label for="senha">Senha inicial</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        minlength="12"
+                        maxlength="256"
+                        autocomplete="new-password"
+                        placeholder="Mínimo de 12 caracteres"
+                        required
+                    >
+                </div>
+
+                <div class="gestao-admin__campo">
+                    <label for="confirmacao">Confirmar senha</label>
+                    <input
+                        type="password"
+                        id="confirmacao"
+                        name="confirmacao"
+                        minlength="12"
+                        maxlength="256"
+                        autocomplete="new-password"
+                        placeholder="Repita a senha"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div style="display:flex; gap:12px; margin-top:24px; flex-wrap:wrap;">
+
+                <button type="submit" class="gestao-admin__botao">
+                    Cadastrar administrador
+                </button>
+
+                <a href="{{ url_for('admin.administradores') }}"
+                   class="gestao-admin__botao"
+                   style="display:flex; align-items:center; justify-content:center; text-decoration:none; background:#eae9e2; color:#465349; border-color:#eae9e2;">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </article>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const perfil = document.getElementById("perfil");
+    const campoUnidade = document.getElementById("campo-unidade");
+    const unidade = document.getElementById("unidade_id");
+
+    function atualizarUnidade() {
+        const responsavel = perfil.value === "responsavel_unidade";
+
+        campoUnidade.style.display = responsavel ? "flex" : "none";
+        unidade.required = responsavel;
+
+        if (!responsavel) {
+            unidade.value = "";
+        }
+    }
+
+    perfil.addEventListener("change", atualizarUnidade);
+    atualizarUnidade();
+});
+</script>
+
+{% endblock %}

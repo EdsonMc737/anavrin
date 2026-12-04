@@ -1,0 +1,181 @@
+/* =====================================================
+   HISTÓRICO DE PRESENÇA — LINHA DO TEMPO
+===================================================== */
+
+.historico-presenca-terapeuta {
+    margin-top: 42px;
+    padding-top: 28px;
+    border-top: 1px solid var(--anavrin-border, #deded3);
+}
+
+.historico-presenca-terapeuta h2 {
+    margin: 0 0 24px;
+    color: var(--anavrin-green, #35483b);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 27px;
+    font-weight: 500;
+}
+
+.historico-presenca-terapeuta ul {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 24px;
+    list-style: none;
+}
+
+.historico-presenca-terapeuta ul::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 5px;
+    width: 1px;
+    background: var(--anavrin-border, #deded3);
+}
+
+.historico-presenca-terapeuta li {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    background: #f8f7f2;
+    border: 1px solid var(--anavrin-border, #deded3);
+}
+
+.historico-presenca-terapeuta li::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: -24px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--anavrin-green, #35483b);
+    border: 2px solid #fffefa;
+    box-shadow: 0 0 0 1px var(--anavrin-border, #deded3);
+}
+
+.historico-presenca-terapeuta li span {
+    color: var(--anavrin-green, #35483b);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.historico-presenca-terapeuta li time {
+    color: var(--massage-text, #625e54);
+    font-size: 12px;
+    letter-spacing: .3px;
+}
+
+.historico-presenca-terapeuta > p {
+    color: var(--massage-text, #625e54);
+    font-size: 13px;
+    line-height: 1.7;
+}
+/* =====================================================
+   INDICADOR DE PRESENÇA ATUAL
+===================================================== */
+
+.status-presenca {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 20px 0 12px;
+    padding: 18px;
+    border: 1px solid var(--anavrin-border, #deded3);
+    background: #f8f7f2;
+}
+
+.status-presenca-indicador {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.status-dentro .status-presenca-indicador {
+    background: #56815c;
+    box-shadow: 0 0 0 4px rgba(86, 129, 92, .12);
+}
+
+.status-fora .status-presenca-indicador {
+    background: #a69a82;
+    box-shadow: 0 0 0 4px rgba(166, 154, 130, .12);
+}
+
+.status-presenca strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--anavrin-green, #35483b);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-presenca p {
+    margin: 0;
+    color: var(--massage-text, #625e54);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ultima-alteracao-presenca {
+    margin: 0 0 20px;
+    color: var(--massage-text, #625e54);
+    font-size: 11px;
+    letter-spacing: .3px;
+}
+
+/* =====================================================
+   SAIR DO PORTAL DA TERAPEUTA
+===================================================== */
+
+.sair-portal-terapeuta {
+    margin-top: 36px;
+    padding-top: 22px;
+    border-top: 1px solid var(--anavrin-border, #deded3);
+    text-align: center;
+}
+
+.sair-portal-terapeuta a {
+    display: inline-block;
+    padding: 12px 28px;
+    border: 1px solid var(--anavrin-border, #deded3);
+    color: var(--massage-text, #625e54);
+    background: transparent;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: background .3s ease, color .3s ease;
+}
+
+.sair-portal-terapeuta a:hover {
+    background: var(--anavrin-green, #35483b);
+    color: #fffefa;
+}
+
+.sair-portal-terapeuta a:focus-visible {
+    outline: 2px solid var(--massage-gold, #b49a68);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sair-portal-terapeuta a {
+        transition: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .historico-presenca-terapeuta {
+        margin-top: 32px;
+        padding-top: 24px;
+    }
+
+    .historico-presenca-terapeuta li {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

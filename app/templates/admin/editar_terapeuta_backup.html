@@ -1,0 +1,251 @@
+
+{% extends 'base_admin.html' %}
+
+{% block title %}Editar terapeuta | Anavrin{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-title">
+    <div>
+        <h2>Editar terapeuta</h2>
+        <p>Atualize os dados e as fotografias desta profissional.</p>
+    </div>
+
+    <a href="{{ url_for('admin.terapeutas') }}" class="secondary-button">
+        Voltar à listagem
+    </a>
+</div>
+
+{% with mensagens = get_flashed_messages(with_categories=true) %}
+    {% if mensagens %}
+        {% for categoria, mensagem in mensagens %}
+            <div class="admin-alert {{ categoria }}">
+                {{ mensagem }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<form
+    method="POST"
+    action="{{ url_for('admin.editar_terapeuta', terapeuta_id=terapeuta.id) }}"
+    enctype="multipart/form-data"
+    class="therapist-form"
+>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <section class="form-section">
+        <h3>Informações pessoais</h3>
+
+        <div class="form-grid">
+
+            <div class="form-field">
+                <label for="nome">Nome completo *</label>
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    maxlength="150"
+                    value="{{ terapeuta.nome or '' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="idade">Idade</label>
+                <input
+                    type="number"
+                    id="idade"
+                    name="idade"
+                    min="0"
+                    max="120"
+                    value="{{ terapeuta.idade if terapeuta.idade is not none else '' }}"
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="signo">Signo</label>
+                <input
+                    type="text"
+                    id="signo"
+                    name="signo"
+                    maxlength="50"
+                    value="{{ terapeuta.signo or '' }}"
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="unidade_id">Unidade *</label>
+
+                {% if administrador.perfil == "central" %}
+
+                    <select id="unidade_id" name="unidade_id" required>
+                        <option value="">Selecione a unidade</option>
+
+                        {% for unidade in unidades %}
+                            <option
+                                value="{{ unidade.id }}"
+                                {% if terapeuta.unidade_id == unidade.id %}selected{% endif %}
+                            >
+                                {{ unidade.nome }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                {% else %}
+
+                    <input
+                        type="text"
+                        value="{{ administrador.unidade.nome if administrador.unidade else '' }}"
+                        disabled
+                    >
+
+                {% endif %}
+            </div>
+
+            <div class="form-field">
+                <label for="experiencia">Experiência</label>
+                <input
+                    type="text"
+                    id="experiencia"
+                    name="experiencia"
+                    maxlength="100"
+                    placeholder="Ex.: 5 anos"
+                    value="{{ terapeuta.experiencia or '' }}"
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="status_equipe">Status da equipe</label>
+
+                <select id="status_equipe" name="status_equipe">
+                    <option value="">Selecione</option>
+
+                    {% for status in status_disponiveis %}
+                        <option
+                            value="{{ status.valor }}"
+                            {% if terapeuta.status_equipe == status.valor %}selected{% endif %}
+                        >
+                            {{ status.valor }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="form-section">
+        <h3>Tipos de atendimento</h3>
+
+        <p class="form-description">
+            Selecione todos os atendimentos oferecidos pela terapeuta.
+        </p>
+
+        <div class="form-checkboxes">
+
+            {% for atendimento in catalogo %}
+                <label class="form-checkbox">
+                    <input
+                        type="checkbox"
+                        name="tipos_atendimento"
+                        value="{{ atendimento.valor }}"
+                        {% if terapeuta.tipos_atendimento and atendimento.valor in terapeuta.tipos_atendimento %}checked{% endif %}
+                    >
+                    <span>{{ atendimento.valor }}</span>
+                </label>
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <section class="form-section">
+        <h3>Fotografias</h3>
+
+        <div class="form-grid">
+
+            <div class="form-field">
+                <label for="foto_perfil">Foto de perfil</label>
+
+                {% if terapeuta.foto_perfil %}
+                    <div class="current-photo">
+                        <p>Foto atual:</p>
+
+                        <img
+                            src="{{ url_for('static', filename=terapeuta.foto_perfil) }}"
+                            alt="Foto de perfil atual"
+                            class="edit-current-photo"
+                        >
+                    </div>
+                {% endif %}
+
+                <input
+                    type="file"
+                    id="foto_perfil"
+                    name="foto_perfil"
+                    accept=".jpg,.jpeg,.png,.webp"
+                >
+
+                <small>Formatos permitidos: JPG, PNG e WEBP.</small>
+            </div>
+
+            <div class="form-field">
+                <label for="foto_apresentacao">Foto de apresentação</label>
+
+                <input
+                    type="file"
+                    id="foto_apresentacao"
+                    name="foto_apresentacao"
+                    accept=".jpg,.jpeg,.png,.webp"
+                >
+
+                <small>Formatos permitidos: JPG, PNG e WEBP.</small>
+            </div>
+
+            <div class="form-field">
+                <label for="fotos_ensaio">Fotos do ensaio fotográfico</label>
+
+                <input
+                    type="file"
+                    id="fotos_ensaio"
+                    name="fotos_ensaio"
+                    accept=".jpg,.jpeg,.png,.webp"
+                    multiple
+                >
+
+                <small>
+                    Você pode selecionar várias fotos de uma só vez.
+                    Formatos permitidos: JPG, PNG e WEBP.
+                </small>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="form-section">
+        <h3>Publicação</h3>
+
+        <label class="form-checkbox">
+            <input
+                type="checkbox"
+                name="ativo"
+                {% if terapeuta.ativo %}checked{% endif %}
+            >
+            <span>Terapeuta ativa no site</span>
+        </label>
+    </section>
+
+    <div class="form-actions">
+
+        <a href="{{ url_for('admin.terapeutas') }}" class="secondary-button">
+            Cancelar
+        </a>
+
+        <button type="submit" class="admin-submit-button">
+            Salvar alterações
+        </button>
+
+    </div>
+</form>
+
+{% endblock %}

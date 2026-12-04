@@ -1,0 +1,190 @@
+
+{% extends "base.html" %}
+{% block navbar %}{% endblock %}
+
+{% block title %}Meu Painel | Anavrin{% endblock %}
+
+{% block content %}
+<section class="area-terapeuta">
+    <div class="area-terapeuta-container">
+        <div class="area-terapeuta-card">
+
+            <span class="area-terapeuta-subtitle">
+                ANAVRIN SPA &amp; BEM-ESTAR
+            </span>
+
+            <h1>Olá, {{ terapeuta.nome }}!</h1>
+
+            <p class="area-terapeuta-description">
+                Bem-vinda ao seu espaço exclusivo.
+                Aqui você poderá informar sua presença na unidade.
+            </p>
+
+            <div class="presenca-terapeuta">
+                <h2>Sua presença na casa</h2>
+
+                                {% if acesso.presenca == "dentro" %}
+                    <div class="status-presenca status-dentro">
+                        <span class="status-presenca-indicador"></span>
+                        <div>
+                            <strong>Presente na casa</strong>
+                            <p>Você está registrada como presente na unidade.</p>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="status-presenca status-fora">
+                        <span class="status-presenca-indicador"></span>
+                        <div>
+                            <strong>Fora da casa</strong>
+                            <p>Você está registrada como fora da unidade.</p>
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if acesso.ultima_alteracao_presenca %}
+                    <p class="ultima-alteracao-presenca">
+                        Última atualização:
+                        {{ acesso.ultima_alteracao_presenca.strftime("%d/%m/%Y às %H:%M") }}
+                    </p>
+                {% endif %}
+
+                <form
+                    method="POST"
+                    action="{{ url_for('home.alterar_presenca') }}"
+                >
+                    <button
+                        type="submit"
+                        name="presenca"
+                        value="dentro"
+                    >
+                        Entrar na casa
+                    </button>
+
+                    <button
+                        type="submit"
+                        name="presenca"
+                        value="fora"
+                    >
+                        Sair da casa
+                    </button>
+                </form>
+            </div>
+
+        <div class="agenda-terapeuta">
+            <h2>Minha agenda</h2>
+
+            <!-- ATENDIMENTOS DE HOJE -->
+            <div class="agenda-grupo">
+                <h3>Atendimentos de hoje</h3>
+
+                {% if agendamentos_hoje %}
+                    {% for agendamento in agendamentos_hoje %}
+                        <article class="agendamento-terapeuta">
+                            <div class="agendamento-terapeuta-data">
+                                <strong>
+                                    {{ agendamento.data.strftime("%d/%m/%Y") }}
+                                </strong>
+                                <span>
+                                    {{ agendamento.hora_inicio.strftime("%H:%M") }}
+                                    às
+                                    {{ agendamento.hora_fim.strftime("%H:%M") }}
+                                </span>
+                            </div>
+
+                            <div class="agendamento-terapeuta-info">
+                                <strong>{{ agendamento.cliente_nome }}</strong>
+                                <span>{{ agendamento.tipo_atendimento }}</span>
+                            </div>
+
+                            <span class="agendamento-terapeuta-status">
+                                {% if agendamento.status == "confirmado" %}
+                                    Confirmado
+                                {% elif agendamento.status == "realizado" %}
+                                    Realizado
+                                {% else %}
+                                    Agendado
+                                {% endif %}
+                            </span>
+                        </article>
+                    {% endfor %}
+                {% else %}
+                    <p>Você não possui atendimentos para hoje.</p>
+                {% endif %}
+            </div>
+
+            <!-- PRÓXIMOS ATENDIMENTOS -->
+            <div class="agenda-grupo">
+                <h3>Próximos atendimentos</h3>
+
+                {% if proximos_agendamentos %}
+                    {% for agendamento in proximos_agendamentos %}
+                        <article class="agendamento-terapeuta">
+                            <div class="agendamento-terapeuta-data">
+                                <strong>
+                                    {{ agendamento.data.strftime("%d/%m/%Y") }}
+                                </strong>
+                                <span>
+                                    {{ agendamento.hora_inicio.strftime("%H:%M") }}
+                                    às
+                                    {{ agendamento.hora_fim.strftime("%H:%M") }}
+                                </span>
+                            </div>
+
+                            <div class="agendamento-terapeuta-info">
+                                <strong>{{ agendamento.cliente_nome }}</strong>
+                                <span>{{ agendamento.tipo_atendimento }}</span>
+                            </div>
+
+                            <span class="agendamento-terapeuta-status">
+                                {% if agendamento.status == "confirmado" %}
+                                    Confirmado
+                                {% elif agendamento.status == "realizado" %}
+                                    Realizado
+                                {% else %}
+                                    Agendado
+                                {% endif %}
+                            </span>
+                        </article>
+                    {% endfor %}
+                {% else %}
+                    <p>Você não possui próximos atendimentos.</p>
+                {% endif %}
+            </div>
+        </div>
+
+                        <div class="historico-presenca-terapeuta">
+                <h2>Meu histórico de presença</h2>
+
+                {% if historico_presenca %}
+                    <ul>
+                        {% for registro in historico_presenca %}
+                            <li>
+                                <span>
+                                    {% if registro.presenca == "dentro" %}
+                                        Entrada na casa
+                                    {% else %}
+                                        Saída da casa
+                                    {% endif %}
+                                </span>
+
+                                <time>
+                                    {{ registro.registrado_em.strftime("%d/%m/%Y às %H:%M") }}
+                                </time>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>Você ainda não possui registros de presença.</p>
+                {% endif %}
+                 <div class="sair-portal-terapeuta">
+                <a href="{{ url_for('home.area_terapeuta_logout') }}">
+                    Sair do portal
+                </a>
+            </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% block footer %}{% endblock %}
+{% endblock %}

@@ -36,6 +36,16 @@
 
                     <div class="other-therapist-photo">
 
+                        {% if profissional.presenca == "dentro" %}
+                            <span class="other-therapist-presence inside">
+                                ONLINE
+                            </span>
+                        {% else %}
+                            <span class="other-therapist-presence outside">
+                                OFFLINE
+                            </span>
+                        {% endif %}
+
                         <img
                             src="{{ url_for(
                                 'static',
@@ -73,6 +83,16 @@
                 >
 
                     <div class="other-therapist-photo">
+
+                        {% if profissional.presenca == "dentro" %}
+                            <span class="other-therapist-presence inside">
+                                ONLINE
+                            </span>
+                        {% else %}
+                            <span class="other-therapist-presence outside">
+                                OFFLINE
+                            </span>
+                        {% endif %}
 
                         <img
                             src="{{ url_for(

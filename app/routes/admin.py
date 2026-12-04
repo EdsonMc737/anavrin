@@ -17,8 +17,8 @@ from flask import (
     session,
     url_for,
 )
-from sqlalchemy import func
-from werkzeug.security import check_password_hash
+from sqlalchemy import func, or_
+from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
 
 from app.extensions import db
@@ -29,8 +29,11 @@ from app.models import (
     CatalogoAtendimento,
     StatusEquipe,
     Ensaio,
-    HistoricoAtividade,
-    Agendamento
+     HistoricoAtividade,
+    Agendamento,
+    Unidade,
+    Cliente,
+    AcessoTerapeuta,
 )
 
 
@@ -79,6 +82,57 @@ def buscar_administrador_logado():
 
     return administrador
 
+def administrador_eh_central():
+    administrador = buscar_administrador_logado()
+
+    return (
+        administrador is not None
+        and administrador.perfil == "central"
+    )
+def verificar_acesso_terapeuta(terapeuta):
+    administrador = buscar_administrador_logado()
+
+    if administrador is None:
+        abort(403)
+
+    if administrador.perfil == "central":
+        return
+
+    if administrador.perfil == "responsavel_unidade":
+        if terapeuta.unidade_id != administrador.unidade_id:
+            abort(404)
+
+        return
+
+    abort(403)
+
+def verificar_acesso_terapeuta_arquivada(terapeuta):
+    administrador = buscar_administrador_logado()
+
+    if administrador is None:
+        abort(403)
+
+    if administrador.perfil == "central":
+        return
+
+    if administrador.perfil == "responsavel_unidade":
+        if terapeuta.unidade_id != administrador.unidade_id:
+            abort(404)
+
+        return
+
+    abort(403)
+
+
+def administrador_eh_responsavel():
+    administrador = buscar_administrador_logado()
+
+    return (
+        administrador is not None
+        and administrador.perfil == "responsavel_unidade"
+        and administrador.unidade_id is not None
+    )
+
 
 def login_obrigatorio(func):
     @wraps(func)
@@ -118,7 +172,10 @@ def admin_context():
     return {
         "csrf_token": session["csrf_token"],
         "admin_nome": session.get("admin_nome"),
+        "administrador": buscar_administrador_logado(),
     }
+
+
 
 
 # ==================================================
@@ -169,7 +226,285 @@ def login():
 
     return render_template("admin/login.html")
 
+# ==================================================
+# GERENCIAR ADMINISTRADORES
+# ==================================================
 
+@admin_bp.route("/administradores")
+@login_obrigatorio
+def administradores():
+    administrador = buscar_administrador_logado()
+
+    if administrador.perfil != "central":
+        abort(403)
+
+    lista_administradores = (
+        Administrador.query
+        .order_by(Administrador.nome.asc())
+        .all()
+    )
+
+    return render_template(
+        "admin/administradores.html",
+        administradores=lista_administradores,
+        administrador=administrador,
+    )
+
+
+@admin_bp.route("/administradores/adicionar", methods=["GET", "POST"])
+@login_obrigatorio
+def adicionar_administrador():
+    administrador_logado = buscar_administrador_logado()
+
+    if administrador_logado.perfil != "central":
+        abort(403)
+
+    unidades = (
+        Unidade.query
+        .filter_by(ativo=True)
+        .order_by(Unidade.nome.asc())
+        .all()
+    )
+
+    if request.method == "POST":
+        validar_csrf()
+
+        nome = request.form.get("nome", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        senha = request.form.get("senha", "")
+        confirmacao = request.form.get("confirmacao", "")
+        perfil = request.form.get("perfil", "").strip()
+        unidade_id = request.form.get("unidade_id", "").strip()
+
+        if not nome or not email:
+            flash("Preencha o nome e o e-mail.", "danger")
+            return redirect(url_for("admin.adicionar_administrador"))
+
+        if "@" not in email or "." not in email.rsplit("@", 1)[-1]:
+            flash("Informe um e-mail válido.", "danger")
+            return redirect(url_for("admin.adicionar_administrador"))
+
+        email_existente = Administrador.query.filter(
+            func.lower(Administrador.email) == email
+        ).first()
+
+        if email_existente:
+            flash("Este e-mail já está cadastrado.", "danger")
+            return redirect(url_for("admin.adicionar_administrador"))
+
+        if perfil not in ("central", "responsavel_unidade"):
+            flash("Selecione um perfil válido.", "danger")
+            return redirect(url_for("admin.adicionar_administrador"))
+
+        if len(senha) < 12 or len(senha) > 256 or not senha.strip():
+            flash("A senha deve ter entre 12 e 256 caracteres.", "danger")
+            return redirect(url_for("admin.adicionar_administrador"))
+
+        if senha != confirmacao:
+            flash("As senhas não coincidem.", "danger")
+            return redirect(url_for("admin.adicionar_administrador"))
+
+        unidade_obj = None
+
+        if perfil == "responsavel_unidade":
+            unidade_obj = db.session.get(Unidade, unidade_id)
+
+            if unidade_obj is None or not unidade_obj.ativo:
+                flash("Selecione uma unidade válida.", "danger")
+                return redirect(url_for("admin.adicionar_administrador"))
+
+        novo_administrador = Administrador(
+            id="ADM-" + uuid.uuid4().hex[:12].upper(),
+            nome=nome,
+            email=email,
+            senha_hash=generate_password_hash(senha),
+            perfil=perfil,
+            unidade_id=unidade_obj.id if unidade_obj else None,
+            ativo=True,
+        )
+
+        db.session.add(novo_administrador)
+        db.session.commit()
+
+        flash("Administrador cadastrado com sucesso!", "success")
+
+        return redirect(url_for("admin.administradores"))
+
+    return render_template(
+        "admin/adicionar_administrador.html",
+        unidades=unidades,
+        administrador=administrador_logado,
+    )
+@admin_bp.route(
+    "/administradores/<string:administrador_id>/editar",
+    methods=["GET", "POST"],
+)
+@login_obrigatorio
+def editar_administrador(administrador_id):
+    administrador_logado = buscar_administrador_logado()
+
+    if administrador_logado.perfil != "central":
+        abort(403)
+
+    alvo = db.session.get(Administrador, administrador_id)
+
+    if alvo is None:
+        abort(404)
+
+    unidades = (
+        Unidade.query
+        .filter_by(ativo=True)
+        .order_by(Unidade.nome.asc())
+        .all()
+    )
+
+    if request.method == "POST":
+        validar_csrf()
+
+        nome = request.form.get("nome", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        perfil = request.form.get("perfil", "").strip()
+        unidade_id = request.form.get("unidade_id", "").strip()
+
+        destino = url_for(
+            "admin.editar_administrador",
+            administrador_id=alvo.id,
+        )
+
+        if not nome or not email:
+            flash("Preencha o nome e o e-mail.", "danger")
+            return redirect(destino)
+
+        if "@" not in email or "." not in email.rsplit("@", 1)[-1]:
+            flash("Informe um e-mail válido.", "danger")
+            return redirect(destino)
+
+        email_existente = Administrador.query.filter(
+            func.lower(Administrador.email) == email,
+            Administrador.id != alvo.id,
+        ).first()
+
+        if email_existente:
+            flash("Este e-mail já está cadastrado.", "danger")
+            return redirect(destino)
+
+        if perfil not in ("central", "responsavel_unidade"):
+            flash("Selecione um perfil válido.", "danger")
+            return redirect(destino)
+
+        if alvo.id == administrador_logado.id and perfil != "central":
+            flash(
+                "Você não pode retirar seu próprio perfil central.",
+                "danger",
+            )
+            return redirect(destino)
+
+        unidade_obj = None
+
+        if perfil == "responsavel_unidade":
+            unidade_obj = db.session.get(Unidade, unidade_id)
+
+            if unidade_obj is None or not unidade_obj.ativo:
+                flash("Selecione uma unidade válida.", "danger")
+                return redirect(destino)
+
+        alvo.nome = nome
+        alvo.email = email
+        alvo.perfil = perfil
+        alvo.unidade_id = unidade_obj.id if unidade_obj else None
+
+        db.session.commit()
+
+        flash("Administrador atualizado com sucesso!", "success")
+        return redirect(url_for("admin.administradores"))
+
+    return render_template(
+        "admin/editar_administrador.html",
+        alvo=alvo,
+        unidades=unidades,
+        administrador=administrador_logado,
+    )
+
+
+@admin_bp.route(
+    "/administradores/<string:administrador_id>/redefinir-senha",
+    methods=["POST"],
+)
+
+@login_obrigatorio
+def redefinir_senha_administrador(administrador_id):
+    administrador_logado = buscar_administrador_logado()
+
+    if administrador_logado.perfil != "central":
+        abort(403)
+
+    validar_csrf()
+
+    alvo = db.session.get(Administrador, administrador_id)
+
+    if alvo is None:
+        abort(404)
+
+    senha = request.form.get("senha", "")
+    confirmacao = request.form.get("confirmacao", "")
+
+    if len(senha) < 12 or len(senha) > 256:
+        flash("A senha deve ter entre 12 e 256 caracteres.", "danger")
+        return redirect(url_for("admin.administradores"))
+
+    if senha != confirmacao:
+        flash("As senhas não coincidem.", "danger")
+        return redirect(url_for("admin.administradores"))
+
+    alvo.senha_hash = generate_password_hash(senha)
+
+    db.session.commit()
+
+    flash(
+        f"Senha de {alvo.nome} redefinida com sucesso.",
+        "success",
+    )
+
+    return redirect(url_for("admin.administradores"))
+@admin_bp.route(
+    "/administradores/<string:administrador_id>/alternar-status",
+    methods=["POST"],
+)
+
+@login_obrigatorio
+def alternar_status_administrador(administrador_id):
+    administrador_logado = buscar_administrador_logado()
+
+    if administrador_logado.perfil != "central":
+        abort(403)
+
+    validar_csrf()
+
+    alvo = db.session.get(Administrador, administrador_id)
+
+    if alvo is None:
+        abort(404)
+
+    if alvo.id == administrador_logado.id:
+        flash("Você não pode desativar sua própria conta.", "danger")
+        return redirect(url_for("admin.administradores"))
+
+    alvo.ativo = not alvo.ativo
+
+    db.session.commit()
+
+    if alvo.ativo:
+        flash(
+            f"Conta de {alvo.nome} reativada com sucesso!",
+            "success",
+        )
+    else:
+        flash(
+            f"Conta de {alvo.nome} desativada com sucesso!",
+            "success",
+        )
+
+    return redirect(url_for("admin.administradores"))
 # ==================================================
 # SAIR
 # ==================================================
@@ -203,14 +538,37 @@ def consulta_terapeutas_nao_arquivadas():
 def dashboard():
     consulta = consulta_terapeutas_nao_arquivadas()
 
+    administrador = buscar_administrador_logado()
+
+    if administrador.perfil == "responsavel_unidade":
+        consulta = consulta.filter_by(
+            unidade_id=administrador.unidade_id
+        )
+
+    elif administrador.perfil != "central":
+        abort(403)
+
     # Indicadores de terapeutas
     total = consulta.count()
     ativas = consulta.filter_by(ativo=True).count()
     inativas = consulta.filter_by(ativo=False).count()
-    arquivadas = TerapeutaArquivada.query.count()
+    consulta_arquivadas = TerapeutaArquivada.query
 
+    if administrador.perfil == "responsavel_unidade":
+        consulta_arquivadas = consulta_arquivadas.filter_by(
+            unidade_id=administrador.unidade_id
+        )
+
+    arquivadas = consulta_arquivadas.count()
     # Indicadores de ensaios e fotografias
-    ensaios = Ensaio.query.all()
+    ensaios = (
+    Ensaio.query
+        .join(Terapeuta, Ensaio.terapeuta_id == Terapeuta.id)
+        .filter(Terapeuta.unidade_id == administrador.unidade_id)
+        .all()
+        if administrador.perfil == "responsavel_unidade"
+        else Ensaio.query.all()
+    )
     total_ensaios = len(ensaios)
 
     total_fotografias = sum(
@@ -255,7 +613,19 @@ def dashboard():
 @admin_bp.route("/terapeutas")
 @login_obrigatorio
 def terapeutas():
-    lista = consulta_terapeutas_nao_arquivadas().all()
+    administrador = buscar_administrador_logado()
+
+    consulta = consulta_terapeutas_nao_arquivadas()
+
+    if administrador.perfil == "responsavel_unidade":
+        consulta = consulta.filter_by(
+            unidade_id=administrador.unidade_id
+        )
+
+    elif administrador.perfil != "central":
+        abort(403)
+
+    lista = consulta.all()
 
     return render_template(
         "admin/terapeutas.html",
@@ -267,9 +637,12 @@ def terapeutas():
 # ADICIONAR NOVA TERAPEUTA
 # ==================================================
 
+
 @admin_bp.route("/terapeutas/adicionar", methods=["GET", "POST"])
 @login_obrigatorio
 def adicionar_terapeuta():
+
+    administrador = buscar_administrador_logado()
 
     catalogo = CatalogoAtendimento.query.order_by(
         CatalogoAtendimento.ordem
@@ -279,21 +652,52 @@ def adicionar_terapeuta():
         StatusEquipe.ordem
     ).all()
 
+    unidades = Unidade.query.filter_by(
+        ativo=True
+    ).order_by(Unidade.nome.asc()).all()
+
     def exibir_formulario():
         return render_template(
-            "admin/adicionar_terapeuta.html",
-            catalogo=catalogo,
-            status_disponiveis=status_disponiveis,
-        )
+        "admin/adicionar_terapeuta.html",
+        catalogo=catalogo,
+        status_disponiveis=status_disponiveis,
+        unidades=unidades,
+        administrador=administrador,
+    )
 
     if request.method == "POST":
         validar_csrf()
 
         nome = request.form.get("nome", "").strip()
         signo = request.form.get("signo", "").strip()
-        unidade = request.form.get("unidade", "").strip()
         experiencia = request.form.get("experiencia", "").strip()
         status_equipe = request.form.get("status_equipe", "").strip()
+
+        # Define a unidade de acordo com o perfil do administrador.
+        if administrador.perfil == "central":
+            unidade_id = request.form.get("unidade_id", "").strip()
+
+            unidade_obj = db.session.get(Unidade, unidade_id)
+
+            if unidade_obj is None or not unidade_obj.ativo:
+                flash("Selecione uma unidade válida.", "danger")
+                return exibir_formulario()
+
+        elif administrador.perfil == "responsavel_unidade":
+            unidade_obj = db.session.get(
+                Unidade,
+                administrador.unidade_id
+            )
+
+            if unidade_obj is None or not unidade_obj.ativo:
+                abort(403)
+
+            unidade_id = unidade_obj.id
+
+        else:
+            abort(403)
+
+        unidade = unidade_obj.nome
 
         idade_texto = request.form.get("idade", "").strip()
         tipos_atendimento = request.form.getlist("tipos_atendimento")
@@ -357,14 +761,12 @@ def adicionar_terapeuta():
         fotografias_ensaio = []
         uploads = []
 
-        # Reúne as fotos individuais.
         for campo in ("foto_perfil", "foto_apresentacao"):
             arquivo = request.files.get(campo)
 
             if arquivo and arquivo.filename:
                 uploads.append((arquivo, campo))
 
-        # Reúne todas as fotos do ensaio.
         fotos_ensaio = [
             arquivo
             for arquivo in request.files.getlist("fotos_ensaio")
@@ -452,7 +854,8 @@ def adicionar_terapeuta():
                 id=terapeuta_id,
                 nome=nome,
                 signo=signo or None,
-                unidade=unidade or None,
+                unidade=unidade,
+                unidade_id=unidade_id,
                 idade=idade,
                 experiencia=experiencia or None,
                 status_equipe=status_equipe or None,
@@ -462,12 +865,9 @@ def adicionar_terapeuta():
                 ativo=ativo,
             )
 
-            # Primeiro grava a terapeuta.
             db.session.add(terapeuta)
             db.session.flush()
 
-            # Depois grava o ensaio, se houver fotografias.
-            
             if fotografias_ensaio:
                 ensaio = Ensaio(
                     id="ENSAIO-" + uuid.uuid4().hex[:8].upper(),
@@ -478,17 +878,14 @@ def adicionar_terapeuta():
 
                 db.session.add(ensaio)
 
-            # Registra o cadastro no histórico.
             registrar_atividade(
-               acao="cadastro",
+                acao="cadastro",
                 descricao=f"Cadastro da terapeuta {nome}.",
                 terapeuta_id=terapeuta_id,
                 terapeuta_nome=nome,
             )
 
-
             db.session.commit()
-
 
         except Exception:
             db.session.rollback()
@@ -505,9 +902,12 @@ def adicionar_terapeuta():
     return exibir_formulario()
 
 
+
 # ==================================================
 # EDITAR TERAPEUTA
 # ==================================================
+
+
 
 @admin_bp.route(
     "/terapeutas/<string:terapeuta_id>/editar",
@@ -520,6 +920,10 @@ def editar_terapeuta(terapeuta_id):
 
     if terapeuta is None:
         abort(404)
+
+    verificar_acesso_terapeuta(terapeuta)
+
+    administrador = buscar_administrador_logado()
 
     arquivada = TerapeutaArquivada.query.filter_by(
         id=terapeuta_id
@@ -536,6 +940,10 @@ def editar_terapeuta(terapeuta_id):
         StatusEquipe.ordem
     ).all()
 
+    unidades = Unidade.query.filter_by(
+        ativo=True
+    ).order_by(Unidade.nome.asc()).all()
+
     ensaio = Ensaio.query.filter_by(
         terapeuta_id=terapeuta_id
     ).order_by(Ensaio.chave).first()
@@ -545,16 +953,59 @@ def editar_terapeuta(terapeuta_id):
         if ensaio else []
     )
 
+    acesso_terapeuta = AcessoTerapeuta.query.filter_by(
+        terapeuta_id=terapeuta_id
+        ).first()
+
     if request.method == "POST":
 
         validar_csrf()
 
         nome = request.form.get("nome", "").strip()
         signo = request.form.get("signo", "").strip()
-        unidade = request.form.get("unidade", "").strip()
-        experiencia = request.form.get("experiencia", "").strip()
-        status_equipe = request.form.get("status_equipe", "").strip()
-        idade_texto = request.form.get("idade", "").strip()
+
+        # Define a unidade conforme o perfil do administrador.
+        if administrador.perfil == "central":
+
+            unidade_id = request.form.get(
+                "unidade_id", ""
+            ).strip()
+
+            unidade_obj = db.session.get(
+                Unidade, unidade_id
+            )
+
+            if unidade_obj is None or not unidade_obj.ativo:
+                flash("Selecione uma unidade válida.", "danger")
+                return redirect(url_for(
+                    "admin.editar_terapeuta",
+                    terapeuta_id=terapeuta_id
+                ))
+
+        elif administrador.perfil == "responsavel_unidade":
+
+            unidade_obj = db.session.get(
+                Unidade,
+                administrador.unidade_id
+            )
+
+            if unidade_obj is None or not unidade_obj.ativo:
+                abort(403)
+
+        else:
+            abort(403)
+
+        experiencia = request.form.get(
+            "experiencia", ""
+        ).strip()
+
+        status_equipe = request.form.get(
+            "status_equipe", ""
+        ).strip()
+
+        idade_texto = request.form.get(
+            "idade", ""
+        ).strip()
 
         tipos_atendimento = request.form.getlist(
             "tipos_atendimento"
@@ -564,10 +1015,10 @@ def editar_terapeuta(terapeuta_id):
 
         if not nome:
             flash("O nome da terapeuta é obrigatório.", "danger")
-            return redirect(
-                url_for("admin.editar_terapeuta",
-                        terapeuta_id=terapeuta_id)
-            )
+            return redirect(url_for(
+                "admin.editar_terapeuta",
+                terapeuta_id=terapeuta_id
+            ))
 
         idade = None
 
@@ -580,10 +1031,10 @@ def editar_terapeuta(terapeuta_id):
 
             except ValueError:
                 flash("Informe uma idade válida.", "danger")
-                return redirect(
-                    url_for("admin.editar_terapeuta",
-                            terapeuta_id=terapeuta_id)
-                )
+                return redirect(url_for(
+                    "admin.editar_terapeuta",
+                    terapeuta_id=terapeuta_id
+                ))
 
         tipos_validos = {item.valor for item in catalogo}
 
@@ -595,28 +1046,30 @@ def editar_terapeuta(terapeuta_id):
                 "Selecione pelo menos um atendimento válido.",
                 "danger",
             )
-            return redirect(
-                url_for("admin.editar_terapeuta",
-                        terapeuta_id=terapeuta_id)
-            )
+            return redirect(url_for(
+                "admin.editar_terapeuta",
+                terapeuta_id=terapeuta_id
+            ))
 
         status_validos = {
             item.valor for item in status_disponiveis
         }
 
         if status_equipe and status_equipe not in status_validos:
-            flash("Selecione um status de equipe válido.", "danger")
-            return redirect(
-                url_for("admin.editar_terapeuta",
-                        terapeuta_id=terapeuta_id)
+            flash(
+                "Selecione um status de equipe válido.",
+                "danger"
             )
+            return redirect(url_for(
+                "admin.editar_terapeuta",
+                terapeuta_id=terapeuta_id
+            ))
 
         extensoes_permitidas = {
             ".jpg", ".jpeg", ".png", ".webp"
         }
 
         limite_foto = 8 * 1024 * 1024
-
         uploads = []
 
         for campo in ("foto_perfil", "foto_apresentacao"):
@@ -644,10 +1097,10 @@ def editar_terapeuta(terapeuta_id):
                     "As fotos devem estar em JPG, JPEG, PNG ou WEBP.",
                     "danger",
                 )
-                return redirect(
-                    url_for("admin.editar_terapeuta",
-                            terapeuta_id=terapeuta_id)
-                )
+                return redirect(url_for(
+                    "admin.editar_terapeuta",
+                    terapeuta_id=terapeuta_id
+                ))
 
             arquivo.stream.seek(0, 2)
             tamanho = arquivo.stream.tell()
@@ -658,10 +1111,10 @@ def editar_terapeuta(terapeuta_id):
                     "Cada fotografia deve ter no máximo 8 MB.",
                     "danger",
                 )
-                return redirect(
-                    url_for("admin.editar_terapeuta",
-                            terapeuta_id=terapeuta_id)
-                )
+                return redirect(url_for(
+                    "admin.editar_terapeuta",
+                    terapeuta_id=terapeuta_id
+                ))
 
         pasta_base = (
             Path(__file__).resolve().parents[1]
@@ -684,7 +1137,12 @@ def editar_terapeuta(terapeuta_id):
             if valor.isdigit()
         }
 
-        # Remove primeiro as fotos antigas marcadas.
+        fotos_removidas = [
+            foto
+            for indice, foto in enumerate(fotografias_atuais)
+            if indice in indices_remover
+        ]
+
         fotografias_atuais = [
             foto
             for indice, foto in enumerate(fotografias_atuais)
@@ -731,11 +1189,9 @@ def editar_terapeuta(terapeuta_id):
                 arquivos_salvos.append(destino)
 
                 if campo == "foto_perfil":
-
                     terapeuta.foto_perfil = caminho
 
                 elif campo == "foto_apresentacao":
-
                     terapeuta.foto_apresentacao = caminho
 
                 else:
@@ -763,7 +1219,8 @@ def editar_terapeuta(terapeuta_id):
 
             terapeuta.nome = nome
             terapeuta.signo = signo or None
-            terapeuta.unidade = unidade or None
+            terapeuta.unidade_id = unidade_obj.id
+            terapeuta.unidade = unidade_obj.nome
             terapeuta.idade = idade
             terapeuta.experiencia = experiencia or None
             terapeuta.status_equipe = status_equipe or None
@@ -793,8 +1250,11 @@ def editar_terapeuta(terapeuta_id):
                 ensaio.fotografias = []
 
             registrar_atividade(
-               acao="edicao",
-                descricao=f"Dados e/ou fotografias da terapeuta {nome} foram atualizados.",
+                acao="edicao",
+                descricao=(
+                    f"Dados e/ou fotografias da terapeuta "
+                    f"{nome} foram atualizados."
+                ),
                 terapeuta_id=terapeuta_id,
                 terapeuta_nome=nome,
             )
@@ -810,21 +1270,177 @@ def editar_terapeuta(terapeuta_id):
 
             raise
 
-        flash("Dados da terapeuta atualizados com sucesso!", "success")
+        # Identifica todas as fotografias que continuam sendo utilizadas.
+        pasta_static = (
+            Path(__file__).resolve().parents[1] / "static"
+        ).resolve()
+
+        pasta_permitida = pasta_base.resolve()
+
+        fotos_em_uso = set()
+
+        def registrar_foto_em_uso(caminho):
+
+            if not isinstance(caminho, str) or not caminho:
+                return
+
+            arquivo = (pasta_static / caminho).resolve()
+
+            try:
+                arquivo.relative_to(pasta_permitida)
+                fotos_em_uso.add(arquivo)
+            except ValueError:
+                pass
+
+        # Fotos de perfil e apresentação dos cadastros ativos.
+        for registro in Terapeuta.query.all():
+            registrar_foto_em_uso(registro.foto_perfil)
+            registrar_foto_em_uso(registro.foto_apresentacao)
+
+        # Fotos de perfil e apresentação dos cadastros arquivados.
+        for registro in TerapeutaArquivada.query.all():
+            registrar_foto_em_uso(registro.foto_perfil)
+            registrar_foto_em_uso(registro.foto_apresentacao)
+
+        # Fotografias de todos os ensaios que continuam cadastrados.
+        for registro_ensaio in Ensaio.query.all():
+
+            for foto in registro_ensaio.fotografias or []:
+
+                if isinstance(foto, dict):
+                    registrar_foto_em_uso(foto.get("foto"))
+
+        # Exclui somente arquivos que não são mais utilizados.
+        arquivos_removidos = 0
+
+        for foto in fotos_removidas:
+
+            if not isinstance(foto, dict):
+                continue
+
+            caminho_relativo = foto.get("foto")
+
+            if not isinstance(caminho_relativo, str):
+                continue
+
+            arquivo = (pasta_static / caminho_relativo).resolve()
+
+            try:
+
+                arquivo.relative_to(pasta_permitida)
+
+                if arquivo in fotos_em_uso:
+                    continue
+
+                if arquivo.is_file():
+                    arquivo.unlink()
+                    arquivos_removidos += 1
+
+            except (ValueError, OSError):
+
+                current_app.logger.exception(
+                    "Não foi possível remover a fotografia: %s",
+                    caminho_relativo
+                )
+
+        flash(
+            f"Dados da terapeuta atualizados com sucesso! "
+            f"{arquivos_removidos} fotografia(s) removida(s).",
+            "success"
+        )
 
         return redirect(url_for("admin.terapeutas"))
 
     return render_template(
         "admin/editar_terapeuta.html",
+        acesso_terapeuta=acesso_terapeuta,
         terapeuta=terapeuta,
         catalogo=catalogo,
         status_disponiveis=status_disponiveis,
+        unidades=unidades,
         fotografias=fotografias,
+        administrador=administrador,
     )
 
 # ==================================================
 # ATIVAR / DESATIVAR TERAPEUTA
 # ==================================================
+
+@admin_bp.route(
+    "/terapeutas/<string:terapeuta_id>/acesso",
+    methods=["POST"]
+)
+@login_obrigatorio
+def configurar_acesso_terapeuta(terapeuta_id):
+
+    terapeuta = db.session.get(Terapeuta, terapeuta_id)
+
+    if terapeuta is None:
+        abort(404)
+
+    verificar_acesso_terapeuta(terapeuta)
+
+    validar_csrf()
+
+    email = request.form.get("email", "").strip().lower()
+    senha = request.form.get("senha", "")
+
+    if not email:
+        flash("Informe o e-mail da terapeuta.", "danger")
+        return redirect(url_for(
+            "admin.editar_terapeuta",
+            terapeuta_id=terapeuta_id
+        ))
+
+    acesso = AcessoTerapeuta.query.filter_by(
+        terapeuta_id=terapeuta_id
+    ).first()
+
+    email_existente = AcessoTerapeuta.query.filter(
+        func.lower(AcessoTerapeuta.email) == email,
+        AcessoTerapeuta.terapeuta_id != terapeuta_id
+    ).first()
+
+    if email_existente:
+        flash(
+            "Esse e-mail já está sendo utilizado por outra terapeuta.",
+            "danger"
+        )
+        return redirect(url_for(
+            "admin.editar_terapeuta",
+            terapeuta_id=terapeuta_id
+        ))
+
+    if acesso is None and not senha:
+        flash("Defina uma senha para criar o acesso.", "danger")
+        return redirect(url_for(
+            "admin.editar_terapeuta",
+            terapeuta_id=terapeuta_id
+        ))
+
+    if acesso is None:
+        acesso = AcessoTerapeuta(
+            terapeuta_id=terapeuta_id,
+            email=email,
+            senha_hash=generate_password_hash(senha),
+            presenca="fora",
+        )
+        db.session.add(acesso)
+
+    else:
+        acesso.email = email
+
+        if senha:
+            acesso.senha_hash = generate_password_hash(senha)
+
+    db.session.commit()
+
+    flash("Acesso da terapeuta salvo com sucesso.", "success")
+
+    return redirect(url_for(
+        "admin.editar_terapeuta",
+        terapeuta_id=terapeuta_id
+    ))
 
 @admin_bp.route(
     "/terapeutas/<string:terapeuta_id>/alternar",
@@ -838,6 +1454,9 @@ def alternar_terapeuta(terapeuta_id):
 
     if terapeuta is None:
         abort(404)
+
+    verificar_acesso_terapeuta(terapeuta)
+    administrador = buscar_administrador_logado()
 
     if db.session.get(TerapeutaArquivada, terapeuta_id):
         abort(404)
@@ -876,6 +1495,8 @@ def arquivar_terapeuta(terapeuta_id):
 
     if terapeuta is None:
         abort(404)
+
+    verificar_acesso_terapeuta(terapeuta)
 
     if db.session.get(TerapeutaArquivada, terapeuta_id):
         abort(409)
@@ -938,6 +1559,12 @@ def excluir_terapeuta(terapeuta_id):
 
     if terapeuta is None and arquivada is None:
         abort(404)
+
+    if terapeuta is not None:
+        verificar_acesso_terapeuta(terapeuta)
+
+    if arquivada is not None:
+        verificar_acesso_terapeuta_arquivada(arquivada)
 
     nome_excluido = (
         terapeuta.nome if terapeuta is not None
@@ -1095,7 +1722,19 @@ def excluir_terapeuta(terapeuta_id):
 @admin_bp.route("/terapeutas/arquivadas")
 @login_obrigatorio
 def terapeutas_arquivadas():
-    arquivadas = TerapeutaArquivada.query.all()
+    administrador = buscar_administrador_logado()
+
+    consulta = TerapeutaArquivada.query
+
+    if administrador.perfil == "responsavel_unidade":
+        consulta = consulta.filter_by(
+            unidade_id=administrador.unidade_id
+        )
+
+    elif administrador.perfil != "central":
+        abort(403)
+
+    arquivadas = consulta.all()
 
     return render_template(
         "admin/terapeutas_arquivadas.html",
@@ -1119,6 +1758,8 @@ def reativar_terapeuta(terapeuta_id):
 
     if arquivada is None:
         abort(404)
+
+    verificar_acesso_terapeuta_arquivada(arquivada)
 
     terapeuta = db.session.get(Terapeuta, terapeuta_id)
 
@@ -1161,9 +1802,35 @@ def reativar_terapeuta(terapeuta_id):
 @admin_bp.route("/historico")
 @login_obrigatorio
 def historico_atividades():
+    administrador = buscar_administrador_logado()
+
+    consulta = HistoricoAtividade.query
+
+    if administrador.perfil == "responsavel_unidade":
+
+        ids_ativas = db.session.query(
+            Terapeuta.id
+        ).filter_by(
+            unidade_id=administrador.unidade_id
+        )
+
+        ids_arquivadas = db.session.query(
+            TerapeutaArquivada.id
+        ).filter_by(
+            unidade_id=administrador.unidade_id
+        )
+
+        consulta = consulta.filter(
+            HistoricoAtividade.terapeuta_id.in_(ids_ativas)
+            |
+            HistoricoAtividade.terapeuta_id.in_(ids_arquivadas)
+        )
+
+    elif administrador.perfil != "central":
+        abort(403)
 
     atividades = (
-        HistoricoAtividade.query
+        consulta
         .order_by(HistoricoAtividade.data_hora.desc())
         .limit(200)
         .all()
@@ -1175,6 +1842,7 @@ def historico_atividades():
     )
 
 
+
 # ==================================================
 # AGENDA
 # ==================================================
@@ -1183,15 +1851,42 @@ def historico_atividades():
 @login_obrigatorio
 def agenda():
 
-    terapeutas = (
+    administrador = buscar_administrador_logado()
+
+    consulta_terapeutas = (
         Terapeuta.query
         .filter_by(ativo=True)
+    )
+
+    consulta_agendamentos = Agendamento.query
+
+    if administrador.perfil == "responsavel_unidade":
+        consulta_terapeutas = consulta_terapeutas.filter_by(
+            unidade_id=administrador.unidade_id
+        )
+
+        consulta_agendamentos = (
+            consulta_agendamentos
+            .join(
+                Terapeuta,
+                Agendamento.terapeuta_id == Terapeuta.id
+            )
+            .filter(
+                Terapeuta.unidade_id == administrador.unidade_id
+            )
+        )
+
+    elif administrador.perfil != "central":
+        abort(403)
+
+    terapeutas = (
+        consulta_terapeutas
         .order_by(Terapeuta.nome.asc())
         .all()
     )
 
     agendamentos = (
-        Agendamento.query
+        consulta_agendamentos
         .order_by(
             Agendamento.data.asc(),
             Agendamento.hora_inicio.asc()
@@ -1206,9 +1901,363 @@ def agenda():
     )
 
 # ==================================================
-# CADASTRAR AGENDAMENTO
+# CRM - LISTAGEM DE CLIENTES
 # ==================================================
 
+@admin_bp.route("/clientes")
+@login_obrigatorio
+def clientes():
+
+    administrador = buscar_administrador_logado()
+
+    if administrador is None:
+        abort(403)
+
+    consulta = Cliente.query.filter_by(ativo=True)
+
+    if administrador.perfil == "responsavel_unidade":
+        consulta = consulta.filter_by(
+            unidade_id=administrador.unidade_id
+        )
+
+    elif administrador.perfil != "central":
+        abort(403)
+
+    busca = request.args.get("busca", "").strip()
+
+    if busca:
+        termo = f"%{busca}%"
+
+        consulta = consulta.filter(
+            or_(
+                Cliente.nome.ilike(termo),
+                Cliente.telefone.ilike(termo)
+            )
+        )
+
+    lista_clientes = (
+        consulta
+        .order_by(Cliente.nome.asc())
+        .all()
+    )
+
+    return render_template(
+        "admin/clientes.html",
+        clientes=lista_clientes,
+        busca=busca,
+    )
+
+# ==================================================
+# CRM - CADASTRAR CLIENTE
+# ==================================================
+
+@admin_bp.route("/clientes/novo", methods=["GET", "POST"])
+@login_obrigatorio
+def adicionar_cliente():
+
+    administrador = buscar_administrador_logado()
+
+    if administrador is None:
+        abort(403)
+
+    if administrador.perfil not in ("central", "responsavel_unidade"):
+        abort(403)
+
+    unidades = (
+        Unidade.query
+        .filter_by(ativo=True)
+        .order_by(Unidade.nome.asc())
+        .all()
+    )
+
+    if request.method == "POST":
+        validar_csrf()
+
+        nome = request.form.get("nome", "").strip()
+        telefone = request.form.get("telefone", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        data_nascimento_texto = request.form.get(
+            "data_nascimento", ""
+        ).strip()
+        observacoes = request.form.get("observacoes", "").strip()
+
+        if not nome or not telefone:
+            flash("Preencha o nome e o telefone do cliente.", "danger")
+            return redirect(url_for("admin.adicionar_cliente"))
+
+        if email and (
+            "@" not in email
+            or "." not in email.rsplit("@", 1)[-1]
+        ):
+            flash("Informe um e-mail válido.", "danger")
+            return redirect(url_for("admin.adicionar_cliente"))
+
+        data_nascimento = None
+
+        if data_nascimento_texto:
+            try:
+                data_nascimento = datetime.strptime(
+                    data_nascimento_texto,
+                    "%Y-%m-%d"
+                ).date()
+            except ValueError:
+                flash("Informe uma data de nascimento válida.", "danger")
+                return redirect(url_for("admin.adicionar_cliente"))
+
+        if administrador.perfil == "responsavel_unidade":
+            unidade_id = administrador.unidade_id
+
+            if not unidade_id:
+                abort(403)
+        else:
+            unidade_id = request.form.get("unidade_id", "").strip()
+
+            unidade = db.session.get(Unidade, unidade_id)
+
+            if unidade is None or not unidade.ativo:
+                flash("Selecione uma unidade válida.", "danger")
+                return redirect(url_for("admin.adicionar_cliente"))
+
+        cliente = Cliente(
+            id=str(uuid.uuid4()),
+            unidade_id=unidade_id,
+            nome=nome,
+            telefone=telefone,
+            email=email or None,
+            data_nascimento=data_nascimento,
+            observacoes=observacoes or None,
+            ativo=True,
+        )
+
+        db.session.add(cliente)
+        db.session.commit()
+
+        flash("Cliente cadastrado com sucesso!", "success")
+
+        return redirect(url_for("admin.clientes"))
+
+    return render_template(
+        "admin/adicionar_cliente.html",
+        unidades=unidades,
+        administrador=administrador,
+    )
+
+# ==================================================
+# CRM - CLIENTES ARQUIVADOS
+# ==================================================
+
+@admin_bp.route("/clientes/arquivados")
+@login_obrigatorio
+def clientes_arquivados():
+
+    administrador = buscar_administrador_logado()
+
+    if administrador is None:
+        abort(403)
+
+    consulta = Cliente.query.filter_by(ativo=False)
+
+    if administrador.perfil == "responsavel_unidade":
+        consulta = consulta.filter_by(
+            unidade_id=administrador.unidade_id
+        )
+
+    elif administrador.perfil != "central":
+        abort(403)
+
+    lista_clientes = (
+        consulta
+        .order_by(Cliente.nome.asc())
+        .all()
+    )
+
+    return render_template(
+        "admin/clientes_arquivados.html",
+        clientes=lista_clientes,
+    )
+# ==================================================
+# CRM - REATIVAR CLIENTE
+# ==================================================
+
+@admin_bp.route(
+    "/clientes/<string:cliente_id>/reativar",
+    methods=["POST"]
+)
+@login_obrigatorio
+def reativar_cliente(cliente_id):
+
+    administrador = buscar_administrador_logado()
+
+    if administrador is None:
+        abort(403)
+
+    cliente = db.session.get(Cliente, cliente_id)
+
+    if cliente is None:
+        abort(404)
+
+    if administrador.perfil == "responsavel_unidade":
+        if cliente.unidade_id != administrador.unidade_id:
+            abort(404)
+
+    elif administrador.perfil != "central":
+        abort(403)
+
+    validar_csrf()
+
+    cliente.ativo = True
+    db.session.commit()
+
+    flash("Cliente reativado com sucesso!", "success")
+
+    return redirect(url_for("admin.clientes_arquivados"))
+
+# ==================================================
+# CRM - EDITAR CLIENTE
+# ==================================================
+
+@admin_bp.route(
+    "/clientes/<string:cliente_id>/editar",
+    methods=["GET", "POST"]
+)
+@login_obrigatorio
+def editar_cliente(cliente_id):
+
+    administrador = buscar_administrador_logado()
+
+    if administrador is None:
+        abort(403)
+
+    cliente = db.session.get(Cliente, cliente_id)
+
+    if cliente is None:
+        abort(404)
+
+    if administrador.perfil == "responsavel_unidade":
+        if cliente.unidade_id != administrador.unidade_id:
+            abort(404)
+
+    elif administrador.perfil != "central":
+        abort(403)
+
+    unidades = (
+        Unidade.query
+        .filter_by(ativo=True)
+        .order_by(Unidade.nome.asc())
+        .all()
+    )
+
+    if request.method == "POST":
+        validar_csrf()
+
+        nome = request.form.get("nome", "").strip()
+        telefone = request.form.get("telefone", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        data_nascimento_texto = request.form.get(
+            "data_nascimento", ""
+        ).strip()
+        observacoes = request.form.get("observacoes", "").strip()
+
+        if not nome or not telefone:
+            flash("Preencha o nome e o telefone.", "danger")
+            return redirect(
+                url_for("admin.editar_cliente", cliente_id=cliente.id)
+            )
+
+        if email and (
+            "@" not in email
+            or "." not in email.rsplit("@", 1)[-1]
+        ):
+            flash("Informe um e-mail válido.", "danger")
+            return redirect(
+                url_for("admin.editar_cliente", cliente_id=cliente.id)
+            )
+
+        data_nascimento = None
+
+        if data_nascimento_texto:
+            try:
+                data_nascimento = datetime.strptime(
+                    data_nascimento_texto,
+                    "%Y-%m-%d"
+                ).date()
+            except ValueError:
+                flash("Data de nascimento inválida.", "danger")
+                return redirect(
+                    url_for("admin.editar_cliente", cliente_id=cliente.id)
+                )
+
+        if administrador.perfil == "central":
+            unidade_id = request.form.get("unidade_id", "").strip()
+            unidade = db.session.get(Unidade, unidade_id)
+
+            if unidade is None or not unidade.ativo:
+                flash("Selecione uma unidade válida.", "danger")
+                return redirect(
+                    url_for("admin.editar_cliente", cliente_id=cliente.id)
+                )
+
+            cliente.unidade_id = unidade.id
+
+        cliente.nome = nome
+        cliente.telefone = telefone
+        cliente.email = email or None
+        cliente.data_nascimento = data_nascimento
+        cliente.observacoes = observacoes or None
+
+        db.session.commit()
+
+        flash("Cliente atualizado com sucesso!", "success")
+
+        return redirect(url_for("admin.clientes"))
+
+    return render_template(
+        "admin/editar_cliente.html",
+        cliente=cliente,
+        unidades=unidades,
+        administrador=administrador,
+    )
+
+# ==================================================
+# CRM - ARQUIVAR CLIENTE
+# ==================================================
+
+@admin_bp.route(
+    "/clientes/<string:cliente_id>/arquivar",
+    methods=["POST"]
+)
+@login_obrigatorio
+def arquivar_cliente(cliente_id):
+
+    administrador = buscar_administrador_logado()
+
+    if administrador is None:
+        abort(403)
+
+    cliente = db.session.get(Cliente, cliente_id)
+
+    if cliente is None:
+        abort(404)
+
+    if administrador.perfil == "responsavel_unidade":
+        if cliente.unidade_id != administrador.unidade_id:
+            abort(404)
+
+    elif administrador.perfil != "central":
+        abort(403)
+
+    validar_csrf()
+
+    cliente.ativo = False
+    db.session.commit()
+
+    flash("Cliente arquivado com sucesso!", "success")
+
+    return redirect(url_for("admin.clientes"))
+
+# ==================================================
+# CADASTRAR AGENDAMENTO
+# ==================================================
 @admin_bp.route("/agenda/novo", methods=["POST"])
 @login_obrigatorio
 def novo_agendamento():
@@ -1252,6 +2301,8 @@ def novo_agendamento():
 
         if terapeuta is None or not terapeuta.ativo:
             raise ValueError("Selecione uma terapeuta ativa.")
+
+        verificar_acesso_terapeuta(terapeuta)
 
         if status not in [
             "agendado",
@@ -1301,16 +2352,34 @@ def novo_agendamento():
 # EVENTOS DA AGENDA
 # ==================================================
 
+
 @admin_bp.route("/agenda/eventos")
 @login_obrigatorio
 def eventos_agenda():
+    administrador = buscar_administrador_logado()
 
     terapeuta_id = request.args.get("terapeuta_id", "").strip()
 
-    consulta = Agendamento.query
+    consulta = (
+        Agendamento.query
+        .join(
+            Terapeuta,
+            Agendamento.terapeuta_id == Terapeuta.id
+        )
+    )
+
+    if administrador.perfil == "responsavel_unidade":
+        consulta = consulta.filter(
+            Terapeuta.unidade_id == administrador.unidade_id
+        )
+
+    elif administrador.perfil != "central":
+        abort(403)
 
     if terapeuta_id:
-        consulta = consulta.filter_by(terapeuta_id=terapeuta_id)
+        consulta = consulta.filter(
+            Agendamento.terapeuta_id == terapeuta_id
+        )
 
     agendamentos = (
         consulta
@@ -1324,7 +2393,6 @@ def eventos_agenda():
     eventos = []
 
     for agendamento in agendamentos:
-
         terapeuta = db.session.get(
             Terapeuta,
             agendamento.terapeuta_id
@@ -1332,9 +2400,18 @@ def eventos_agenda():
 
         eventos.append({
             "id": agendamento.id,
-            "title": f"{agendamento.cliente_nome} - {terapeuta.nome if terapeuta else 'Terapeuta'}",
-            "start": f"{agendamento.data.isoformat()}T{agendamento.hora_inicio.strftime('%H:%M:%S')}",
-            "end": f"{agendamento.data.isoformat()}T{agendamento.hora_fim.strftime('%H:%M:%S')}",
+            "title": (
+                f"{agendamento.cliente_nome} - "
+                f"{terapeuta.nome if terapeuta else 'Terapeuta'}"
+            ),
+            "start": (
+                f"{agendamento.data.isoformat()}T"
+                f"{agendamento.hora_inicio.strftime('%H:%M:%S')}"
+            ),
+            "end": (
+                f"{agendamento.data.isoformat()}T"
+                f"{agendamento.hora_fim.strftime('%H:%M:%S')}"
+            ),
             "color": {
                 "agendado": "#3788d8",
                 "confirmado": "#198754",
@@ -1354,6 +2431,7 @@ def eventos_agenda():
 
     return jsonify(eventos)
 
+
 # ==================================================
 # EDITAR AGENDAMENTO
 # ==================================================
@@ -1371,6 +2449,17 @@ def editar_agendamento(agendamento_id):
             flash("Agendamento não encontrado.", "danger")
             return redirect(url_for("admin.agenda"))
 
+        # Verifica se o agendamento original pertence à unidade autorizada
+        terapeuta_original = db.session.get(
+            Terapeuta,
+            agendamento.terapeuta_id
+        )
+
+        if terapeuta_original is None:
+            abort(404)
+
+        verificar_acesso_terapeuta(terapeuta_original)
+
         terapeuta_id = request.form.get("terapeuta_id", "").strip()
         cliente_nome = request.form.get("cliente_nome", "").strip()
         cliente_telefone = request.form.get("cliente_telefone", "").strip()
@@ -1381,6 +2470,9 @@ def editar_agendamento(agendamento_id):
 
         if terapeuta is None or not terapeuta.ativo:
             raise ValueError("Selecione uma terapeuta ativa.")
+
+        # Verifica se a nova terapeuta também pertence à unidade autorizada
+        verificar_acesso_terapeuta(terapeuta)
 
         if not cliente_nome or not tipo_atendimento:
             raise ValueError("Preencha os campos obrigatórios.")
@@ -1458,6 +2550,17 @@ def alterar_status_agendamento(agendamento_id):
             flash("Agendamento não encontrado.", "danger")
             return redirect(url_for("admin.agenda"))
 
+        terapeuta = db.session.get(
+            Terapeuta,
+            agendamento.terapeuta_id
+        )
+
+        if terapeuta is None:
+            abort(404)
+
+        # Impede alterações em agendamentos de outra unidade
+        verificar_acesso_terapeuta(terapeuta)
+
         novo_status = request.form.get("status", "").strip()
 
         status_validos = [
@@ -1473,11 +2576,6 @@ def alterar_status_agendamento(agendamento_id):
         status_anterior = agendamento.status
         agendamento.status = novo_status
 
-        terapeuta = db.session.get(
-            Terapeuta,
-            agendamento.terapeuta_id
-        )
-
         registrar_atividade(
             acao="edicao",
             descricao=(
@@ -1485,7 +2583,7 @@ def alterar_status_agendamento(agendamento_id):
                 f"alterado de {status_anterior} para {novo_status}."
             ),
             terapeuta_id=agendamento.terapeuta_id,
-            terapeuta_nome=terapeuta.nome if terapeuta else None,
+            terapeuta_nome=terapeuta.nome,
         )
 
         db.session.commit()

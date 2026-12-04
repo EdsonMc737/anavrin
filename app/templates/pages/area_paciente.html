@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/acesso.css') }}">
+{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="pagina-acesso">
+    <div class="acesso-container">
+
+        <span class="acesso-subtitulo">ANAVRIN SPA & BEM-ESTAR</span>
+
+        <h1>Sua experiência começa aqui</h1>
+
+        <p class="acesso-descricao">
+            Acesse sua conta ou faça seu cadastro para acompanhar
+            seus cuidados e agendamentos.
+        </p>
+
+        <div class="acesso-opcoes">
+            <a href="{{ url_for('home.area_paciente_login') }}" class="acesso-card"> 
+                <span class="acesso-icone">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+
+                <h2>Entrar na minha conta</h2>
+
+                <p>
+                    Acesse sua área pessoal e acompanhe seus agendamentos.
+                </p>
+
+                <span class="acesso-link">FAZER LOGIN</span>
+            </a>
+
+            <a href="#" class="acesso-card">
+                <span class="acesso-icone">
+                    <i class="fa-solid fa-user-plus"></i>
+                </span>
+
+                <h2>Criar minha conta</h2>
+
+                <p>
+                    Cadastre-se para ter acesso à sua experiência Anavrin.
+                </p>
+
+                <span class="acesso-link">CRIAR CADASTRO</span>
+            </a>
+
+        </div>
+
+        <p class="acesso-descricao" style="margin-top: 42px; margin-bottom: 0;">
+            Cuidar de você é a nossa essência.
+        </p>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block footer %}{% endblock %}

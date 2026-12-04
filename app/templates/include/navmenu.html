@@ -15,6 +15,11 @@
             <li><a href="{{ url_for('home.terapeutas_pro') }}">Terapeutas</a></li>
             <li><a href="{{ url_for('home.unidades') }}#nossas-unidades">Unidades</a></li>
             <li><a href="{{ url_for('home.home_index') }}#a-casa">A Casa</a></li>
+             <li>
+                <a  href="{{ url_for('home.home_index') }}#agendamento">
+                    Agendar experiência
+                </a>
+        </li>
 
             <li class="mobile-agendamento">
                 <a href="{{ url_for('home.home_index') }}#agendamento">
@@ -25,9 +30,10 @@
 
 
         <!-- BOTÃO DESKTOP -->
-        <a href="{{ url_for('home.home_index') }}#agendamento"
+          <a href="{{ url_for('home.acesso') }}"
            class="navbar-button">
-            Agendar experiência
+            Login
+
         </a>
 
         <!-- HAMBÚRGUER -->

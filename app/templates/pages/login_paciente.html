@@ -1,0 +1,67 @@
+```jinja
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/acesso.css') }}">
+{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="pagina-acesso">
+    <div class="acesso-container">
+
+        <span class="acesso-subtitulo">ANAVRIN SPA & BEM-ESTAR</span>
+
+        <h1>Bem-vindo de volta</h1>
+
+        <p class="acesso-descricao">
+            Entre na sua conta para acompanhar seus cuidados e agendamentos.
+        </p>
+
+        <form method="POST" class="form-login-paciente">
+
+            <div class="campo-login">
+                <label for="email">E-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Digite seu e-mail"
+                    required
+                    autocomplete="email"
+                >
+            </div>
+
+            <div class="campo-login">
+                <label for="senha">Senha</label>
+                <input
+                    type="password"
+                    id="senha"
+                    name="senha"
+                    placeholder="Digite sua senha"
+                    required
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <button type="submit" class="botao-login-paciente">
+                ENTRAR NA MINHA CONTA
+            </button>
+
+        </form>
+
+        <p class="acesso-descricao" style="margin-top: 30px;">
+            Ainda não tem uma conta?
+            <a href="{{ url_for('home.area_paciente') }}">Voltar</a>
+        </p>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block footer %}{% endblock %}
+```

@@ -7,7 +7,7 @@
 
 <div class="admin-page-title">
     <div>
-       <h2>Editar terapeuta</h2>
+        <h2>Editar terapeuta</h2>
         <p>Atualize os dados e as fotografias desta profissional.</p>
     </div>
 
@@ -38,6 +38,7 @@
         <h3>Informações pessoais</h3>
 
         <div class="form-grid">
+
             <div class="form-field">
                 <label for="nome">Nome completo *</label>
                 <input
@@ -74,14 +75,32 @@
             </div>
 
             <div class="form-field">
-                <label for="unidade">Unidade</label>
-                <input
-                    type="text"
-                    id="unidade"
-                    name="unidade"
-                    maxlength="100"
-                    value="{{ terapeuta.unidade or '' }}"
-                >
+                <label for="unidade_id">Unidade *</label>
+
+                {% if administrador.perfil == "central" %}
+
+                    <select id="unidade_id" name="unidade_id" required>
+                        <option value="">Selecione a unidade</option>
+
+                        {% for unidade in unidades %}
+                            <option
+                                value="{{ unidade.id }}"
+                                {% if terapeuta.unidade_id == unidade.id %}selected{% endif %}
+                            >
+                                {{ unidade.nome }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                {% else %}
+
+                    <input
+                        type="text"
+                        value="{{ administrador.unidade.nome if administrador.unidade else '' }}"
+                        disabled
+                    >
+
+                {% endif %}
             </div>
 
             <div class="form-field">
@@ -98,6 +117,7 @@
 
             <div class="form-field">
                 <label for="status_equipe">Status da equipe</label>
+
                 <select id="status_equipe" name="status_equipe">
                     <option value="">Selecione</option>
 
@@ -107,10 +127,11 @@
                             {% if terapeuta.status_equipe == status.valor %}selected{% endif %}
                         >
                             {{ status.valor }}
-                    </option>
+                        </option>
                     {% endfor %}
                 </select>
             </div>
+
         </div>
     </section>
 
@@ -122,9 +143,10 @@
         </p>
 
         <div class="form-checkboxes">
+
             {% for atendimento in catalogo %}
                 <label class="form-checkbox">
-                   <input
+                    <input
                         type="checkbox"
                         name="tipos_atendimento"
                         value="{{ atendimento.valor }}"
@@ -133,6 +155,7 @@
                     <span>{{ atendimento.valor }}</span>
                 </label>
             {% endfor %}
+
         </div>
     </section>
 
@@ -140,53 +163,111 @@
         <h3>Fotografias</h3>
 
         <div class="form-grid">
+
             <div class="form-field">
                 <label for="foto_perfil">Foto de perfil</label>
+
                 {% if terapeuta.foto_perfil %}
                     <div class="current-photo">
                         <p>Foto atual:</p>
-                       <img
+
+                        <img
                             src="{{ url_for('static', filename=terapeuta.foto_perfil) }}"
                             alt="Foto de perfil atual"
                             class="edit-current-photo"
                         >
                     </div>
                 {% endif %}
+
                 <input
                     type="file"
                     id="foto_perfil"
                     name="foto_perfil"
                     accept=".jpg,.jpeg,.png,.webp"
                 >
+
                 <small>Formatos permitidos: JPG, PNG e WEBP.</small>
             </div>
 
             <div class="form-field">
                 <label for="foto_apresentacao">Foto de apresentação</label>
+
+                {% if terapeuta.foto_apresentacao %}
+                    <div class="current-photo">
+                        <p>Foto atual:</p>
+
+                        <img
+                            src="{{ url_for('static', filename=terapeuta.foto_apresentacao) }}"
+                            alt="Foto de apresentação atual"
+                            class="edit-current-photo"
+                        >
+                    </div>
+                {% endif %}
+
                 <input
                     type="file"
                     id="foto_apresentacao"
                     name="foto_apresentacao"
                     accept=".jpg,.jpeg,.png,.webp"
                 >
+
                 <small>Formatos permitidos: JPG, PNG e WEBP.</small>
             </div>
 
-            <div class="form-field">
-                <label for="fotos_ensaio">Fotos do ensaio fotográfico</label>
-                <input
-                    type="file"
-                    id="fotos_ensaio"
-                    name="fotos_ensaio"
-                    accept=".jpg,.jpeg,.png,.webp"
-                    multiple
-                >
-                <small>
-                    Você pode selecionar várias fotos de uma só vez.
-                    Formatos permitidos: JPG, PNG e WEBP.
-                </small>
-            </div>
         </div>
+
+        {% if fotografias %}
+            <div class="form-field">
+                <h4>Fotos já cadastradas no ensaio</h4>
+
+                <p class="form-description">
+                    Marque somente as fotos que deseja remover.
+                </p>
+
+                <div class="form-checkboxes">
+
+                    {% for foto in fotografias %}
+                        <label class="form-checkbox">
+                            <input
+                                type="checkbox"
+                                name="remover_fotos"
+                                value="{{ loop.index0 }}"
+                            >
+
+                            <span>
+                                <img
+                                    src="{{ url_for('static', filename=foto.foto) }}"
+                                    alt="{{ foto.descricao or 'Foto do ensaio' }}"
+                                    style="width: 100px; height: 100px; object-fit: cover;"
+                                >
+
+                                {{ foto.descricao or 'Foto do ensaio' }}
+                                — Remover
+                            </span>
+                        </label>
+                    {% endfor %}
+
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="form-field">
+            <label for="fotos_ensaio">Adicionar fotos ao ensaio fotográfico</label>
+
+            <input
+                type="file"
+                id="fotos_ensaio"
+                name="fotos_ensaio"
+                accept=".jpg,.jpeg,.png,.webp"
+                multiple
+            >
+
+            <small>
+                Você pode selecionar várias fotos de uma só vez.
+                Formatos permitidos: JPG, PNG e WEBP.
+            </small>
+        </div>
+
     </section>
 
     <section class="form-section">
@@ -203,14 +284,54 @@
     </section>
 
     <div class="form-actions">
+
         <a href="{{ url_for('admin.terapeutas') }}" class="secondary-button">
             Cancelar
         </a>
 
         <button type="submit" class="admin-submit-button">
-           Salvar alterações
+            Salvar alterações
         </button>
+
     </div>
 </form>
+
+<section class="form-section">
+    <h3>Acesso da terapeuta</h3>
+    <p>Configure o e-mail e a senha que ela usará para entrar na área exclusiva.</p>
+
+    <form method="POST" action="{{ url_for('admin.configurar_acesso_terapeuta', terapeuta_id=terapeuta.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="form-field">
+            <label for="email_acesso">E-mail de acesso</label>
+            <input
+                type="email"
+                id="email_acesso"
+                name="email"
+                value="{{ acesso_terapeuta.email if acesso_terapeuta else '' }}"
+                required
+            >
+        </div>
+
+        <div class="form-field">
+            <label for="senha_acesso">Senha</label>
+            <input
+                type="password"
+                id="senha_acesso"
+                name="senha"
+                autocomplete="new-password"
+                placeholder="{{ 'Deixe em branco para manter a senha atual' if acesso_terapeuta else 'Defina uma senha' }}"
+                {% if not acesso_terapeuta %}required{% endif %}
+            >
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="admin-submit-button">
+                Salvar acesso
+            </button>
+        </div>
+    </form>
+</section>
 
 {% endblock %}

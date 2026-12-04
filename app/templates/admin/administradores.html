@@ -1,0 +1,270 @@
+
+{% extends "base_admin.html" %}
+
+{% block title %}Anavrin | Administradores{% endblock %}
+
+{% block content %}
+
+<section class="gestao-admin">
+
+    <!-- CABEÇALHO -->
+    <div class="gestao-admin__intro">
+
+        <span class="gestao-admin__eyebrow">
+            CONTROLE DE ACESSO
+        </span>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;">
+
+            <div>
+                <h1>Administradores</h1>
+
+                <p>
+                    Gerencie as contas de acesso ao painel e mantenha
+                    as credenciais de segurança atualizadas.
+                </p>
+            </div>
+
+            <a href="{{ url_for('admin.adicionar_administrador') }}"
+               class="gestao-admin__botao"
+               style="width:auto; margin:0; text-decoration:none; padding:13px 22px;">
+                + Novo administrador
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- MENSAGENS -->
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+
+        {% if mensagens %}
+
+            <div class="gestao-admin__mensagens">
+
+                {% for categoria, mensagem in mensagens %}
+
+                    <div class="gestao-admin__alerta gestao-admin__alerta--{{ categoria }}">
+                        {{ mensagem }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+    <!-- RESUMO -->
+    <div class="gestao-admin__resumo">
+
+        <div>
+            <span class="gestao-admin__resumo-label">
+                Contas cadastradas
+            </span>
+
+            <strong>
+                {{ administradores|length }}
+            </strong>
+        </div>
+
+        <div>
+            <span class="gestao-admin__resumo-label">
+                Contas ativas
+            </span>
+
+            <strong>
+                {{ administradores|selectattr("ativo")|list|length }}
+            </strong>
+        </div>
+
+    </div>
+
+    <!-- LISTA -->
+    <div class="gestao-admin__lista">
+
+        {% for admin in administradores %}
+
+            <article class="gestao-admin__card">
+
+                <!-- IDENTIFICAÇÃO -->
+                <div class="gestao-admin__card-topo">
+
+                    <div class="gestao-admin__identidade">
+
+                        <div class="gestao-admin__avatar">
+                            {{ admin.nome[:1]|upper }}
+                        </div>
+
+                        <div>
+                            <h2>{{ admin.nome }}</h2>
+                            <span>{{ admin.email }}</span>
+                        </div>
+
+                    </div>
+
+                    <span class="gestao-admin__status
+                        {{ 'gestao-admin__status--ativo' if admin.ativo else 'gestao-admin__status--inativo' }}">
+
+                        {{ "Ativo" if admin.ativo else "Inativo" }}
+
+                    </span>
+
+                </div>
+
+                <!-- AÇÕES -->
+                <div class="gestao-admin__acoes">
+
+                    <a href="{{ url_for('admin.editar_administrador', administrador_id=admin.id) }}"
+                       class="gestao-admin__botao"
+                       style="margin:0; text-decoration:none;">
+
+                        Editar administrador
+
+                    </a>
+
+                    {% if admin.id != administrador.id %}
+
+                        <form method="POST"
+                              action="{{ url_for('admin.alternar_status_administrador', administrador_id=admin.id) }}"
+                              onsubmit="return confirm('Confirma alterar o status desta conta?');">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token }}">
+
+                            <button type="submit" class="gestao-admin__botao" style="margin:0;">
+
+                                {{ "Reativar conta" if not admin.ativo else "Desativar conta" }}
+
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- DETALHES -->
+                <div class="gestao-admin__detalhes">
+
+                    <div class="gestao-admin__detalhe">
+
+                        <span>Perfil de acesso</span>
+
+                        <strong>
+                            {% if admin.perfil == "central" %}
+                                Administração central
+                            {% else %}
+                                Responsável por unidade
+                            {% endif %}
+                        </strong>
+
+                    </div>
+
+                    <div class="gestao-admin__detalhe">
+
+                        <span>Unidade vinculada</span>
+
+                        <strong>
+                            {{ admin.unidade.nome if admin.unidade else "Todas as unidades" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <!-- REDEFINIÇÃO DE SENHA -->
+                <div class="gestao-admin__senha">
+
+                    <div class="gestao-admin__senha-titulo">
+
+                        <div>
+                            <h3>Redefinir senha</h3>
+
+                            <p>
+                                Crie uma nova credencial para esta conta.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <form method="POST"
+                          action="{{ url_for('admin.redefinir_senha_administrador', administrador_id=admin.id) }}">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token }}">
+
+                        <div class="gestao-admin__campos">
+
+                            <div class="gestao-admin__campo">
+
+                                <label for="senha-{{ admin.id }}">
+                                    Nova senha
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="senha-{{ admin.id }}"
+                                    name="senha"
+                                    minlength="12"
+                                    maxlength="256"
+                                    autocomplete="new-password"
+                                    placeholder="Mínimo de 12 caracteres"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="gestao-admin__campo">
+
+                                <label for="confirmacao-{{ admin.id }}">
+                                    Confirmar senha
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="confirmacao-{{ admin.id }}"
+                                    name="confirmacao"
+                                    minlength="12"
+                                    maxlength="256"
+                                    autocomplete="new-password"
+                                    placeholder="Repita a nova senha"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="gestao-admin__botao">
+                            Redefinir senha
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+        {% else %}
+
+            <div class="gestao-admin__vazio">
+
+                <h2>Nenhum administrador encontrado</h2>
+
+                <p>
+                    Não existem contas cadastradas no momento.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

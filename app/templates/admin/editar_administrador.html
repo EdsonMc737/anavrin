@@ -1,0 +1,129 @@
+
+{% extends "base_admin.html" %}
+
+{% block title %}Anavrin | Editar administrador{% endblock %}
+
+{% block content %}
+
+<section class="gestao-admin">
+
+    <div class="gestao-admin__intro">
+        <span class="gestao-admin__eyebrow">CONTROLE DE ACESSO</span>
+        <h1>Editar administrador</h1>
+        <p>Atualize os dados e as permissões desta conta.</p>
+    </div>
+
+    <article class="gestao-admin__card">
+
+        <form method="POST"
+              action="{{ url_for('admin.editar_administrador', administrador_id=alvo.id) }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token }}">
+
+            <div class="gestao-admin__campos">
+
+                <div class="gestao-admin__campo">
+                    <label for="nome">Nome completo</label>
+                    <input type="text"
+                           id="nome"
+                           name="nome"
+                           maxlength="150"
+                           value="{{ alvo.nome }}"
+                           required>
+                </div>
+
+                <div class="gestao-admin__campo">
+                    <label for="email">E-mail de acesso</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           maxlength="255"
+                           value="{{ alvo.email }}"
+                           required>
+                </div>
+
+                <div class="gestao-admin__campo">
+                    <label for="perfil">Perfil de acesso</label>
+                    <select id="perfil" name="perfil" required
+                        {% if alvo.id == administrador.id %}disabled{% endif %}>
+
+                        <option value="central"
+                            {% if alvo.perfil == "central" %}selected{% endif %}>
+                            Administração central
+                        </option>
+
+                        <option value="responsavel_unidade"
+                            {% if alvo.perfil == "responsavel_unidade" %}selected{% endif %}>
+                            Responsável por unidade
+                        </option>
+
+                    </select>
+
+                    {% if alvo.id == administrador.id %}
+                        <input type="hidden" name="perfil" value="central">
+                        <small>Seu próprio perfil central não pode ser alterado.</small>
+                    {% endif %}
+                </div>
+
+                <div class="gestao-admin__campo" id="campo-unidade">
+                    <label for="unidade_id">Unidade</label>
+
+                    <select id="unidade_id" name="unidade_id">
+                        <option value="">Selecione a unidade</option>
+
+                        {% for unidade in unidades %}
+                            <option value="{{ unidade.id }}"
+                                {% if alvo.unidade_id == unidade.id %}selected{% endif %}>
+                                {{ unidade.nome }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+            </div>
+
+            <div style="display:flex; gap:12px; margin-top:24px; flex-wrap:wrap;">
+
+                <button type="submit" class="gestao-admin__botao">
+                    Salvar alterações
+                </button>
+
+                <a href="{{ url_for('admin.administradores') }}"
+                   class="gestao-admin__botao"
+                   style="display:flex; align-items:center; justify-content:center; text-decoration:none; background:#eae9e2; color:#465349; border-color:#eae9e2;">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </article>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const perfil = document.getElementById("perfil");
+    const campoUnidade = document.getElementById("campo-unidade");
+    const unidade = document.getElementById("unidade_id");
+
+    function atualizarUnidade() {
+        const responsavel = perfil.value === "responsavel_unidade";
+
+        campoUnidade.style.display = responsavel ? "flex" : "none";
+        unidade.required = responsavel;
+
+        if (!responsavel) {
+            unidade.value = "";
+        }
+    }
+
+    perfil.addEventListener("change", atualizarUnidade);
+    atualizarUnidade();
+});
+</script>
+
+{% endblock %}

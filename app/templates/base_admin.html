@@ -10,13 +10,16 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/pages/admin.css') }}">
 
-          {% block extra_css %}{% endblock %}
+    {% block extra_css %}{% endblock %}
+
 </head>
 
 
 <body>
 
-    {% include 'admin/admin_navmenu.html' %}
+    {% block admin_menu %}
+        {% include 'admin/admin_navmenu.html' %}
+    {% endblock %}
 
     {% block admin_header %}{% endblock %}
 

@@ -1,0 +1,118 @@
+{% extends "base_admin.html" %}
+
+{% block title %}Clientes | ANAVRIN{% endblock %}
+
+{% block content %}
+
+<section class="gestao-admin">
+
+    <div class="gestao-admin__cabecalho">
+        <div>
+            <h2>Clientes</h2>
+            <p>Gerencie os clientes cadastrados na unidade.</p>
+        </div>
+
+        <div class="gestao-admin__acoes">
+
+            <a href="{{ url_for('admin.clientes_arquivados') }}"
+               class="gestao-admin__botao">
+                Clientes arquivados
+            </a>
+
+            <a href="{{ url_for('admin.adicionar_cliente') }}"
+               class="gestao-admin__botao">
+                Adicionar cliente
+            </a>
+
+        </div>
+    </div>
+
+    <form method="GET"
+          action="{{ url_for('admin.clientes') }}"
+          class="gestao-admin__busca">
+
+        <input
+            type="text"
+            name="busca"
+            placeholder="Buscar por nome ou telefone"
+            value="{{ busca }}"
+        >
+
+        <button type="submit" class="gestao-admin__botao">
+            Buscar
+        </button>
+
+    </form>
+
+    <div class="gestao-admin__lista">
+
+        {% for cliente in clientes %}
+
+            <article class="gestao-admin__card">
+
+                <div>
+                    <h3>{{ cliente.nome }}</h3>
+
+                    <p>
+                        <strong>Telefone:</strong>
+                        {{ cliente.telefone }}
+                    </p>
+
+                    {% if cliente.email %}
+                        <p>
+                            <strong>E-mail:</strong>
+                            {{ cliente.email }}
+                        </p>
+                    {% endif %}
+
+                    {% if cliente.data_nascimento %}
+                        <p>
+                            <strong>Nascimento:</strong>
+                            {{ cliente.data_nascimento.strftime('%d/%m/%Y') }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="gestao-admin__acoes">
+
+                    <a
+                        href="{{ url_for('admin.editar_cliente', cliente_id=cliente.id) }}"
+                        class="gestao-admin__botao"
+                    >
+                        Editar
+                    </a>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('admin.arquivar_cliente', cliente_id=cliente.id) }}"
+                        onsubmit="return confirm('Deseja realmente arquivar este cliente?');"
+                    >
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token }}"
+                        >
+
+                        <button
+                            type="submit"
+                            class="gestao-admin__botao"
+                        >
+                            Arquivar
+                        </button>
+                    </form>
+
+                </div>
+
+            </article>
+
+        {% else %}
+
+            <p>Nenhum cliente encontrado.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

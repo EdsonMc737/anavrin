@@ -1,0 +1,417 @@
+
+/* ==================================================
+   GERENCIAMENTO DE ADMINISTRADORES
+================================================== */
+
+.gestao-admin {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 24px 60px;
+    color: #343b36;
+    box-sizing: border-box;
+}
+
+.gestao-admin *,
+.gestao-admin *::before,
+.gestao-admin *::after {
+    box-sizing: border-box;
+}
+
+/* CABEÇALHO */
+
+.gestao-admin__intro {
+    margin-bottom: 32px;
+}
+
+.gestao-admin__eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #9a8064;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+
+.gestao-admin__intro h1 {
+    margin: 0 0 10px;
+    color: #34443b;
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 400;
+}
+
+.gestao-admin__intro p {
+    max-width: 620px;
+    margin: 0;
+    color: #777d77;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* RESUMO */
+
+.gestao-admin__resumo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.gestao-admin__resumo > div {
+    padding: 20px 24px;
+    background: #f5f3ed;
+    border: 1px solid #e9e5dc;
+    border-radius: 12px;
+}
+
+.gestao-admin__resumo-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #777d77;
+    font-size: 0.82rem;
+}
+
+.gestao-admin__resumo strong {
+    color: #34443b;
+    font-family: Georgia, serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+}
+
+/* LISTA */
+
+.gestao-admin__lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+/* CARTÕES */
+
+.gestao-admin__card {
+    min-width: 0;
+    padding: 26px;
+    background: #fff;
+    border: 1px solid #e9e6de;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(48, 57, 49, 0.045);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.gestao-admin__card:hover {
+    box-shadow: 0 10px 28px rgba(48, 57, 49, 0.09);
+    transform: translateY(-2px);
+}
+
+/* IDENTIFICAÇÃO */
+
+.gestao-admin__card-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #eeece6;
+}
+
+.gestao-admin__identidade {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.gestao-admin__avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    color: #fff;
+    background: #65776a;
+    border-radius: 50%;
+    font-family: Georgia, serif;
+    font-size: 1.35rem;
+}
+
+.gestao-admin__identidade h2 {
+    margin: 0 0 5px;
+    color: #34443b;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.gestao-admin__identidade span {
+    display: block;
+    overflow-wrap: anywhere;
+    color: #858981;
+    font-size: 0.82rem;
+}
+
+/* STATUS */
+
+.gestao-admin__status {
+    flex-shrink: 0;
+    padding: 6px 11px;
+    border-radius: 30px;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.gestao-admin__status--ativo {
+    color: #42684e;
+    background: #edf4ed;
+}
+
+.gestao-admin__status--inativo {
+    color: #946052;
+    background: #f7eeea;
+}
+
+/* AÇÕES DO ADMINISTRADOR */
+
+.gestao-admin__acoes {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.gestao-admin__acoes form {
+    display: flex;
+    margin: 0;
+}
+
+.gestao-admin__acoes .gestao-admin__botao {
+    width: auto;
+    min-width: 130px;
+    min-height: 42px;
+    margin: 0;
+    padding: 10px 16px;
+    white-space: normal;
+}
+
+/* DETALHES */
+
+.gestao-admin__detalhes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding: 22px 0;
+}
+
+.gestao-admin__detalhe span {
+    display: block;
+    margin-bottom: 7px;
+    color: #898d85;
+    font-size: 0.75rem;
+}
+
+.gestao-admin__detalhe strong {
+    color: #465349;
+    font-size: 0.87rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* REDEFINIÇÃO DE SENHA */
+
+.gestao-admin__senha {
+    padding: 20px;
+    background: #f8f7f3;
+    border: 1px solid #eeece5;
+    border-radius: 12px;
+}
+
+.gestao-admin__senha-titulo h3 {
+    margin: 0 0 5px;
+    color: #465349;
+    font-family: Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+}
+
+.gestao-admin__senha-titulo p {
+    margin: 0 0 18px;
+    color: #858981;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.gestao-admin__campos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.gestao-admin__campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.gestao-admin__campo label {
+    color: #59645b;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.gestao-admin__campo input {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    color: #34443b;
+    background: #fff;
+    border: 1px solid #deded5;
+    border-radius: 8px;
+    outline: none;
+    font: inherit;
+    font-size: 0.85rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gestao-admin__campo input::placeholder {
+    color: #b0b1a9;
+}
+
+.gestao-admin__campo input:focus {
+    border-color: #788b7c;
+    box-shadow: 0 0 0 3px rgba(101, 119, 106, 0.12);
+}
+
+/* BOTÕES GERAIS */
+
+.gestao-admin__botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 45px;
+    margin-top: 18px;
+    padding: 12px 18px;
+    color: #fff;
+    background: #536b5b;
+    border: 1px solid #536b5b;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.gestao-admin__botao:hover {
+    color: #fff;
+    background: #405747;
+    border-color: #405747;
+}
+
+.gestao-admin__botao:active {
+    transform: scale(0.99);
+}
+
+/* MENSAGENS */
+
+.gestao-admin__mensagens {
+    margin-bottom: 22px;
+}
+
+.gestao-admin__alerta {
+    margin-bottom: 10px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+}
+
+.gestao-admin__alerta--success {
+    color: #42684e;
+    background: #edf4ed;
+    border: 1px solid #dce9dc;
+}
+
+.gestao-admin__alerta--danger {
+    color: #914f45;
+    background: #f8eeeb;
+    border: 1px solid #eedbd5;
+}
+
+/* ESTADO VAZIO */
+
+.gestao-admin__vazio {
+    grid-column: 1 / -1;
+    padding: 48px 24px;
+    text-align: center;
+    background: #f8f7f3;
+    border: 1px dashed #deded5;
+    border-radius: 14px;
+}
+
+.gestao-admin__vazio h2 {
+    color: #465349;
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.gestao-admin__vazio p {
+    color: #858981;
+    font-size: 0.9rem;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+    .gestao-admin__lista {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .gestao-admin {
+        padding: 26px 15px 40px;
+    }
+
+    .gestao-admin__resumo {
+        gap: 10px;
+    }
+
+    .gestao-admin__resumo > div {
+        padding: 16px;
+    }
+
+    .gestao-admin__card {
+        padding: 18px;
+    }
+
+    .gestao-admin__card-topo {
+        flex-wrap: wrap;
+    }
+
+    .gestao-admin__detalhes {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .gestao-admin__senha {
+        padding: 16px;
+    }
+
+    .gestao-admin__acoes {
+        justify-content: stretch;
+    }
+
+    .gestao-admin__acoes > a,
+    .gestao-admin__acoes > form {
+        flex: 1 1 100%;
+    }
+
+    .gestao-admin__acoes .gestao-admin__botao {
+        width: 100%;
+    }
+}
