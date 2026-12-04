@@ -1,6 +1,8 @@
 
 from pathlib import Path
 from datetime import date
+from flask_mail import Message
+from app.extensions import mail
 
 from flask import (
     Blueprint,
@@ -14,7 +16,10 @@ from flask import (
     url_for,
 )
 
+from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
+
 from app.models import (
+    Cliente,
     Terapeuta,
     CatalogoAtendimento,
     Ensaio,
@@ -480,6 +485,185 @@ def area_paciente():
         "pages/area_paciente.html",
         title="Área do Paciente | Anavrin"
     )
+
+def gerar_token_confirmacao(email):
+    serializer = URLSafeTimedSerializer(
+        current_app.config["SECRET_KEY"]
+    )
+    return serializer.dumps(email, salt="confirmacao-email-paciente")
+
+def enviar_email_confirmacao(email):
+    token = gerar_token_confirmacao(email)
+
+    link = url_for(
+        "home.confirmar_email_paciente",
+        token=token,
+        _external=True
+    )
+
+    mensagem = Message(
+        subject="Confirme seu e-mail | Anavrin",
+        recipients=[email]
+    )
+
+    mensagem.body = (
+        "Olá!\n\n"
+        "Para confirmar seu e-mail e liberar seu acesso à Área do Paciente "
+        "Anavrin, clique no link abaixo:\n\n"
+        f"{link}\n\n"
+        "Este link é válido por 30 minutos.\n\n"
+        "Se você não realizou esse cadastro, ignore esta mensagem.\n\n"
+        "Anavrin Spa & Bem-Estar"
+    )
+    
+
+    mail.send(mensagem)
+
+@home_bp.route("/area-paciente/confirmar-email/<token>")
+def confirmar_email_paciente(token):
+    from app import db
+
+    serializer = URLSafeTimedSerializer(
+        current_app.config["SECRET_KEY"]
+    )
+
+    try:
+        email = serializer.loads(
+            token,
+            salt="confirmacao-email-paciente",
+            max_age=1800
+        )
+    except SignatureExpired:
+        flash(
+            "O link de confirmação expirou. Solicite um novo.",
+            "warning"
+        )
+        return redirect(url_for("home.area_paciente_login"))
+    except BadSignature:
+        flash(
+            "Link de confirmação inválido.",
+            "danger"
+        )
+        return redirect(url_for("home.area_paciente_login"))
+
+    acesso = AcessoCliente.query.filter_by(email=email).first()
+
+    if not acesso:
+        flash("Conta não encontrada.", "danger")
+        return redirect(url_for("home.area_paciente_cadastro"))
+
+    if not acesso.email_verificado:
+        acesso.email_verificado = True
+        db.session.commit()
+
+    flash(
+        "E-mail confirmado com sucesso! Você já pode entrar.",
+        "success"
+    )
+    return redirect(url_for("home.area_paciente_login"))
+
+@home_bp.route("/area-paciente/cadastro", methods=["GET", "POST"])
+def area_paciente_cadastro():
+    from app import db
+
+    if request.method == "POST":
+        nome = request.form.get("nome", "").strip()
+        telefone = request.form.get("telefone", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        senha = request.form.get("senha", "")
+        confirmar_senha = request.form.get("confirmar_senha", "")
+
+        if not nome or not telefone or not email or not senha:
+            flash("Preencha todos os campos.", "danger")
+            return redirect(url_for("home.area_paciente_cadastro"))
+
+        if senha != confirmar_senha:
+            flash("As senhas não coincidem.", "danger")
+            return redirect(url_for("home.area_paciente_cadastro"))
+
+            if len(senha) < 8:
+                flash("A senha deve ter pelo menos 8 caracteres.", "danger")
+            return redirect(url_for("home.area_paciente_cadastro"))
+
+        acesso_existente = AcessoCliente.query.filter_by(
+            email=email
+        ).first()
+
+        cliente_existente = Cliente.query.filter(
+            db.func.lower(Cliente.email) == email
+        ).first()
+
+        if acesso_existente or cliente_existente:
+            flash(
+                "Este e-mail já está cadastrado. "
+                "Se você já é cliente, entre em contato com a Anavrin "
+                "para liberar seu acesso com segurança.",
+                "danger"
+            )
+            return redirect(
+                url_for("home.area_paciente_cadastro")
+            )
+
+        cliente = Cliente(
+            nome=nome,
+            telefone=telefone,
+            email=email,
+            ativo=True
+        )
+
+        try:
+            db.session.add(cliente)
+            db.session.flush()
+
+            acesso = AcessoCliente(
+                cliente_id=cliente.id,
+                email=email,
+                senha_hash=generate_password_hash(senha),
+                email_verificado=False
+            )
+
+            db.session.add(acesso)
+            db.session.commit()
+
+        except Exception:
+            db.session.rollback()
+            current_app.logger.exception(
+                "Erro ao criar cadastro de paciente"
+            )
+            flash(
+                "Não foi possível concluir o cadastro. Tente novamente.",
+                "danger"
+            )
+            return redirect(
+                url_for("home.area_paciente_cadastro")
+            )
+
+        try:
+            enviar_email_confirmacao(email)
+        except Exception:
+            current_app.logger.exception(
+                "Erro ao enviar e-mail de confirmação do paciente"
+            )
+            flash(
+                "Cadastro criado, mas não foi possível enviar o e-mail. "
+                "Entre em contato com a Anavrin.",
+                "warning"
+            )
+            return redirect(url_for("home.area_paciente_login"))
+
+        flash(
+            "Cadastro criado! Enviamos um link de confirmação para seu e-mail. "
+            "Verifique também a caixa de spam.",
+            "success"
+        )
+
+        return redirect(url_for("home.area_paciente_login"))
+
+    return render_template(
+        "pages/cadastro_paciente.html",
+        title="Cadastro do Paciente | Anavrin"
+    )
+
 @home_bp.route("/area-paciente/login", methods=["GET", "POST"])
 def area_paciente_login():
     if request.method == "POST":
@@ -513,9 +697,19 @@ def area_paciente_login():
         session["paciente_id"] = cliente.id
         session["paciente_nome"] = cliente.nome
 
-        return redirect(url_for("home.area_paciente"))
+        return redirect(url_for("home.painel_paciente"))
 
     return render_template(
         "pages/login_paciente.html",
         title="Login do Paciente | Anavrin"
+    )
+@home_bp.route("/area-paciente/painel")
+def painel_paciente():
+    if "paciente_id" not in session:
+        flash("Faça login para acessar sua área.", "warning")
+        return redirect(url_for("home.area_paciente_login"))
+
+    return render_template(
+        "pages/painel_paciente.html",
+        title="Minha Área | Anavrin"
     )

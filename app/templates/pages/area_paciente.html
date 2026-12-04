@@ -24,7 +24,11 @@
         </p>
 
         <div class="acesso-opcoes">
-            <a href="{{ url_for('home.area_paciente_login') }}" class="acesso-card"> 
+
+            <!-- LOGIN -->
+            <a href="{{ url_for('home.area_paciente_login') }}"
+               class="acesso-card">
+
                 <span class="acesso-icone">
                     <i class="fa-solid fa-user"></i>
                 </span>
@@ -38,7 +42,10 @@
                 <span class="acesso-link">FAZER LOGIN</span>
             </a>
 
-            <a href="#" class="acesso-card">
+            <!-- CADASTRO -->
+            <a href="{{ url_for('home.area_paciente_cadastro') }}"
+               class="acesso-card">
+
                 <span class="acesso-icone">
                     <i class="fa-solid fa-user-plus"></i>
                 </span>
@@ -54,7 +61,8 @@
 
         </div>
 
-        <p class="acesso-descricao" style="margin-top: 42px; margin-bottom: 0;">
+        <p class="acesso-descricao"
+           style="margin-top: 42px; margin-bottom: 0;">
             Cuidar de você é a nossa essência.
         </p>
 

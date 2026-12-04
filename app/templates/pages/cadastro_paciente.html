@@ -1,0 +1,106 @@
+
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/acesso.css') }}">
+{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="pagina-acesso">
+    <div class="acesso-container">
+
+        <span class="acesso-subtitulo">ANAVRIN SPA & BEM-ESTAR</span>
+
+        <h1>Crie sua conta</h1>
+
+        <p class="acesso-descricao">
+            Comece sua jornada de cuidado e bem-estar.
+        </p>
+
+        <form method="POST" class="form-login-paciente">
+
+            <div class="campo-login">
+                <label for="nome">Nome completo</label>
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    placeholder="Seu nome completo"
+                    required
+                    autocomplete="name"
+                >
+            </div>
+
+            <div class="campo-login">
+                <label for="telefone">Telefone</label>
+                <input
+                    type="tel"
+                    id="telefone"
+                    name="telefone"
+                    placeholder="(11) 99999-9999"
+                    required
+                    autocomplete="tel"
+                >
+            </div>
+
+            <div class="campo-login">
+                <label for="email">E-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="seu@email.com"
+                    required
+                    autocomplete="email"
+                >
+            </div>
+
+            <div class="campo-login">
+                <label for="senha">Crie uma senha</label>
+                <input
+                    type="password"
+                    id="senha"
+                    name="senha"
+                    placeholder="Mínimo de 8 caracteres"
+                    minlength="8"
+                    required
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <div class="campo-login">
+                <label for="confirmar_senha">Confirme sua senha</label>
+                <input
+                    type="password"
+                    id="confirmar_senha"
+                    name="confirmar_senha"
+                    placeholder="Digite a senha novamente"
+                    minlength="8"
+                    required
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <button type="submit" class="botao-login-paciente">
+                CRIAR MINHA CONTA
+            </button>
+
+        </form>
+
+        <p class="acesso-descricao" style="margin-top: 30px;">
+            Já possui uma conta?
+            <a href="{{ url_for('home.area_paciente_login') }}">
+                Fazer login
+            </a>
+        </p>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block footer %}{% endblock %}
