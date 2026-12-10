@@ -1,39 +1,58 @@
 
 services:
   web:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+
     container_name: anavrin_web
+
     ports:
       - "5000:5000"
+
     environment:
-      SECRET_KEY: ${SECRET_KEY}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      MAIL_USERNAME: ${MAIL_USERNAME}
-      MAIL_PASSWORD: ${MAIL_PASSWORD}
+      SECRET_KEY: ${SECRET_KEY:?Defina SECRET_KEY no arquivo .env}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: anavrin
+      POSTGRES_USER: anavrin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+
     depends_on:
       db:
         condition: service_healthy
+
     restart: unless-stopped
+
     volumes:
+      # Fotos exclusivas enviadas
+      - ./app/fotos_exclusivas:/app/fotos_exclusivas
+
+      # Fotos dos terapeutas cadastrados
       - ./app/static/img/terapeutas/cadastradas:/app/app/static/img/terapeutas/cadastradas
-      - ./app/templates:/app/app/templates
-      - ./app/static/css/include:/app/app/static/css/include
-      - ./app/static/css/pages:/app/app/static/css/pages
 
   db:
     image: postgres:17
+
     container_name: anavrin_db
+
     environment:
       POSTGRES_DB: anavrin
       POSTGRES_USER: anavrin
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
+
     volumes:
       - postgres_data:/var/lib/postgresql/data
+
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U anavrin -d anavrin"]
       interval: 5s
       timeout: 5s
       retries: 5
+      start_period: 10s
+
     restart: unless-stopped
 
 volumes:
