@@ -473,6 +473,7 @@ def area_terapeuta_login():
         "pages/area_terapeuta_login.html",
         title="Área da Terapeuta | Anavrin",
     )
+
 @home_bp.route("/area-terapeuta/sair")
 def area_terapeuta_logout():
     session.pop("terapeuta_id", None)
@@ -615,6 +616,7 @@ def acesso():
         "pages/acesso.html",
         title="Acesso | Anavrin"
     )
+
 @home_bp.route("/area-paciente")
 def area_paciente():
     return render_template(
@@ -839,13 +841,58 @@ def area_paciente_login():
         "pages/login_paciente.html",
         title="Login do Paciente | Anavrin"
     )
+
+
 @home_bp.route("/area-paciente/painel")
 def painel_paciente():
-    if "paciente_id" not in session:
+    paciente_id = session.get("paciente_id")
+
+    if not paciente_id:
         flash("Faça login para acessar sua área.", "warning")
         return redirect(url_for("home.area_paciente_login"))
 
+    paciente = Cliente.query.filter_by(
+        id=paciente_id,
+        ativo=True
+    ).first()
+
+    if not paciente:
+        session.pop("paciente_id", None)
+        session.pop("paciente_nome", None)
+        flash("Acesso indisponível. Faça login novamente.", "warning")
+        return redirect(url_for("home.area_paciente_login"))
+
+    agendamentos = (
+        Agendamento.query
+        .filter_by(cliente_id=paciente.id)
+        .order_by(
+            Agendamento.data.asc(),
+            Agendamento.hora_inicio.asc()
+        )
+        .all()
+    )
+
+    terapeutas_ids = {
+        agendamento.terapeuta_id
+        for agendamento in agendamentos
+    }
+
+    terapeutas = (
+        Terapeuta.query
+        .filter(Terapeuta.id.in_(terapeutas_ids))
+        .all()
+        if terapeutas_ids else []
+    )
+
+    terapeutas_por_id = {
+        terapeuta.id: terapeuta
+        for terapeuta in terapeutas
+    }
+
     return render_template(
         "pages/painel_paciente.html",
-        title="Minha Área | Anavrin"
+        title="Minha Área | Anavrin",
+        paciente=paciente,
+        agendamentos=agendamentos,
+        terapeutas_por_id=terapeutas_por_id
     )

@@ -69,7 +69,6 @@ def registrar_atividade(
     db.session.add(atividade)
 
 
-
 def buscar_administrador_logado():
     admin_id = session.get("admin_id")
 
@@ -84,12 +83,14 @@ def buscar_administrador_logado():
     return administrador
 
 def administrador_eh_central():
+
     administrador = buscar_administrador_logado()
 
     return (
         administrador is not None
         and administrador.perfil == "central"
     )
+
 def verificar_acesso_terapeuta(terapeuta):
     administrador = buscar_administrador_logado()
 
@@ -336,11 +337,13 @@ def adicionar_administrador():
         unidades=unidades,
         administrador=administrador_logado,
     )
+
 @admin_bp.route(
     "/administradores/<string:administrador_id>/editar",
     methods=["GET", "POST"],
 )
 @login_obrigatorio
+
 def editar_administrador(administrador_id):
     administrador_logado = buscar_administrador_logado()
 
@@ -467,6 +470,7 @@ def redefinir_senha_administrador(administrador_id):
     )
 
     return redirect(url_for("admin.administradores"))
+
 @admin_bp.route(
     "/administradores/<string:administrador_id>/alternar-status",
     methods=["POST"],
@@ -2009,6 +2013,19 @@ def agenda():
         .all()
     )
 
+    consulta_clientes = Cliente.query.filter_by(ativo=True)
+
+    if administrador.perfil == "responsavel_unidade":
+        consulta_clientes = consulta_clientes.filter_by(
+            unidade_id=administrador.unidade_id
+        )
+
+    clientes = (
+        consulta_clientes
+        .order_by(Cliente.nome.asc())
+        .all()
+    )
+
     agendamentos = (
         consulta_agendamentos
         .order_by(
@@ -2022,6 +2039,7 @@ def agenda():
         "admin/agenda.html",
         terapeutas=terapeutas,
         agendamentos=agendamentos,
+        clientes=clientes,
     )
 
 # ==================================================
@@ -2382,6 +2400,7 @@ def arquivar_cliente(cliente_id):
 # ==================================================
 # CADASTRAR AGENDAMENTO
 # ==================================================
+
 @admin_bp.route("/agenda/novo", methods=["POST"])
 @login_obrigatorio
 def novo_agendamento():
@@ -2390,9 +2409,9 @@ def novo_agendamento():
 
     try:
         terapeuta_id = request.form.get("terapeuta_id", "").strip()
-        cliente_nome = request.form.get("cliente_nome", "").strip()
-        cliente_telefone = request.form.get("cliente_telefone", "").strip()
+        cliente_id = request.form.get("cliente_id", "").strip()
         tipo_atendimento = request.form.get("tipo_atendimento", "").strip()
+
         data = datetime.strptime(
             request.form.get("data", ""),
             "%Y-%m-%d"
@@ -2411,11 +2430,7 @@ def novo_agendamento():
         status = request.form.get("status", "agendado").strip()
         observacoes = request.form.get("observacoes", "").strip()
 
-        if not all([
-            terapeuta_id,
-            cliente_nome,
-            tipo_atendimento
-        ]):
+        if not all([terapeuta_id, cliente_id, tipo_atendimento]):
             raise ValueError("Preencha todos os campos obrigatórios.")
 
         if hora_fim <= hora_inicio:
@@ -2428,6 +2443,19 @@ def novo_agendamento():
 
         verificar_acesso_terapeuta(terapeuta)
 
+        cliente = db.session.get(Cliente, cliente_id)
+
+        if cliente is None or not cliente.ativo:
+            raise ValueError("Selecione uma cliente cadastrada e ativa.")
+
+        administrador = buscar_administrador_logado()
+
+        if (
+            administrador.perfil == "responsavel_unidade"
+            and cliente.unidade_id != administrador.unidade_id
+        ):
+            abort(403)
+
         if status not in [
             "agendado",
             "confirmado",
@@ -2438,8 +2466,9 @@ def novo_agendamento():
 
         agendamento = Agendamento(
             terapeuta_id=terapeuta_id,
-            cliente_nome=cliente_nome,
-            cliente_telefone=cliente_telefone or None,
+            cliente_id=cliente.id,
+            cliente_nome=cliente.nome,
+            cliente_telefone=cliente.telefone,
             tipo_atendimento=tipo_atendimento,
             data=data,
             hora_inicio=hora_inicio,
@@ -2452,7 +2481,7 @@ def novo_agendamento():
 
         registrar_atividade(
             acao="cadastro",
-            descricao=f"Agendamento de {cliente_nome} com {terapeuta.nome} cadastrado.",
+            descricao=f"Agendamento de {cliente.nome} com {terapeuta.nome} cadastrado.",
             terapeuta_id=terapeuta.id,
             terapeuta_nome=terapeuta.nome,
         )
@@ -2560,6 +2589,7 @@ def eventos_agenda():
 # EDITAR AGENDAMENTO
 # ==================================================
 
+
 @admin_bp.route("/agenda/<string:agendamento_id>/editar", methods=["POST"])
 @login_obrigatorio
 def editar_agendamento(agendamento_id):
@@ -2573,7 +2603,6 @@ def editar_agendamento(agendamento_id):
             flash("Agendamento não encontrado.", "danger")
             return redirect(url_for("admin.agenda"))
 
-        # Verifica se o agendamento original pertence à unidade autorizada
         terapeuta_original = db.session.get(
             Terapeuta,
             agendamento.terapeuta_id
@@ -2585,21 +2614,32 @@ def editar_agendamento(agendamento_id):
         verificar_acesso_terapeuta(terapeuta_original)
 
         terapeuta_id = request.form.get("terapeuta_id", "").strip()
-        cliente_nome = request.form.get("cliente_nome", "").strip()
-        cliente_telefone = request.form.get("cliente_telefone", "").strip()
+        cliente_id = request.form.get("cliente_id", "").strip()
         tipo_atendimento = request.form.get("tipo_atendimento", "").strip()
         observacoes = request.form.get("observacoes", "").strip()
+
+        if not all([terapeuta_id, cliente_id, tipo_atendimento]):
+            raise ValueError("Preencha todos os campos obrigatórios.")
 
         terapeuta = db.session.get(Terapeuta, terapeuta_id)
 
         if terapeuta is None or not terapeuta.ativo:
             raise ValueError("Selecione uma terapeuta ativa.")
 
-        # Verifica se a nova terapeuta também pertence à unidade autorizada
         verificar_acesso_terapeuta(terapeuta)
 
-        if not cliente_nome or not tipo_atendimento:
-            raise ValueError("Preencha os campos obrigatórios.")
+        cliente = db.session.get(Cliente, cliente_id)
+
+        if cliente is None or not cliente.ativo:
+            raise ValueError("Selecione uma cliente cadastrada e ativa.")
+
+        administrador = buscar_administrador_logado()
+
+        if (
+            administrador.perfil == "responsavel_unidade"
+            and cliente.unidade_id != administrador.unidade_id
+        ):
+            raise ValueError("Você não tem autorização para selecionar esta cliente.")
 
         data = datetime.strptime(
             request.form.get("data", ""),
@@ -2621,12 +2661,18 @@ def editar_agendamento(agendamento_id):
 
         status = request.form.get("status", "agendado").strip()
 
-        if status not in ["agendado", "confirmado", "realizado", "cancelado"]:
+        if status not in [
+            "agendado",
+            "confirmado",
+            "realizado",
+            "cancelado"
+        ]:
             raise ValueError("Status inválido.")
 
         agendamento.terapeuta_id = terapeuta_id
-        agendamento.cliente_nome = cliente_nome
-        agendamento.cliente_telefone = cliente_telefone or None
+        agendamento.cliente_id = cliente.id
+        agendamento.cliente_nome = cliente.nome
+        agendamento.cliente_telefone = cliente.telefone
         agendamento.tipo_atendimento = tipo_atendimento
         agendamento.data = data
         agendamento.hora_inicio = hora_inicio
@@ -2636,7 +2682,7 @@ def editar_agendamento(agendamento_id):
 
         registrar_atividade(
             acao="edicao",
-            descricao=f"Agendamento de {cliente_nome} com {terapeuta.nome} atualizado.",
+            descricao=f"Agendamento de {cliente.nome} com {terapeuta.nome} atualizado.",
             terapeuta_id=terapeuta.id,
             terapeuta_nome=terapeuta.nome,
         )
