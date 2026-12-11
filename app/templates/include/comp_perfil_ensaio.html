@@ -1,17 +1,30 @@
 
-
 <!-- PERFIL PRINCIPAL -->
 <section class="therapist-detail">
 
     <div class="therapist-detail-image">
-        <img
-            src="{{ url_for('static', filename=terapeuta.foto_perfil or terapeuta.foto_apresentacao) }}"
-            alt="Foto de {{ terapeuta.nome }}"
-        >
+
+        {% set foto_publica = (
+            terapeuta.foto_perfil
+            if terapeuta.foto_perfil_publica and terapeuta.foto_perfil
+            else (
+                terapeuta.foto_apresentacao
+                if terapeuta.foto_apresentacao_publica and terapeuta.foto_apresentacao
+                else none
+            )
+        ) %}
+
+        {% if foto_publica %}
+            <img
+                src="{{ url_for('static', filename=foto_publica) }}"
+                alt="Foto de {{ terapeuta.nome }}"
+            >
+        {% endif %}
 
         <span class="therapist-detail-image-caption">
             EQUIPE ANAVRIN
         </span>
+
     </div>
 
     <div class="therapist-detail-content">
@@ -213,10 +226,11 @@
     </p>
 
     <a href="{{ url_for('home.home_index') }}#agendamento">
-        Viva sua experiência Anavrin  
+        Viva sua experiência Anavrin
     </a>
 
 </section>
+
 <script src="{{ url_for('static', filename='js/include/comp_perfil_ensaio.js') }}" defer></script>
 
 
@@ -272,5 +286,3 @@
     </button>
 
 </div>
-
-

@@ -39,6 +39,7 @@ home_bp = Blueprint("home", __name__)
 # CARREGAMENTO DOS DADOS PELO POSTGRESQL
 # ==================================================
 
+
 def carregar_terapeutas():
     terapeutas = (
         Terapeuta.query
@@ -60,7 +61,21 @@ def carregar_terapeutas():
         acesso = acessos.get(terapeuta.id)
         terapeuta.presenca = acesso.presenca if acesso else "fora"
 
+        # Imagens autorizadas para exibição no site público.
+        terapeuta.foto_perfil_publica_site = (
+            terapeuta.foto_perfil
+            if terapeuta.foto_perfil_publica
+            else None
+        )
+
+        terapeuta.foto_apresentacao_publica_site = (
+            terapeuta.foto_apresentacao
+            if terapeuta.foto_apresentacao_publica
+            else None
+        )
+
     return terapeutas
+
 
 def carregar_catalogo_atendimentos():
     return [
@@ -72,9 +87,6 @@ def carregar_catalogo_atendimentos():
         )
     ]
 
-# ==================================================
-# CARREGAMENTO DAS FOTOGRAFIAS DO ENSAIO
-# ==================================================
 
 def carregar_fotografias_ensaio(terapeuta):
 
@@ -85,13 +97,135 @@ def carregar_fotografias_ensaio(terapeuta):
         .first()
     )
 
-    # Se existe registro no banco, verificar quais fotos existem.
+    # Se existe registro no banco, exibe apenas fotos públicas.
     if ensaio is not None:
 
         fotografias = ensaio.fotografias or []
         fotografias_validas = []
 
         for foto in fotografias:
+
+            if not isinstance(foto, dict):
+                continue
+
+            # Fotos antigas sem a chave "publica" continuam públicas.
+            if not foto.get("publica", True):
+                continue
+
+            caminho = foto.get("foto", "")
+
+            if not caminho:
+                continue
+
+            arquivo = Path(current_app.static_folder) / caminho
+
+            if arquivo.is_file():
+                fotografias_validas.append(foto)
+
+        return sorted(
+            fotografias_validas,
+            key=lambda foto: foto.get("ordem", 0)
+        )
+
+    # Compatibilidade com terapeutas sem registro de ensaio.
+    # Usa os caminhos originais, mesmo que a foto não seja pública,
+    # apenas para localizar a pasta antiga do ensaio.
+    foto_principal = (
+        terapeuta.get("foto_perfil")
+        or terapeuta.get("foto_apresentacao")
+        or ""
+    )
+
+    if not foto_principal:
+        return []
+
+    caminho_foto = Path(foto_principal)
+    partes = caminho_foto.parts
+
+    if (
+        len(partes) < 3
+        or partes[0] != "img"
+        or partes[1] != "terapeutas"
+    ):
+        return []
+
+    pasta_terapeuta = partes[2]
+
+    pasta_ensaio = (
+        Path(current_app.static_folder)
+        / "img"
+        / "terapeutas"
+        / pasta_terapeuta
+        / "ensaio"
+    )
+
+    if not pasta_ensaio.exists() or not pasta_ensaio.is_dir():
+        return []
+
+    extensoes = {".jpg", ".jpeg", ".png", ".webp"}
+
+    arquivos = sorted(
+        [
+            arquivo
+            for arquivo in pasta_ensaio.iterdir()
+            if (
+                arquivo.is_file()
+                and arquivo.suffix.lower() in extensoes
+            )
+        ],
+        key=lambda arquivo: arquivo.name.lower(),
+    )
+
+    fotografias = []
+
+    for ordem, arquivo in enumerate(arquivos, start=1):
+
+        fotografias.append({
+            "foto": (
+                f"img/terapeutas/{pasta_terapeuta}"
+                f"/ensaio/{arquivo.name}"
+            ),
+            "descricao": (
+                arquivo.stem
+                .replace("_", " ")
+                .replace("-", " ")
+                .title()
+            ),
+            "ordem": ordem,
+            "publica": True,
+        })
+
+    return fotografias
+
+
+# ==================================================
+# CARREGAMENTO DAS FOTOGRAFIAS DO ENSAIO
+# ==================================================
+
+
+def carregar_fotografias_ensaio(terapeuta):
+
+    ensaio = (
+        Ensaio.query
+        .filter_by(terapeuta_id=terapeuta.id)
+        .order_by(Ensaio.chave)
+        .first()
+    )
+
+    # Se existe registro no banco, exibe apenas fotos públicas.
+    if ensaio is not None:
+
+        fotografias = ensaio.fotografias or []
+        fotografias_validas = []
+
+        for foto in fotografias:
+
+            if not isinstance(foto, dict):
+                continue
+
+            # Fotos antigas sem a chave "publica" continuam públicas.
+            if not foto.get("publica", True):
+                continue
 
             caminho = foto.get("foto", "")
 
@@ -171,9 +305,11 @@ def carregar_fotografias_ensaio(terapeuta):
                 .title()
             ),
             "ordem": ordem,
+            "publica": True,
         })
 
     return fotografias
+
 
 
 # ==================================================

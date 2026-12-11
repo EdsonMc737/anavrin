@@ -4,6 +4,7 @@ import secrets
 from pathlib import Path
 from functools import wraps
 from datetime import datetime
+from sqlalchemy.orm.attributes import flag_modified
 
 from flask import (
     Blueprint,
@@ -964,6 +965,16 @@ def editar_terapeuta(terapeuta_id):
 
         validar_csrf()
 
+        print(
+            "CAMPOS DE PRIVACIDADE RECEBIDOS:",
+            {
+                chave: valor
+                for chave, valor in request.form.items()
+                if "privacidade_foto_ensaio" in chave
+            },
+            flush=True
+        )
+
         nome = request.form.get("nome", "").strip()
         signo = request.form.get("signo", "").strip()
 
@@ -1155,6 +1166,14 @@ def editar_terapeuta(terapeuta_id):
             if isinstance(foto, dict):
                 foto.setdefault("publica", True)
 
+        print("DEBUG PRIVACIDADE - CAMPOS RECEBIDOS:")
+        for chave, valor in request.form.items():
+            if chave.startswith("privacidade_foto_ensaio_"):
+                print(f"{chave} = {valor}")
+
+        print("DEBUG PRIVACIDADE - FOTOS ANTES DA ATUALIZAÇÃO:")
+        print(fotografias_atuais)
+
         # Atualiza a privacidade individual das fotos existentes.
         fotografias_atualizadas = []
 
@@ -1173,6 +1192,14 @@ def editar_terapeuta(terapeuta_id):
             fotografias_atualizadas.append(foto)
 
         fotografias_atuais = fotografias_atualizadas
+
+        print("DEBUG PRIVACIDADE - FOTOS APÓS ATUALIZAÇÃO:")
+        for foto in fotografias_atuais:
+            print(
+                foto.get("ordem"),
+                foto.get("foto"),
+                foto.get("publica")
+            )
 
         # Identifica as fotos que serão removidas.
         indices_remover = {
@@ -1297,6 +1324,14 @@ def editar_terapeuta(terapeuta_id):
                     ensaio.nome = f"Ensaio {nome}"[:150]
                     ensaio.fotografias = fotografias_atuais
 
+                    flag_modified(ensaio, "fotografias")
+
+                    for foto in ensaio.fotografias:
+                        print(
+                            "ORDEM:", foto.get("ordem"),
+                            "| PUBLICA:", foto.get("publica")
+                        )
+
             elif ensaio is not None:
 
                 ensaio.fotografias = []
@@ -1310,8 +1345,40 @@ def editar_terapeuta(terapeuta_id):
                 terapeuta_id=terapeuta_id,
                 terapeuta_nome=nome,
             )
+            print("========== DEBUG JSON ANTES DO COMMIT ==========")
 
+            print("OBJETO ENSAIO:", ensaio.id if ensaio else None)
+
+            if ensaio:
+                print("ALTERADO NA SESSÃO:",
+                    db.session.is_modified(ensaio, include_collections=True))
+
+                print("TOTAL DE FOTOS:", len(ensaio.fotografias or []))
+
+                for foto in ensaio.fotografias or []:
+                    print(
+                        "ORDEM:", foto.get("ordem"),
+                        "| FOTO:", foto.get("foto"),
+                        "| PUBLICA:", repr(foto.get("publica")),
+                        "| TIPO:", type(foto.get("publica")).__name__
+                    )
+
+            print("===============================================")
+                    
             db.session.commit()
+
+           
+
+            print("ID:", ensaio.id if ensaio else None)
+            print("TERAPEUTA:", ensaio.terapeuta_id if ensaio else None)
+
+            if ensaio:
+                for foto in ensaio.fotografias:
+                    print(
+                        "ORDEM:", foto.get("ordem"),
+                        "| FOTO:", foto.get("foto"),
+                        "| PUBLICA:", foto.get("publica")
+        )
 
         except Exception:
 
