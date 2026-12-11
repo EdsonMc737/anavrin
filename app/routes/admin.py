@@ -907,8 +907,6 @@ def adicionar_terapeuta():
 # EDITAR TERAPEUTA
 # ==================================================
 
-
-
 @admin_bp.route(
     "/terapeutas/<string:terapeuta_id>/editar",
     methods=["GET", "POST"],
@@ -953,9 +951,14 @@ def editar_terapeuta(terapeuta_id):
         if ensaio else []
     )
 
+    # Fotos antigas sem configuração de privacidade são públicas.
+    for foto in fotografias:
+        if isinstance(foto, dict):
+            foto.setdefault("publica", True)
+
     acesso_terapeuta = AcessoTerapeuta.query.filter_by(
         terapeuta_id=terapeuta_id
-        ).first()
+    ).first()
 
     if request.method == "POST":
 
@@ -1065,6 +1068,20 @@ def editar_terapeuta(terapeuta_id):
                 terapeuta_id=terapeuta_id
             ))
 
+        # -----------------------------------------
+        # PRIVACIDADE DAS FOTOS DE PERFIL E APRESENTAÇÃO
+        # -----------------------------------------
+
+        if "foto_perfil_publica" in request.form:
+            terapeuta.foto_perfil_publica = (
+                request.form.get("foto_perfil_publica") == "publica"
+            )
+
+        if "foto_apresentacao_publica" in request.form:
+            terapeuta.foto_apresentacao_publica = (
+                request.form.get("foto_apresentacao_publica") == "publica"
+            )
+
         extensoes_permitidas = {
             ".jpg", ".jpeg", ".png", ".webp"
         }
@@ -1073,6 +1090,7 @@ def editar_terapeuta(terapeuta_id):
         uploads = []
 
         for campo in ("foto_perfil", "foto_apresentacao"):
+
             arquivo = request.files.get(campo)
 
             if arquivo and arquivo.filename:
@@ -1087,6 +1105,7 @@ def editar_terapeuta(terapeuta_id):
         for arquivo in fotos_ensaio:
             uploads.append((arquivo, "ensaio"))
 
+        # Validação dos arquivos.
         for arquivo, campo in uploads:
 
             nome_seguro = secure_filename(arquivo.filename)
@@ -1131,6 +1150,31 @@ def editar_terapeuta(terapeuta_id):
             if ensaio else []
         )
 
+        # Preserva a privacidade das fotos antigas.
+        for foto in fotografias_atuais:
+            if isinstance(foto, dict):
+                foto.setdefault("publica", True)
+
+        # Atualiza a privacidade individual das fotos existentes.
+        fotografias_atualizadas = []
+
+        for indice, foto in enumerate(fotografias_atuais):
+
+            if not isinstance(foto, dict):
+                continue
+
+            campo_privacidade = f"privacidade_foto_ensaio_{indice}"
+
+            if campo_privacidade in request.form:
+                foto["publica"] = (
+                    request.form.get(campo_privacidade) == "publica"
+                )
+
+            fotografias_atualizadas.append(foto)
+
+        fotografias_atuais = fotografias_atualizadas
+
+        # Identifica as fotos que serão removidas.
         indices_remover = {
             int(valor)
             for valor in request.form.getlist("remover_fotos")
@@ -1139,7 +1183,9 @@ def editar_terapeuta(terapeuta_id):
 
         fotos_removidas = [
             foto
-            for indice, foto in enumerate(fotografias_atuais)
+            for indice, foto in enumerate(
+                ensaio.fotografias or [] if ensaio else []
+            )
             if indice in indices_remover
         ]
 
@@ -1189,9 +1235,11 @@ def editar_terapeuta(terapeuta_id):
                 arquivos_salvos.append(destino)
 
                 if campo == "foto_perfil":
+
                     terapeuta.foto_perfil = caminho
 
                 elif campo == "foto_apresentacao":
+
                     terapeuta.foto_apresentacao = caminho
 
                 else:
@@ -1209,14 +1257,17 @@ def editar_terapeuta(terapeuta_id):
                         "foto": caminho,
                         "descricao": descricao or "Foto do ensaio",
                         "ordem": len(fotografias_atuais) + 1,
+                        "publica": True,
                     })
 
+            # Renumera as fotografias.
             for ordem, foto in enumerate(
                 fotografias_atuais,
                 start=1
             ):
                 foto["ordem"] = ordem
 
+            # Atualiza os dados da terapeuta.
             terapeuta.nome = nome
             terapeuta.signo = signo or None
             terapeuta.unidade_id = unidade_obj.id
@@ -1227,6 +1278,7 @@ def editar_terapeuta(terapeuta_id):
             terapeuta.tipos_atendimento = tipos_atendimento
             terapeuta.ativo = ativo
 
+            # Atualiza ou cria o ensaio.
             if fotografias_atuais:
 
                 if ensaio is None:
@@ -1270,7 +1322,10 @@ def editar_terapeuta(terapeuta_id):
 
             raise
 
-        # Identifica todas as fotografias que continuam sendo utilizadas.
+        # -----------------------------------------
+        # LIMPEZA SEGURA DE FOTOGRAFIAS REMOVIDAS
+        # -----------------------------------------
+
         pasta_static = (
             Path(__file__).resolve().parents[1] / "static"
         ).resolve()
@@ -1289,20 +1344,21 @@ def editar_terapeuta(terapeuta_id):
             try:
                 arquivo.relative_to(pasta_permitida)
                 fotos_em_uso.add(arquivo)
+
             except ValueError:
                 pass
 
-        # Fotos de perfil e apresentação dos cadastros ativos.
+        # Fotos dos cadastros ativos.
         for registro in Terapeuta.query.all():
             registrar_foto_em_uso(registro.foto_perfil)
             registrar_foto_em_uso(registro.foto_apresentacao)
 
-        # Fotos de perfil e apresentação dos cadastros arquivados.
+        # Fotos dos cadastros arquivados.
         for registro in TerapeutaArquivada.query.all():
             registrar_foto_em_uso(registro.foto_perfil)
             registrar_foto_em_uso(registro.foto_apresentacao)
 
-        # Fotografias de todos os ensaios que continuam cadastrados.
+        # Fotos de todos os ensaios.
         for registro_ensaio in Ensaio.query.all():
 
             for foto in registro_ensaio.fotografias or []:
@@ -1310,7 +1366,7 @@ def editar_terapeuta(terapeuta_id):
                 if isinstance(foto, dict):
                     registrar_foto_em_uso(foto.get("foto"))
 
-        # Exclui somente arquivos que não são mais utilizados.
+        # Exclui apenas os arquivos que não estão mais em uso.
         arquivos_removidos = 0
 
         for foto in fotos_removidas:
@@ -1361,6 +1417,7 @@ def editar_terapeuta(terapeuta_id):
         fotografias=fotografias,
         administrador=administrador,
     )
+
 
 # ==================================================
 # ATIVAR / DESATIVAR TERAPEUTA

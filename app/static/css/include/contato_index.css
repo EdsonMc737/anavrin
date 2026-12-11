@@ -1,143 +1,202 @@
+s
+/* ==========================================================
+   ANAVRIN — CTA DE AGENDAMENTO
+   Luxury Editorial Design
+   Chamada para ação — WhatsApp
+   Layout responsivo e acessível
+========================================================== */
 
-/* =========================================
-   ANAVRIN — LUXURY EDITORIAL
-   CTA DE AGENDAMENTO
-========================================= */
+/* ==========================================================
+   01. ESTRUTURA PRINCIPAL
+========================================================== */
 
 .cta-section {
     position: relative;
+    isolation: isolate;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 100%;
     min-height: 600px;
+
     padding: 110px 6%;
+
     box-sizing: border-box;
     overflow: hidden;
-    isolation: isolate;
 
     background:
         linear-gradient(
             135deg,
-            rgba(29, 40, 32, .94),
-            rgba(25, 31, 26, .90)
+            rgba(29, 40, 32, 0.94),
+            rgba(25, 31, 26, 0.90)
         ),
-        url("/static/img/banner/msg_wat.jpg") center/cover no-repeat;
+        url("/static/img/banner/msg_wat.jpg")
+        center / cover no-repeat;
 }
 
-/* DETALHES DECORATIVOS */
+/* ==========================================================
+   02. DETALHES DECORATIVOS
+========================================================== */
 
-.cta-section::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    top: -190px;
-    right: -100px;
-    width: 400px;
-    height: 400px;
-    border: 1px solid rgba(217, 194, 148, .16);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
+.cta-section::before,
 .cta-section::after {
     content: "";
+
     position: absolute;
     z-index: -1;
-    bottom: -170px;
-    left: -100px;
-    width: 330px;
-    height: 330px;
-    border: 1px solid rgba(217, 194, 148, .13);
+
+    border: 1px solid rgba(217, 194, 148, 0.16);
     border-radius: 50%;
+
     pointer-events: none;
 }
 
-/* CONTEÚDO */
+/* Círculo superior direito */
+
+.cta-section::before {
+    top: -190px;
+    right: -100px;
+
+    width: 400px;
+    height: 400px;
+}
+
+/* Círculo inferior esquerdo */
+
+.cta-section::after {
+    bottom: -170px;
+    left: -100px;
+
+    width: 330px;
+    height: 330px;
+
+    border-color: rgba(217, 194, 148, 0.13);
+}
+
+/* ==========================================================
+   03. CONTEÚDO
+========================================================== */
 
 .cta-content {
     position: relative;
     z-index: 1;
+
     width: 100%;
     max-width: 780px;
+
     margin: 0 auto;
+
     text-align: center;
 }
 
-/* IDENTIFICAÇÃO */
+/* ==========================================================
+   04. IDENTIFICAÇÃO DA SEÇÃO
+========================================================== */
 
 .cta-label {
     display: block;
+
     margin-bottom: 24px;
+
     color: var(--massage-gold-light, #d9c294);
+
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 4px;
     text-transform: uppercase;
 }
 
-/* LINHA DECORATIVA */
+/* ==========================================================
+   05. LINHA DECORATIVA
+========================================================== */
 
 .cta-divider {
     width: 48px;
     height: 1px;
+
     margin: 0 auto 30px;
+
     background: var(--massage-gold, #b49a68);
 }
 
-/* TÍTULO */
+/* ==========================================================
+   06. TÍTULO PRINCIPAL
+========================================================== */
 
 .cta-content h2 {
     margin: 0 0 26px;
+
     color: var(--massage-white, #fffefa);
+
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(40px, 5vw, 62px);
     font-weight: 400;
     line-height: 1.16;
-    letter-spacing: -.7px;
+    letter-spacing: -0.7px;
 }
 
 .cta-content h2 span {
     display: block;
+
     margin-top: 4px;
+
     color: var(--massage-gold-light, #d9c294);
+
     font-style: italic;
 }
 
-/* TEXTOS */
+/* ==========================================================
+   07. TEXTOS DESCRITIVOS
+========================================================== */
 
 .cta-content > p {
     max-width: 650px;
+
     margin: 0 auto 18px;
-    color: rgba(255, 254, 250, .78);
+
+    color: rgba(255, 254, 250, 0.78);
+
     font-size: 14px;
     font-weight: 400;
     line-height: 2;
 }
 
+/* Texto em destaque */
+
 .cta-content .cta-highlight {
     margin-top: 22px;
+
     color: var(--massage-gold-light, #d9c294);
+
     font-family: Georgia, "Times New Roman", serif;
     font-size: 16px;
     font-style: italic;
     line-height: 1.8;
 }
 
-/* BOTÃO WHATSAPP */
+/* ==========================================================
+   08. BOTÃO DE AGENDAMENTO — WHATSAPP
+========================================================== */
 
 .cta-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     gap: 14px;
+
     min-height: 56px;
+
     margin-top: 34px;
     padding: 0 32px;
+
     box-sizing: border-box;
 
     color: var(--anavrin-green-dark, #26382d);
     background: var(--massage-gold-light, #d9c294);
+
     border: 1px solid var(--massage-gold-light, #d9c294);
     border-radius: 1px;
 
@@ -148,82 +207,166 @@
     text-transform: uppercase;
 
     transition:
-        background .35s ease,
-        border-color .35s ease,
-        color .35s ease,
-        transform .35s ease,
-        box-shadow .35s ease;
+        background 0.35s ease,
+        border-color 0.35s ease,
+        color 0.35s ease,
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
 }
+
+/* Ícone principal */
 
 .cta-button i:first-child {
     font-size: 19px;
 }
 
+/* Ícone de seta */
+
 .cta-button i:last-child {
     font-size: 12px;
-    transition: transform .35s ease;
+
+    transition: transform 0.35s ease;
 }
+
+/* Efeito hover */
 
 .cta-button:hover {
     color: var(--anavrin-white, #fff);
+
     background: var(--anavrin-green, #35483b);
+
     border-color: var(--massage-gold, #b49a68);
+
     transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
 }
 
 .cta-button:hover i:last-child {
     transform: translateX(5px);
 }
 
+/* Foco acessível */
+
 .cta-button:focus-visible {
     outline: 2px solid var(--massage-gold-light, #d9c294);
     outline-offset: 5px;
 }
 
-/* ASSINATURA */
+/* ==========================================================
+   09. ASSINATURA INSTITUCIONAL
+========================================================== */
 
 .cta-footer {
     display: block;
+
     margin-top: 52px;
-    color: rgba(217, 194, 148, .72);
+
+    color: rgba(217, 194, 148, 0.72);
+
     font-size: 9px;
     font-weight: 500;
     letter-spacing: 4px;
     text-transform: uppercase;
 }
 
-/* TABLETS */
+/* ==========================================================
+   10. RESPONSIVIDADE — NOTEBOOKS
+========================================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
+
     .cta-section {
-        min-height: auto;
-        padding: 90px 7%;
+        min-height: 560px;
+
+        padding: 100px 6%;
+    }
+
+    .cta-content {
+        max-width: 720px;
     }
 
     .cta-content h2 {
+        font-size: clamp(40px, 5.5vw, 56px);
+    }
+}
+
+/* ==========================================================
+   11. RESPONSIVIDADE — TABLETS
+========================================================== */
+
+@media (max-width: 768px) {
+
+    .cta-section {
+        min-height: auto;
+
+        padding: 90px 7%;
+    }
+
+    .cta-content {
+        max-width: 620px;
+    }
+
+    .cta-label {
+        margin-bottom: 20px;
+
+        letter-spacing: 3.5px;
+    }
+
+    .cta-content h2 {
+        margin-bottom: 22px;
+
         font-size: 45px;
     }
 
     .cta-content > p {
         font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .cta-content .cta-highlight {
+        font-size: 15px;
+    }
+
+    .cta-footer {
+        margin-top: 45px;
     }
 }
 
-/* CELULARES */
+/* ==========================================================
+   12. RESPONSIVIDADE — CELULARES
+========================================================== */
 
 @media (max-width: 480px) {
+
     .cta-section {
         padding: 78px 6%;
     }
 
+    .cta-content {
+        max-width: 100%;
+    }
+
     .cta-label {
+        margin-bottom: 18px;
+
         font-size: 9px;
         letter-spacing: 3px;
     }
 
+    .cta-divider {
+        margin-bottom: 25px;
+    }
+
     .cta-content h2 {
-        font-size: 37px;
+        margin-bottom: 22px;
+
+        font-size: clamp(32px, 8vw, 37px);
+        line-height: 1.2;
+    }
+
+    .cta-content h2 span {
+        margin-top: 6px;
     }
 
     .cta-content > p {
@@ -232,34 +375,138 @@
     }
 
     .cta-content .cta-highlight {
+        margin-top: 18px;
+
         font-size: 14px;
+        line-height: 1.75;
     }
 
+    /* Botão ocupa a largura disponível */
+
     .cta-button {
+        display: flex;
+
         width: 100%;
         min-height: 54px;
+
         gap: 10px;
+
+        margin-top: 30px;
         padding: 0 12px;
+
         font-size: 10px;
-        letter-spacing: .7px;
+        letter-spacing: 0.7px;
+    }
+
+    .cta-button i:first-child {
+        font-size: 18px;
     }
 
     .cta-footer {
         margin-top: 40px;
+
         font-size: 8px;
         letter-spacing: 3px;
+        line-height: 1.8;
+    }
+
+    /* Ajustar elementos decorativos */
+
+    .cta-section::before {
+        top: -150px;
+        right: -180px;
+
+        width: 300px;
+        height: 300px;
+    }
+
+    .cta-section::after {
+        bottom: -140px;
+        left: -160px;
+
+        width: 260px;
+        height: 260px;
     }
 }
 
-/* ACESSIBILIDADE */
+/* ==========================================================
+   13. RESPONSIVIDADE — CELULARES PEQUENOS
+========================================================== */
+
+@media (max-width: 380px) {
+
+    .cta-section {
+        padding: 65px 18px;
+    }
+
+    .cta-label {
+        font-size: 8px;
+        letter-spacing: 2.5px;
+    }
+
+    .cta-content h2 {
+        font-size: 31px;
+    }
+
+    .cta-content > p {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .cta-content .cta-highlight {
+        font-size: 13px;
+    }
+
+    .cta-button {
+        min-height: 52px;
+
+        gap: 8px;
+        padding: 0 8px;
+
+        font-size: 9px;
+        letter-spacing: 0.5px;
+    }
+
+    .cta-footer {
+        font-size: 7px;
+        letter-spacing: 2.5px;
+    }
+}
+
+/* ==========================================================
+   14. ACESSIBILIDADE — MOVIMENTO REDUZIDO
+========================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
     .cta-button,
     .cta-button i:last-child {
         transition: none;
     }
 
     .cta-button:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================================
+   15. DISPOSITIVOS SEM HOVER
+========================================================== */
+
+@media (hover: none) {
+
+    .cta-button:hover {
+        color: var(--anavrin-green-dark, #26382d);
+
+        background: var(--massage-gold-light, #d9c294);
+
+        border-color: var(--massage-gold-light, #d9c294);
+
+        transform: none;
+        box-shadow: none;
+    }
+
+    .cta-button:hover i:last-child {
         transform: none;
     }
 }

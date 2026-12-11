@@ -34,6 +34,7 @@
 >
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
+    <!-- INFORMAÇÕES PESSOAIS -->
     <section class="form-section">
         <h3>Informações pessoais</h3>
 
@@ -135,6 +136,7 @@
         </div>
     </section>
 
+    <!-- TIPOS DE ATENDIMENTO -->
     <section class="form-section">
         <h3>Tipos de atendimento</h3>
 
@@ -159,16 +161,24 @@
         </div>
     </section>
 
+    <!-- FOTOGRAFIAS -->
     <section class="form-section">
         <h3>Fotografias</h3>
 
+        <p class="form-description">
+            Configure individualmente quais fotografias poderão aparecer no site.
+        </p>
+
         <div class="form-grid">
 
+            <!-- FOTO DE PERFIL -->
             <div class="form-field">
+
                 <label for="foto_perfil">Foto de perfil</label>
 
                 {% if terapeuta.foto_perfil %}
                     <div class="current-photo">
+
                         <p>Foto atual:</p>
 
                         <img
@@ -176,6 +186,32 @@
                             alt="Foto de perfil atual"
                             class="edit-current-photo"
                         >
+
+                        <div class="photo-privacy">
+                            <label for="foto_perfil_publica">
+                                Visibilidade desta foto
+                            </label>
+
+                            <select
+                                id="foto_perfil_publica"
+                                name="foto_perfil_publica"
+                            >
+                                <option
+                                    value="publica"
+                                    {% if terapeuta.foto_perfil_publica %}selected{% endif %}
+                                >
+                                    Pública
+                                </option>
+
+                                <option
+                                    value="privada"
+                                    {% if not terapeuta.foto_perfil_publica %}selected{% endif %}
+                                >
+                                    Privada
+                                </option>
+                            </select>
+                        </div>
+
                     </div>
                 {% endif %}
 
@@ -186,14 +222,36 @@
                     accept=".jpg,.jpeg,.png,.webp"
                 >
 
-                <small>Formatos permitidos: JPG, PNG e WEBP.</small>
+                <small>
+                    Selecione uma nova foto somente se quiser substituir a atual.
+                </small>
+
+                {% if not terapeuta.foto_perfil %}
+                    <label for="foto_perfil_publica">
+                        Visibilidade da nova foto
+                    </label>
+
+                    <select
+                        id="foto_perfil_publica"
+                        name="foto_perfil_publica"
+                    >
+                        <option value="publica">Pública</option>
+                        <option value="privada">Privada</option>
+                    </select>
+                {% endif %}
+
             </div>
 
+            <!-- FOTO DE APRESENTAÇÃO -->
             <div class="form-field">
-                <label for="foto_apresentacao">Foto de apresentação</label>
+
+                <label for="foto_apresentacao">
+                    Foto de apresentação
+                </label>
 
                 {% if terapeuta.foto_apresentacao %}
                     <div class="current-photo">
+
                         <p>Foto atual:</p>
 
                         <img
@@ -201,6 +259,32 @@
                             alt="Foto de apresentação atual"
                             class="edit-current-photo"
                         >
+
+                        <div class="photo-privacy">
+                            <label for="foto_apresentacao_publica">
+                                Visibilidade desta foto
+                            </label>
+
+                            <select
+                                id="foto_apresentacao_publica"
+                                name="foto_apresentacao_publica"
+                            >
+                                <option
+                                    value="publica"
+                                    {% if terapeuta.foto_apresentacao_publica %}selected{% endif %}
+                                >
+                                    Pública
+                                </option>
+
+                                <option
+                                    value="privada"
+                                    {% if not terapeuta.foto_apresentacao_publica %}selected{% endif %}
+                                >
+                                    Privada
+                                </option>
+                            </select>
+                        </div>
+
                     </div>
                 {% endif %}
 
@@ -211,48 +295,115 @@
                     accept=".jpg,.jpeg,.png,.webp"
                 >
 
-                <small>Formatos permitidos: JPG, PNG e WEBP.</small>
+                <small>
+                    Selecione uma nova foto somente se quiser substituir a atual.
+                </small>
+
+                {% if not terapeuta.foto_apresentacao %}
+                    <label for="foto_apresentacao_publica">
+                        Visibilidade da nova foto
+                    </label>
+
+                    <select
+                        id="foto_apresentacao_publica"
+                        name="foto_apresentacao_publica"
+                    >
+                        <option value="publica">Pública</option>
+                        <option value="privada">Privada</option>
+                    </select>
+                {% endif %}
+
             </div>
 
         </div>
 
-        {% if fotografias %}
-            <div class="form-field">
-                <h4>Fotos já cadastradas no ensaio</h4>
+        <!-- FOTOS ATUAIS DO ENSAIO -->
+        <div class="form-field">
 
-                <p class="form-description">
-                    Marque somente as fotos que deseja remover.
-                </p>
+            <label>Fotos atuais do ensaio fotográfico</label>
 
-                <div class="form-checkboxes">
+            {% if fotografias %}
+
+                <div class="form-grid">
 
                     {% for foto in fotografias %}
-                        <label class="form-checkbox">
-                            <input
-                                type="checkbox"
-                                name="remover_fotos"
-                                value="{{ loop.index0 }}"
-                            >
 
-                            <span>
+                        {% if foto is mapping %}
+
+                            <div class="current-photo">
+
                                 <img
-                                    src="{{ url_for('static', filename=foto.foto) }}"
-                                    alt="{{ foto.descricao or 'Foto do ensaio' }}"
-                                    style="width: 100px; height: 100px; object-fit: cover;"
+                                    src="{{ url_for('static', filename=foto.get('foto', '')) }}"
+                                    alt="{{ foto.get('descricao', 'Foto do ensaio') }}"
+                                    class="edit-current-photo"
                                 >
 
-                                {{ foto.descricao or 'Foto do ensaio' }}
-                                — Remover
-                            </span>
-                        </label>
+                                <p>
+                                    {{ foto.get('descricao', 'Foto do ensaio') }}
+                                </p>
+
+                                <!-- PRIVACIDADE INDIVIDUAL -->
+                                <div class="photo-privacy">
+
+                                    <label for="privacidade_foto_ensaio_{{ loop.index0 }}">
+                                        Visibilidade desta foto
+                                    </label>
+
+                                    <select
+                                        id="privacidade_foto_ensaio_{{ loop.index0 }}"
+                                        name="privacidade_foto_ensaio_{{ loop.index0 }}"
+                                    >
+                                        <option
+                                            value="publica"
+                                            {% if foto.get('publica', true) %}selected{% endif %}
+                                        >
+                                            Pública
+                                        </option>
+
+                                        <option
+                                            value="privada"
+                                            {% if not foto.get('publica', true) %}selected{% endif %}
+                                        >
+                                            Privada
+                                        </option>
+                                    </select>
+
+                                </div>
+
+                                <!-- REMOVER FOTO -->
+                                <label class="form-checkbox">
+                                    <input
+                                        type="checkbox"
+                                        name="remover_fotos"
+                                        value="{{ loop.index0 }}"
+                                    >
+                                    <span>Remover esta fotografia</span>
+                                </label>
+
+                            </div>
+
+                        {% endif %}
+
                     {% endfor %}
 
                 </div>
-            </div>
-        {% endif %}
 
+            {% else %}
+
+                <p class="form-description">
+                    Nenhuma fotografia de ensaio cadastrada.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- ADICIONAR NOVAS FOTOS -->
         <div class="form-field">
-            <label for="fotos_ensaio">Adicionar fotos ao ensaio fotográfico</label>
+
+            <label for="fotos_ensaio">
+                Adicionar fotos ao ensaio
+            </label>
 
             <input
                 type="file"
@@ -263,14 +414,19 @@
             >
 
             <small>
-                Você pode selecionar várias fotos de uma só vez.
-                Formatos permitidos: JPG, PNG e WEBP.
+                Você pode selecionar várias fotos.
+                As novas fotografias serão adicionadas às atuais,
+                sem substituir as que já estão cadastradas.
+                Novas fotos serão públicas por padrão.
             </small>
+
         </div>
 
     </section>
 
+    <!-- PUBLICAÇÃO -->
     <section class="form-section">
+
         <h3>Publicação</h3>
 
         <label class="form-checkbox">
@@ -281,57 +437,27 @@
             >
             <span>Terapeuta ativa no site</span>
         </label>
+
     </section>
 
+    <!-- AÇÕES -->
     <div class="form-actions">
 
-        <a href="{{ url_for('admin.terapeutas') }}" class="secondary-button">
+        <a
+            href="{{ url_for('admin.terapeutas') }}"
+            class="secondary-button"
+        >
             Cancelar
         </a>
 
-        <button type="submit" class="admin-submit-button">
+        <button
+            type="submit"
+            class="admin-submit-button"
+        >
             Salvar alterações
         </button>
 
     </div>
+
 </form>
-
-<section class="form-section">
-    <h3>Acesso da terapeuta</h3>
-    <p>Configure o e-mail e a senha que ela usará para entrar na área exclusiva.</p>
-
-    <form method="POST" action="{{ url_for('admin.configurar_acesso_terapeuta', terapeuta_id=terapeuta.id) }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-
-        <div class="form-field">
-            <label for="email_acesso">E-mail de acesso</label>
-            <input
-                type="email"
-                id="email_acesso"
-                name="email"
-                value="{{ acesso_terapeuta.email if acesso_terapeuta else '' }}"
-                required
-            >
-        </div>
-
-        <div class="form-field">
-            <label for="senha_acesso">Senha</label>
-            <input
-                type="password"
-                id="senha_acesso"
-                name="senha"
-                autocomplete="new-password"
-                placeholder="{{ 'Deixe em branco para manter a senha atual' if acesso_terapeuta else 'Defina uma senha' }}"
-                {% if not acesso_terapeuta %}required{% endif %}
-            >
-        </div>
-
-        <div class="form-actions">
-            <button type="submit" class="admin-submit-button">
-                Salvar acesso
-            </button>
-        </div>
-    </form>
-</section>
-
 {% endblock %}

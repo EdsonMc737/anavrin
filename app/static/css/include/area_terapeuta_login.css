@@ -1,16 +1,31 @@
+
 /* =====================================================
    ANAVRIN — ÁREA DA TERAPEUTA
-   Tela de acesso
+   Luxury Editorial | Acesso e Agenda
 ===================================================== */
 
-.area-terapeuta {
+/* =====================================================
+   01. ESTRUTURA PRINCIPAL
+===================================================== */
+
+.area-terapeuta,
+.area-terapeuta *,
+.area-terapeuta *::before,
+.area-terapeuta *::after {
     box-sizing: border-box;
+}
+
+.area-terapeuta {
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 100%;
     min-height: calc(100vh - 90px);
-    padding: 70px 20px;
+    min-height: calc(100svh - 90px);
+
+    padding: clamp(40px, 6vw, 70px) 20px;
+
     background:
         radial-gradient(
             circle at top left,
@@ -20,66 +35,89 @@
         var(--massage-bg, #f8f6f1);
 }
 
-.area-terapeuta *,
-.area-terapeuta *::before,
-.area-terapeuta *::after {
-    box-sizing: border-box;
-}
-
 .area-terapeuta-container {
     width: 100%;
     max-width: 500px;
+    min-width: 0;
     margin: 0 auto;
 }
 
 .area-terapeuta-card {
     width: 100%;
-    padding: 55px 50px;
+    max-width: 500px;
+
+    padding: clamp(32px, 5vw, 55px) clamp(22px, 5vw, 50px);
+
+    overflow: hidden;
+
     border: 1px solid rgba(180, 154, 104, .25);
+
     background: var(--massage-white, #fffefa);
-    box-shadow: 0 24px 65px rgba(38, 33, 24, .09);
+
+    box-shadow:
+        0 24px 65px rgba(38, 33, 24, .09);
 }
+
+/* =====================================================
+   02. CABEÇALHO DO ACESSO
+===================================================== */
 
 .area-terapeuta-subtitle {
     display: block;
+
     margin-bottom: 22px;
+
     color: var(--massage-gold, #b49a68);
+
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 4px;
+
     text-align: center;
+    text-transform: uppercase;
 }
 
 .area-terapeuta-card h1 {
     margin: 0;
+
     color: var(--anavrin-green, #35483b);
+
     font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(38px, 5vw, 48px);
+    font-size: clamp(36px, 5vw, 48px);
     font-weight: 400;
     line-height: 1.15;
+
     text-align: center;
 }
 
 .area-terapeuta-description {
     max-width: 350px;
+
     margin: 18px auto 38px;
+
     color: var(--massage-text, #625e54);
+
     font-size: 13px;
     line-height: 1.8;
+
     text-align: center;
 }
 
-/* CAMPOS */
+/* =====================================================
+   03. CAMPOS DO FORMULÁRIO
+===================================================== */
 
 .area-terapeuta .form-field {
     display: flex;
     flex-direction: column;
     gap: 9px;
+
     margin-bottom: 23px;
 }
 
 .area-terapeuta .form-field label {
     color: var(--anavrin-green, #35483b);
+
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 1px;
@@ -87,269 +125,358 @@
 
 .area-terapeuta .form-field input {
     width: 100%;
+    min-width: 0;
     min-height: 52px;
+
     padding: 14px 16px;
+
     border: 1px solid var(--anavrin-border, #deded3);
     border-radius: 0;
+
     outline: none;
+
     background: #fff;
     color: var(--massage-ink, #292820);
+
     font-family: Arial, sans-serif;
     font-size: 14px;
-    transition: border-color .25s ease, box-shadow .25s ease;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
 }
 
 .area-terapeuta .form-field input::placeholder {
     color: #aaa69b;
 }
 
-.area-terapeuta .form-field input:hover {
-    border-color: var(--massage-gold, #b49a68);
+@media (hover: hover) {
+    .area-terapeuta .form-field input:hover {
+        border-color: var(--massage-gold, #b49a68);
+    }
 }
 
 .area-terapeuta .form-field input:focus {
     border-color: var(--anavrin-green, #35483b);
-    box-shadow: 0 0 0 3px rgba(53, 72, 59, .08);
+
+    box-shadow:
+        0 0 0 3px rgba(53, 72, 59, .08);
 }
 
-/* BOTÃO */
+/* =====================================================
+   04. BOTÃO DE ACESSO
+===================================================== */
 
 .area-terapeuta .admin-submit-button {
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 100%;
     min-height: 54px;
+
     margin-top: 12px;
     padding: 16px 24px;
+
     border: 1px solid var(--anavrin-green, #35483b);
     border-radius: 0;
+
     background: var(--anavrin-green, #35483b);
     color: var(--massage-white, #fffefa);
+
+    font-family: Arial, sans-serif;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 2px;
     text-transform: uppercase;
+
     cursor: pointer;
-    transition: background .3s ease, transform .3s ease;
+
+    transition:
+        background .3s ease,
+        border-color .3s ease,
+        transform .3s ease;
 }
 
-.area-terapeuta .admin-submit-button:hover {
-    background: var(--anavrin-green-dark, #26382d);
-    transform: translateY(-2px);
+@media (hover: hover) {
+    .area-terapeuta .admin-submit-button:hover {
+        border-color: var(--anavrin-green-dark, #26382d);
+        background: var(--anavrin-green-dark, #26382d);
+        transform: translateY(-2px);
+    }
 }
 
 .area-terapeuta .admin-submit-button:focus-visible {
     outline: 2px solid var(--massage-gold, #b49a68);
     outline-offset: 4px;
 }
-/* CORREÇÃO DA LARGURA DO PAINEL */
-
-.area-terapeuta-container {
-    width: 100%;
-    max-width: 500px;
-}
-
-.area-terapeuta-card {
-    width: 100%;
-    max-width: 500px;
-    overflow: hidden;
-}
-
-.agenda-terapeuta,
-.agenda-grupo,
-.agendamento-terapeuta {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-}
-
-.agendamento-terapeuta {
-    overflow-wrap: anywhere;
-}
 
 /* =====================================================
-   AGENDA DA TERAPEUTA — ANAVRIN
+   05. ESTRUTURA DA AGENDA
 ===================================================== */
 
 .area-terapeuta .agenda-terapeuta {
     width: 100%;
+    min-width: 0;
+
     margin-top: 38px;
     padding-top: 30px;
+
     border-top: 1px solid rgba(180, 154, 104, .30);
 }
 
 .area-terapeuta .agenda-terapeuta h2 {
     margin: 0 0 28px;
-    color: #35483b;
+
+    color: var(--anavrin-green, #35483b);
+
     font-family: "Cormorant Garamond", Georgia, serif;
     font-size: 32px;
     font-weight: 400;
+    line-height: 1.2;
 }
 
 .area-terapeuta .agenda-grupo {
     width: 100%;
+    min-width: 0;
+
     margin-bottom: 30px;
 }
 
 .area-terapeuta .agenda-grupo h3 {
     margin: 0 0 15px;
     padding-bottom: 10px;
+
     border-bottom: 1px solid rgba(180, 154, 104, .30);
-    color: #b49a68;
+
+    color: var(--massage-gold, #b49a68);
+
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 2px;
+    line-height: 1.5;
+
     text-transform: uppercase;
 }
 
 .area-terapeuta .agenda-grupo > p {
+    margin: 0;
     padding: 16px;
-    background: #f8f6f1;
-    color: #625e54;
+
+    background: var(--massage-bg, #f8f6f1);
+    color: var(--massage-text, #625e54);
+
     font-size: 12px;
     line-height: 1.7;
 }
 
+/* =====================================================
+   06. CARTÕES DE AGENDAMENTO
+===================================================== */
+
 .area-terapeuta .agendamento-terapeuta {
     display: grid;
+
     grid-template-columns: 105px minmax(0, 1fr);
     align-items: center;
+
     gap: 12px 16px;
+
     width: 100%;
+    min-width: 0;
+
     margin-bottom: 12px;
     padding: 18px;
+
     border: 1px solid rgba(180, 154, 104, .28);
-    background: #fffefa;
-    box-shadow: 0 5px 18px rgba(38, 33, 24, .04);
+
+    background: var(--massage-white, #fffefa);
+
+    box-shadow:
+        0 5px 18px rgba(38, 33, 24, .04);
+
+    overflow-wrap: anywhere;
 }
 
 .area-terapeuta .agendamento-terapeuta-data {
     display: flex;
     flex-direction: column;
     gap: 7px;
+
+    min-width: 0;
 }
 
 .area-terapeuta .agendamento-terapeuta-data strong {
-    color: #35483b;
+    color: var(--anavrin-green, #35483b);
+
     font-family: "Cormorant Garamond", Georgia, serif;
     font-size: 19px;
+    font-weight: 500;
+    line-height: 1.2;
 }
 
 .area-terapeuta .agendamento-terapeuta-data span {
-    color: #625e54;
+    color: var(--massage-text, #625e54);
+
     font-size: 11px;
+    line-height: 1.5;
 }
 
 .area-terapeuta .agendamento-terapeuta-info {
     display: flex;
     flex-direction: column;
     gap: 6px;
+
     min-width: 0;
 }
 
 .area-terapeuta .agendamento-terapeuta-info strong {
-    color: #292820;
+    color: var(--massage-ink, #292820);
+
     font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
 }
 
 .area-terapeuta .agendamento-terapeuta-info span {
-    color: #625e54;
+    color: var(--massage-text, #625e54);
+
     font-size: 11px;
+    line-height: 1.6;
 }
 
 .area-terapeuta .agendamento-terapeuta-status {
     grid-column: 2;
+
     justify-self: start;
+
+    max-width: 100%;
     padding: 6px 10px;
+
     border: 1px solid rgba(180, 154, 104, .35);
-    background: #f8f6f1;
-    color: #35483b;
+
+    background: var(--massage-bg, #f8f6f1);
+    color: var(--anavrin-green, #35483b);
+
     font-size: 9px;
     font-weight: 600;
     letter-spacing: 1px;
+    line-height: 1.5;
+
     text-transform: uppercase;
+    overflow-wrap: anywhere;
 }
 
 /* =====================================================
-   BOTÕES DE PRESENÇA — ÁREA DA TERAPEUTA
+   07. BOTÕES DE PRESENÇA
 ===================================================== */
 
 .area-terapeuta form button[name="presenca"] {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
     min-width: 150px;
+    min-height: 44px;
+
     margin: 8px 8px 8px 0;
     padding: 13px 22px;
-    border: 1px solid #35483b;
+
+    border: 1px solid var(--anavrin-green, #35483b);
     border-radius: 2px;
-    background: #35483b;
-    color: #fffefa;
+
+    background: var(--anavrin-green, #35483b);
+    color: var(--massage-white, #fffefa);
+
     font-family: Arial, sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase;
+
     cursor: pointer;
-    transition: background .3s ease, color .3s ease, border-color .3s ease;
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        border-color .3s ease;
 }
+
+/* Presença dentro */
 
 .area-terapeuta form button[name="presenca"][value="dentro"] {
-    background: #35483b;
-    border-color: #35483b;
+    border-color: var(--anavrin-green, #35483b);
+
+    background: var(--anavrin-green, #35483b);
+    color: var(--massage-white, #fffefa);
 }
+
+/* Presença fora */
 
 .area-terapeuta form button[name="presenca"][value="fora"] {
+    border-color: var(--massage-gold, #b49a68);
+
     background: transparent;
-    border-color: #b49a68;
-    color: #625e54;
+    color: var(--massage-text, #625e54);
 }
 
-.area-terapeuta form button[name="presenca"]:hover {
-    background: #b49a68;
-    border-color: #b49a68;
-    color: #fffefa;
+@media (hover: hover) {
+    .area-terapeuta form button[name="presenca"]:hover {
+        border-color: var(--massage-gold, #b49a68);
+
+        background: var(--massage-gold, #b49a68);
+        color: var(--massage-white, #fffefa);
+    }
 }
 
 .area-terapeuta form button[name="presenca"]:focus-visible {
-    outline: 2px solid #b49a68;
+    outline: 2px solid var(--massage-gold, #b49a68);
     outline-offset: 4px;
 }
 
-@media (max-width: 480px) {
-    .area-terapeuta form button[name="presenca"] {
-        width: 100%;
-        margin: 6px 0;
+/* =====================================================
+   08. COMPATIBILIDADE E PREVENÇÃO DE OVERFLOW
+===================================================== */
+
+.area-terapeuta .agenda-terapeuta,
+.area-terapeuta .agenda-grupo,
+.area-terapeuta .agendamento-terapeuta {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.area-terapeuta .agendamento-terapeuta strong,
+.area-terapeuta .agendamento-terapeuta span {
+    overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   09. NOTEBOOKS E TELAS MÉDIAS
+===================================================== */
+
+@media (max-width: 900px) {
+    .area-terapeuta {
+        padding: 55px 24px;
+    }
+
+    .area-terapeuta-container {
+        max-width: 480px;
+    }
+
+    .area-terapeuta-card {
+        max-width: 480px;
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .area-terapeuta form button[name="presenca"] {
-        transition: none;
-    }
-}
-
-@media (max-width: 600px) {
-    .area-terapeuta .agenda-terapeuta h2 {
-        font-size: 28px;
-    }
-
-    .area-terapeuta .agendamento-terapeuta {
-        grid-template-columns: 1fr;
-        gap: 12px;
-        padding: 16px;
-    }
-
-    .area-terapeuta .agendamento-terapeuta-status {
-        grid-column: 1;
-    }
-}
-
-
-/* TABLETS E CELULARES */
+/* =====================================================
+   10. TABLETS E CELULARES
+===================================================== */
 
 @media (max-width: 600px) {
     .area-terapeuta {
         min-height: calc(100vh - 75px);
+        min-height: calc(100svh - 75px);
+
         padding: 45px 18px;
     }
 
@@ -358,15 +485,48 @@
     }
 
     .area-terapeuta-subtitle {
+        margin-bottom: 18px;
+
         font-size: 9px;
         letter-spacing: 3px;
     }
 
     .area-terapeuta-description {
-        margin-bottom: 30px;
+        margin: 16px auto 30px;
+
         font-size: 12px;
     }
+
+    .area-terapeuta .agenda-terapeuta {
+        margin-top: 30px;
+        padding-top: 25px;
+    }
+
+    .area-terapeuta .agenda-terapeuta h2 {
+        margin-bottom: 22px;
+        font-size: 28px;
+    }
+
+    .area-terapeuta .agendamento-terapeuta {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+
+        padding: 16px;
+    }
+
+    .area-terapeuta .agendamento-terapeuta-status {
+        grid-column: 1;
+    }
+
+    .area-terapeuta form button[name="presenca"] {
+        width: 100%;
+        margin: 6px 0;
+    }
 }
+
+/* =====================================================
+   11. CELULARES PEQUENOS
+===================================================== */
 
 @media (max-width: 380px) {
     .area-terapeuta {
@@ -376,13 +536,60 @@
     .area-terapeuta-card {
         padding: 35px 22px;
     }
+
+    .area-terapeuta-card h1 {
+        font-size: 36px;
+    }
+
+    .area-terapeuta .agenda-terapeuta h2 {
+        font-size: 26px;
+    }
+
+    .area-terapeuta .agendamento-terapeuta {
+        padding: 14px;
+    }
+
+    .area-terapeuta form button[name="presenca"] {
+        padding: 12px 14px;
+        font-size: 10px;
+    }
 }
 
-/* MOVIMENTO REDUZIDO */
+/* =====================================================
+   12. TELAS MUITO ESTREITAS
+===================================================== */
+
+@media (max-width: 320px) {
+    .area-terapeuta {
+        padding: 25px 10px;
+    }
+
+    .area-terapeuta-card {
+        padding: 30px 17px;
+    }
+
+    .area-terapeuta-subtitle {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .area-terapeuta-card h1 {
+        font-size: 32px;
+    }
+
+    .area-terapeuta .agendamento-terapeuta {
+        padding: 12px;
+    }
+}
+
+/* =====================================================
+   13. ACESSIBILIDADE — MOVIMENTO REDUZIDO
+===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
     .area-terapeuta .form-field input,
-    .area-terapeuta .admin-submit-button {
+    .area-terapeuta .admin-submit-button,
+    .area-terapeuta form button[name="presenca"] {
         transition: none;
     }
 

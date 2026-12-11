@@ -34,6 +34,7 @@
 >
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
+    <!-- INFORMAÇÕES PESSOAIS -->
     <section class="form-section">
         <h3>Informações pessoais</h3>
 
@@ -135,6 +136,7 @@
         </div>
     </section>
 
+    <!-- TIPOS DE ATENDIMENTO -->
     <section class="form-section">
         <h3>Tipos de atendimento</h3>
 
@@ -159,11 +161,13 @@
         </div>
     </section>
 
+    <!-- FOTOGRAFIAS -->
     <section class="form-section">
         <h3>Fotografias</h3>
 
         <div class="form-grid">
 
+            <!-- FOTO DE PERFIL -->
             <div class="form-field">
                 <label for="foto_perfil">Foto de perfil</label>
 
@@ -186,11 +190,26 @@
                     accept=".jpg,.jpeg,.png,.webp"
                 >
 
-                <small>Formatos permitidos: JPG, PNG e WEBP.</small>
+                <small>
+                    Selecione uma nova foto somente se quiser substituir a atual.
+                </small>
             </div>
 
+            <!-- FOTO DE APRESENTAÇÃO -->
             <div class="form-field">
                 <label for="foto_apresentacao">Foto de apresentação</label>
+
+                {% if terapeuta.foto_apresentacao %}
+                    <div class="current-photo">
+                        <p>Foto atual:</p>
+
+                        <img
+                            src="{{ url_for('static', filename=terapeuta.foto_apresentacao) }}"
+                            alt="Foto de apresentação atual"
+                            class="edit-current-photo"
+                        >
+                    </div>
+                {% endif %}
 
                 <input
                     type="file"
@@ -199,29 +218,79 @@
                     accept=".jpg,.jpeg,.png,.webp"
                 >
 
-                <small>Formatos permitidos: JPG, PNG e WEBP.</small>
-            </div>
-
-            <div class="form-field">
-                <label for="fotos_ensaio">Fotos do ensaio fotográfico</label>
-
-                <input
-                    type="file"
-                    id="fotos_ensaio"
-                    name="fotos_ensaio"
-                    accept=".jpg,.jpeg,.png,.webp"
-                    multiple
-                >
-
                 <small>
-                    Você pode selecionar várias fotos de uma só vez.
-                    Formatos permitidos: JPG, PNG e WEBP.
+                    Selecione uma nova foto somente se quiser substituir a atual.
                 </small>
             </div>
 
         </div>
+
+        <!-- FOTOS ATUAIS DO ENSAIO -->
+        <div class="form-field">
+            <label>Fotos atuais do ensaio fotográfico</label>
+
+            {% if fotografias %}
+
+                <div class="form-checkboxes">
+
+                    {% for foto in fotografias %}
+                        <div class="current-photo">
+
+                            <img
+                                src="{{ url_for('static', filename=foto.foto) }}"
+                                alt="{{ foto.descricao or 'Foto do ensaio' }}"
+                                class="edit-current-photo"
+                            >
+
+                            <p>
+                                {{ foto.descricao or 'Foto do ensaio' }}
+                            </p>
+
+                            <label class="form-checkbox">
+                                <input
+                                    type="checkbox"
+                                    name="remover_fotos"
+                                    value="{{ loop.index0 }}"
+                                >
+                                <span>Remover esta fotografia</span>
+                            </label>
+
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p class="form-description">
+                    Nenhuma fotografia de ensaio cadastrada.
+                </p>
+
+            {% endif %}
+        </div>
+
+        <!-- ADICIONAR NOVAS FOTOS -->
+        <div class="form-field">
+            <label for="fotos_ensaio">Adicionar fotos ao ensaio</label>
+
+            <input
+                type="file"
+                id="fotos_ensaio"
+                name="fotos_ensaio"
+                accept=".jpg,.jpeg,.png,.webp"
+                multiple
+            >
+
+            <small>
+                Você pode selecionar várias fotos.
+                As novas fotografias serão adicionadas às atuais,
+                sem substituir as que já estão cadastradas.
+            </small>
+        </div>
+
     </section>
 
+    <!-- PUBLICAÇÃO -->
     <section class="form-section">
         <h3>Publicação</h3>
 
@@ -235,6 +304,7 @@
         </label>
     </section>
 
+    <!-- AÇÕES -->
     <div class="form-actions">
 
         <a href="{{ url_for('admin.terapeutas') }}" class="secondary-button">
@@ -246,6 +316,7 @@
         </button>
 
     </div>
+
 </form>
 
 {% endblock %}
