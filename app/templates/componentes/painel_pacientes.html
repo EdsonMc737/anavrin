@@ -1,0 +1,90 @@
+
+<section class="pagina-acesso">
+    <div class="acesso-container">
+
+        <span class="acesso-subtitulo">ANAVRIN SPA & BEM-ESTAR</span>
+
+        <h1>Olá, {{ session.get('paciente_nome', 'Paciente') }}!</h1>
+
+        <p class="acesso-descricao">
+            Seja bem-vindo à sua área pessoal.
+        </p>
+
+        <div class="acesso-opcoes">
+
+            <a href="#lista-agendamentos" class="acesso-card">
+                <span class="acesso-icone">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </span>
+                <h2>Meus agendamentos</h2>
+                <p>Consulte seus horários e acompanhe seus atendimentos.</p>
+                <span class="acesso-link">ACESSAR</span>
+            </a>
+
+            <a href="#" class="acesso-card">
+                <span class="acesso-icone">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+                <h2>Meus dados</h2>
+                <p>Visualize suas informações pessoais.</p>
+                <span class="acesso-link">ACESSAR</span>
+            </a>
+
+        </div>
+
+        <div id="lista-agendamentos" style="margin-top: 45px; text-align: left;">
+
+            <h2>Meus agendamentos</h2>
+
+            {% if agendamentos %}
+
+                {% for agendamento in agendamentos %}
+
+                    {% set terapeuta = terapeutas_por_id.get(agendamento.terapeuta_id) %}
+
+                    <div class="acesso-card" style="margin-top: 18px;">
+
+                        <h3>{{ agendamento.tipo_atendimento }}</h3>
+
+                        <p>
+                            <strong>Data:</strong>
+                            {{ agendamento.data.strftime('%d/%m/%Y') }}
+                        </p>
+
+                        <p>
+                            <strong>Horário:</strong>
+                            {{ agendamento.hora_inicio.strftime('%H:%M') }}
+                            às
+                            {{ agendamento.hora_fim.strftime('%H:%M') }}
+                        </p>
+
+                        <p>
+                            <strong>Terapeuta:</strong>
+                            {{ terapeuta.nome if terapeuta else 'Não identificada' }}
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            {{ agendamento.status|capitalize }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="acesso-descricao">
+                    Você ainda não possui agendamentos vinculados à sua conta.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <p class="acesso-descricao" style="margin-top: 42px;">
+            Cuidar de você é a nossa essência.
+        </p>
+
+    </div>
+</section>

@@ -1,3 +1,4 @@
+
 <div class="therapists-grid">
 
     {% for terapeuta in terapeutas[:5] %}
@@ -13,9 +14,19 @@
 
                 <div class="therapist-image">
 
-                    {% if terapeuta.foto_apresentacao %}
+                    {% set foto_publica = (
+                        terapeuta.foto_apresentacao
+                        if terapeuta.foto_apresentacao_publica and terapeuta.foto_apresentacao
+                        else (
+                            terapeuta.foto_perfil
+                            if terapeuta.foto_perfil_publica and terapeuta.foto_perfil
+                            else none
+                        )
+                    ) %}
+
+                    {% if foto_publica %}
                         <img
-                            src="{{ url_for('static', filename=terapeuta.foto_apresentacao) }}"
+                            src="{{ url_for('static', filename=foto_publica) }}"
                             alt="Foto de {{ terapeuta.nome or 'Terapeuta Anavrin' }}"
                             loading="lazy"
                         >
@@ -49,9 +60,9 @@
 
                     <!--<span class="therapist-card-action">
                         Conhecer perfil
-                    </span>
+                    </span>-->
 
-                </div>-->
+                </div>
 
             </article>
 
@@ -77,5 +88,3 @@
     </a>
 
 </div>
-
-

@@ -1,160 +1,296 @@
+
 /* =====================================================
-   HISTÓRICO DE PRESENÇA — LINHA DO TEMPO
+   ANAVRIN — HISTÓRICO E STATUS DE PRESENÇA
+   Luxury Editorial | Área da Terapeuta
+===================================================== */
+
+/* =====================================================
+   01. HISTÓRICO DE PRESENÇA
 ===================================================== */
 
 .historico-presenca-terapeuta {
+    width: 100%;
+    min-width: 0;
+
     margin-top: 42px;
     padding-top: 28px;
+
     border-top: 1px solid var(--anavrin-border, #deded3);
 }
 
 .historico-presenca-terapeuta h2 {
     margin: 0 0 24px;
+
     color: var(--anavrin-green, #35483b);
+
     font-family: "Cormorant Garamond", Georgia, serif;
     font-size: 27px;
     font-weight: 500;
+    line-height: 1.25;
 }
+
+/* =====================================================
+   02. LINHA DO TEMPO
+===================================================== */
 
 .historico-presenca-terapeuta ul {
     position: relative;
+
     margin: 0;
     padding: 0 0 0 24px;
+
     list-style: none;
 }
 
+/* Linha vertical */
+
 .historico-presenca-terapeuta ul::before {
     content: "";
+
     position: absolute;
     top: 8px;
     bottom: 8px;
     left: 5px;
+
     width: 1px;
+
     background: var(--anavrin-border, #deded3);
 }
 
+/* =====================================================
+   03. EVENTOS DO HISTÓRICO
+===================================================== */
+
 .historico-presenca-terapeuta li {
     position: relative;
+
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+
     gap: 8px 16px;
-    margin-bottom: 20px;
-    padding: 14px 16px;
-    background: #f8f7f2;
+
+    width: 100%;
+    min-width: 0;
+
+    margin-bottom: 16px;
+    padding: 15px 17px;
+
     border: 1px solid var(--anavrin-border, #deded3);
+
+    background: var(--massage-bg, #f8f7f2);
+
+    transition:
+        border-color .25s ease,
+        background .25s ease;
 }
+
+/* Marcador da linha do tempo */
 
 .historico-presenca-terapeuta li::before {
     content: "";
+
     position: absolute;
     top: 20px;
     left: -24px;
+
     width: 10px;
     height: 10px;
+
+    border: 2px solid var(--massage-white, #fffefa);
     border-radius: 50%;
+
     background: var(--anavrin-green, #35483b);
-    border: 2px solid #fffefa;
-    box-shadow: 0 0 0 1px var(--anavrin-border, #deded3);
+
+    box-shadow:
+        0 0 0 1px var(--anavrin-border, #deded3);
 }
+
+/* Descrição da alteração */
 
 .historico-presenca-terapeuta li span {
     color: var(--anavrin-green, #35483b);
+
     font-size: 13px;
     font-weight: 600;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
 }
+
+/* Data e horário */
 
 .historico-presenca-terapeuta li time {
     color: var(--massage-text, #625e54);
+
     font-size: 12px;
     letter-spacing: .3px;
+    line-height: 1.5;
 }
 
+/* Último evento */
+
+.historico-presenca-terapeuta li:last-child {
+    margin-bottom: 0;
+}
+
+/* Mensagem quando não há histórico */
+
 .historico-presenca-terapeuta > p {
+    margin: 0;
+    padding: 16px;
+
+    border: 1px solid var(--anavrin-border, #deded3);
+
+    background: var(--massage-bg, #f8f7f2);
     color: var(--massage-text, #625e54);
+
     font-size: 13px;
     line-height: 1.7;
 }
+
 /* =====================================================
-   INDICADOR DE PRESENÇA ATUAL
+   04. INDICADOR DE PRESENÇA ATUAL
 ===================================================== */
 
 .status-presenca {
     display: flex;
     align-items: center;
     gap: 14px;
+
+    width: 100%;
+    min-width: 0;
+
     margin: 20px 0 12px;
     padding: 18px;
+
     border: 1px solid var(--anavrin-border, #deded3);
-    background: #f8f7f2;
+
+    background: var(--massage-bg, #f8f7f2);
 }
+
+/* Indicador visual */
 
 .status-presenca-indicador {
     flex-shrink: 0;
+
     width: 12px;
     height: 12px;
+
     border-radius: 50%;
 }
 
+/* Terapeuta dentro */
+
 .status-dentro .status-presenca-indicador {
     background: #56815c;
-    box-shadow: 0 0 0 4px rgba(86, 129, 92, .12);
+
+    box-shadow:
+        0 0 0 4px rgba(86, 129, 92, .12);
 }
+
+/* Terapeuta fora */
 
 .status-fora .status-presenca-indicador {
     background: #a69a82;
-    box-shadow: 0 0 0 4px rgba(166, 154, 130, .12);
+
+    box-shadow:
+        0 0 0 4px rgba(166, 154, 130, .12);
 }
+
+/* Texto principal */
 
 .status-presenca strong {
     display: block;
+
     margin-bottom: 4px;
+
     color: var(--anavrin-green, #35483b);
+
     font-size: 13px;
     font-weight: 600;
+    line-height: 1.4;
 }
+
+/* Descrição */
 
 .status-presenca p {
     margin: 0;
+
     color: var(--massage-text, #625e54);
+
     font-size: 12px;
     line-height: 1.6;
 }
 
+/* =====================================================
+   05. ÚLTIMA ALTERAÇÃO DE PRESENÇA
+===================================================== */
+
 .ultima-alteracao-presenca {
     margin: 0 0 20px;
+
     color: var(--massage-text, #625e54);
+
     font-size: 11px;
     letter-spacing: .3px;
+    line-height: 1.6;
 }
 
 /* =====================================================
-   SAIR DO PORTAL DA TERAPEUTA
+   06. SAIR DO PORTAL DA TERAPEUTA
 ===================================================== */
 
 .sair-portal-terapeuta {
+    display: flex;
+    justify-content: center;
+
+    width: 100%;
+
     margin-top: 36px;
     padding-top: 22px;
+
     border-top: 1px solid var(--anavrin-border, #deded3);
+
     text-align: center;
 }
 
 .sair-portal-terapeuta a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
     padding: 12px 28px;
+
     border: 1px solid var(--anavrin-border, #deded3);
-    color: var(--massage-text, #625e54);
+
     background: transparent;
+    color: var(--massage-text, #625e54);
+
+    font-family: Arial, sans-serif;
     font-size: 11px;
+    font-weight: 500;
     letter-spacing: 1px;
+
     text-decoration: none;
-    transition: background .3s ease, color .3s ease;
+    text-transform: uppercase;
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        border-color .3s ease;
 }
 
-.sair-portal-terapeuta a:hover {
-    background: var(--anavrin-green, #35483b);
-    color: #fffefa;
+@media (hover: hover) {
+    .sair-portal-terapeuta a:hover {
+        border-color: var(--anavrin-green, #35483b);
+
+        background: var(--anavrin-green, #35483b);
+        color: var(--massage-white, #fffefa);
+    }
 }
 
 .sair-portal-terapeuta a:focus-visible {
@@ -162,11 +298,28 @@
     outline-offset: 4px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .sair-portal-terapeuta a {
-        transition: none;
+/* =====================================================
+   07. TABLETS
+===================================================== */
+
+@media (max-width: 768px) {
+    .historico-presenca-terapeuta {
+        margin-top: 36px;
+        padding-top: 25px;
+    }
+
+    .historico-presenca-terapeuta h2 {
+        font-size: 25px;
+    }
+
+    .historico-presenca-terapeuta li {
+        padding: 14px;
     }
 }
+
+/* =====================================================
+   08. CELULARES
+===================================================== */
 
 @media (max-width: 480px) {
     .historico-presenca-terapeuta {
@@ -174,8 +327,89 @@
         padding-top: 24px;
     }
 
+    .historico-presenca-terapeuta h2 {
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
     .historico-presenca-terapeuta li {
         flex-direction: column;
         align-items: flex-start;
+        gap: 6px;
+
+        padding: 13px 14px;
+    }
+
+    .historico-presenca-terapeuta li span {
+        font-size: 12px;
+    }
+
+    .historico-presenca-terapeuta li time {
+        font-size: 11px;
+    }
+
+    .status-presenca {
+        align-items: flex-start;
+        gap: 13px;
+
+        padding: 15px;
+    }
+
+    .status-presenca-indicador {
+        margin-top: 3px;
+    }
+
+    .sair-portal-terapeuta {
+        margin-top: 30px;
+        padding-top: 20px;
+    }
+
+    .sair-portal-terapeuta a {
+        width: 100%;
+    }
+}
+
+/* =====================================================
+   09. CELULARES PEQUENOS
+===================================================== */
+
+@media (max-width: 360px) {
+    .historico-presenca-terapeuta h2 {
+        font-size: 22px;
+    }
+
+    .historico-presenca-terapeuta ul {
+        padding-left: 21px;
+    }
+
+    .historico-presenca-terapeuta li::before {
+        left: -21px;
+    }
+
+    .historico-presenca-terapeuta li {
+        padding: 12px;
+    }
+
+    .status-presenca {
+        padding: 13px;
+    }
+
+    .status-presenca strong {
+        font-size: 12px;
+    }
+
+    .status-presenca p {
+        font-size: 11px;
+    }
+}
+
+/* =====================================================
+   10. ACESSIBILIDADE — MOVIMENTO REDUZIDO
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .historico-presenca-terapeuta li,
+    .sair-portal-terapeuta a {
+        transition: none;
     }
 }

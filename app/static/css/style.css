@@ -24,6 +24,7 @@
 
 
 
+
 :root {
     --primary-color: #1a1a1a;
     --secondary-color: #c9a96e;
@@ -49,5 +50,15 @@
     --massage-white: #fffefa;
     --massage-line: rgba(180, 154, 104, .28);
     --massage-shadow: 0 24px 65px rgba(38, 33, 24, .11);
+    --ensaio-bg: #f4f0e9;
+    --ensaio-white: #fff;
+    --ensaio-green: #29382e;
+    --ensaio-dark: #171b17;
+    --ensaio-gold: #b99b70;
+    --ensaio-text: #77736d;
+    --ensaio-border: #dfd8ce;
+    --ensaio-serif: "Cormorant Garamond", Georgia, serif;
+    --ensaio-sans: "Montserrat", Arial, sans-serif;
+
 }
 

@@ -1,299 +1,482 @@
 
-/* =====================================================
+/* ==========================================================
    ANAVRIN — PERFIL INDIVIDUAL DA TERAPEUTA
-   Luxury Editorial
-===================================================== */
+   Luxury Editorial Design
+   Apresentação, especialidades e mensagem final
+   Layout responsivo e acessível
+========================================================== */
 
-/* PERFIL PRINCIPAL */
+/* ==========================================================
+   01. PERFIL PRINCIPAL
+========================================================== */
 
 .therapist-detail {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
+
     gap: clamp(40px, 7vw, 90px);
+
     padding: 110px 9%;
+
+    box-sizing: border-box;
+
     background: var(--massage-bg, #f8f6f1);
 }
 
+/* ==========================================================
+   02. IMAGEM DA TERAPEUTA
+========================================================== */
+
 .therapist-detail-image {
     position: relative;
+
     width: 100%;
     height: 650px;
+
     overflow: hidden;
+
     background: var(--anavrin-sand, #eae7dc);
 }
 
 .therapist-detail-image img {
+    display: block;
+
     width: 100%;
     height: 100%;
-    display: block;
+
     object-fit: cover;
     object-position: center top;
 }
+
+/* Legenda da imagem */
 
 .therapist-detail-image-caption {
     position: absolute;
     bottom: 25px;
     left: 25px;
+
     padding: 10px 15px;
-    background: rgba(38, 56, 45, .78);
+
+    background: rgba(38, 56, 45, 0.78);
+
     color: var(--massage-white, #fffefa);
+
     font-size: 9px;
     letter-spacing: 3px;
+    text-transform: uppercase;
 }
 
+/* ==========================================================
+   03. CONTEÚDO DO PERFIL
+========================================================== */
+
 .therapist-detail-content {
+    width: 100%;
     max-width: 550px;
     min-width: 0;
 }
 
+/* Link de retorno */
+
 .therapist-back-link {
     display: inline-block;
+
     margin-bottom: 65px;
+
     color: var(--massage-text, #625e54);
+
     font-size: 12px;
     text-decoration: none;
-    transition: color .3s ease;
+
+    transition: color 0.3s ease;
 }
 
 .therapist-back-link:hover {
     color: var(--anavrin-green, #35483b);
 }
 
+/* Identificação profissional */
+
 .therapist-detail-eyebrow {
     display: block;
+
     margin-bottom: 22px;
+
     color: var(--massage-gold, #b49a68);
+
     font-size: 10px;
     letter-spacing: 3px;
+    text-transform: uppercase;
 }
+
+/* Nome da terapeuta */
 
 .therapist-detail-content h1 {
     margin: 0 0 25px;
+
     color: var(--anavrin-green, #35483b);
+
     font-family: "Cormorant Garamond", Georgia, serif;
     font-size: clamp(42px, 4.5vw, 64px);
     font-weight: 400;
     line-height: 1.08;
+
     overflow-wrap: anywhere;
 }
 
+/* Apresentação */
+
 .therapist-detail-intro {
     max-width: 470px;
+
     color: var(--massage-text, #625e54);
+
     font-size: 14px;
     line-height: 2;
 }
 
+/* Separador */
+
 .therapist-detail-divider {
     width: 100%;
     height: 1px;
+
     margin: 35px 0;
+
     background: var(--anavrin-border, #deded3);
 }
 
-/* INFORMAÇÕES PESSOAIS */
+/* ==========================================================
+   04. INFORMAÇÕES PESSOAIS
+========================================================== */
 
 .therapist-personal-info {
     display: grid;
+
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
     gap: 30px;
 }
+
+/* Cada informação */
 
 .therapist-info-item {
     display: flex;
     flex-direction: column;
+
     gap: 9px;
+
     min-width: 0;
 }
 
+/* Rótulo */
+
 .therapist-info-item span {
     color: var(--massage-muted, #898274);
+
     font-size: 9px;
     letter-spacing: 2px;
+    text-transform: uppercase;
 }
+
+/* Valor */
 
 .therapist-info-item strong {
     color: var(--anavrin-green, #35483b);
+
     font-size: 14px;
     font-weight: 500;
+
     overflow-wrap: anywhere;
 }
 
-/* STATUS DA EQUIPE */
+/* ==========================================================
+   05. STATUS DA EQUIPE
+========================================================== */
 
 .therapist-detail-status {
     display: inline-block;
+
     margin-top: 35px;
     padding: 9px 16px;
-    border: 1px solid var(--massage-line, rgba(180, 154, 104, .28));
+
+    border: 1px solid var(
+        --massage-line,
+        rgba(180, 154, 104, 0.28)
+    );
+
     border-radius: 30px;
+
     color: var(--anavrin-green, #35483b);
+
     font-size: 10px;
     letter-spacing: 1px;
     text-transform: uppercase;
 }
 
-/* BOTÃO DE AGENDAMENTO */
+/* ==========================================================
+   06. BOTÃO DE AGENDAMENTO
+========================================================== */
 
 .therapist-detail-button {
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 25px;
+
+    width: 100%;
     max-width: 340px;
+
     margin-top: 40px;
     padding: 20px 25px;
+
+    box-sizing: border-box;
+
     background: var(--anavrin-green, #35483b);
+
     color: var(--massage-white, #fffefa);
-    text-decoration: none;
+
     font-size: 11px;
     letter-spacing: 1px;
-    transition: all .3s ease;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
 }
 
 .therapist-detail-button:hover {
     background: var(--anavrin-green-dark, #26382d);
+
     transform: translateY(-3px);
 }
 
 .therapist-detail-button span {
+    flex-shrink: 0;
+
     font-size: 20px;
 }
 
-/* =====================================================
-   ESPECIALIDADES
-===================================================== */
+/* ==========================================================
+   07. SEÇÃO DE ESPECIALIDADES
+========================================================== */
 
 .therapist-specialties-section {
     padding: 105px 9%;
+
+    box-sizing: border-box;
+
     background: var(--massage-white, #fffefa);
+
     text-align: center;
 }
 
+/* Cabeçalho */
+
 .therapist-specialties-header {
     max-width: 650px;
+
     margin: 0 auto 50px;
 }
 
 .therapist-specialties-header h2 {
+    margin: 0 0 20px;
+
     color: var(--anavrin-green, #35483b);
+
     font-family: "Cormorant Garamond", Georgia, serif;
     font-size: clamp(38px, 4vw, 52px);
     font-weight: 400;
     line-height: 1.2;
 }
 
+/* Destaque do título */
+
 .therapist-specialties-header h2 span {
     display: block;
+
     color: var(--massage-gold, #b49a68);
+
     font-style: italic;
 }
 
+/* Descrição */
+
 .therapist-specialties-header p {
+    margin: 0;
+
     color: var(--massage-text, #625e54);
+
     font-size: 13px;
     line-height: 1.9;
 }
 
+/* ==========================================================
+   08. LISTA DE ESPECIALIDADES
+========================================================== */
+
 .therapist-specialties-list {
     display: flex;
     flex-wrap: wrap;
+
+    align-items: stretch;
     justify-content: center;
+
     gap: 15px;
 }
+
+/* Cartão da especialidade */
 
 .therapist-specialty-item {
     display: flex;
     align-items: center;
+
     gap: 12px;
+
     padding: 17px 25px;
+
     border: 1px solid var(--anavrin-border, #deded3);
+
     background: var(--massage-bg, #f8f6f1);
+
     color: var(--anavrin-green, #35483b);
+
     font-size: 12px;
-    letter-spacing: .5px;
-    transition: border-color .3s ease, transform .3s ease;
+    letter-spacing: 0.5px;
+
+    transition:
+        border-color 0.3s ease,
+        transform 0.3s ease;
 }
 
 .therapist-specialty-item:hover {
     border-color: var(--massage-gold, #b49a68);
+
     transform: translateY(-2px);
 }
 
+/* Ícone */
+
 .therapist-specialty-item span {
+    flex-shrink: 0;
+
     color: var(--massage-gold, #b49a68);
+
     font-size: 19px;
 }
+
+/* Nome */
 
 .therapist-specialty-item strong {
     font-weight: 500;
 }
 
+/* Mensagem quando não existem especialidades */
+
 .therapist-specialties-empty {
     width: 100%;
+
     color: var(--massage-muted, #898274);
+
     font-size: 13px;
     line-height: 1.8;
 }
 
-/* =====================================================
-   MENSAGEM FINAL
-===================================================== */
+/* ==========================================================
+   09. MENSAGEM FINAL
+========================================================== */
 
 .therapist-detail-quote {
     padding: 105px 20px;
+
+    box-sizing: border-box;
+
     background: var(--anavrin-green, #35483b);
+
     text-align: center;
 }
 
+/* Identificação */
+
 .therapist-detail-quote > span {
     color: var(--massage-gold-light, #d9c294);
+
     font-size: 10px;
     letter-spacing: 3px;
+    text-transform: uppercase;
 }
+
+/* Título */
 
 .therapist-detail-quote h2 {
     margin: 25px 0;
+
     color: var(--massage-white, #fffefa);
+
     font-family: "Cormorant Garamond", Georgia, serif;
     font-size: clamp(36px, 4vw, 52px);
     font-weight: 400;
     line-height: 1.2;
 }
 
+/* Destaque */
+
 .therapist-detail-quote h2 em {
     display: block;
+
     color: var(--massage-gold-light, #d9c294);
+
     font-weight: 400;
 }
 
+/* Descrição */
+
 .therapist-detail-quote p {
+    max-width: 650px;
+
+    margin: 0 auto;
+
     color: var(--anavrin-sand, #eae7dc);
+
     font-size: 13px;
     line-height: 1.9;
 }
 
+/* Botão */
+
 .therapist-detail-quote a {
     display: inline-block;
+
     margin-top: 30px;
     padding: 17px 28px;
+
     border: 1px solid var(--massage-gold-light, #d9c294);
+
     color: var(--massage-white, #fffefa);
+
     font-size: 11px;
     letter-spacing: 1px;
     text-decoration: none;
-    transition: all .3s ease;
+    text-transform: uppercase;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
 }
 
 .therapist-detail-quote a:hover {
     background: var(--massage-white, #fffefa);
+
     color: var(--anavrin-green, #35483b);
 }
 
-/* =====================================================
-   ACESSIBILIDADE
-===================================================== */
+/* ==========================================================
+   10. ACESSIBILIDADE — FOCO DE NAVEGAÇÃO
+========================================================== */
 
 .therapist-back-link:focus-visible,
 .therapist-detail-button:focus-visible,
@@ -302,87 +485,332 @@
     outline-offset: 4px;
 }
 
-/* =====================================================
-   RESPONSIVIDADE — TABLETS
-===================================================== */
+/* ==========================================================
+   11. RESPONSIVIDADE — NOTEBOOKS
+========================================================== */
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
+
     .therapist-detail {
-        grid-template-columns: 1fr;
         gap: 45px;
-        padding: 75px 7%;
+
+        padding: 90px 6%;
     }
 
     .therapist-detail-image {
-        height: 550px;
+        height: 580px;
+    }
+
+    .therapist-detail-content h1 {
+        font-size: clamp(40px, 5vw, 56px);
+    }
+
+    .therapist-personal-info {
+        gap: 25px 18px;
+    }
+
+    .therapist-specialties-section {
+        padding: 90px 6%;
+    }
+}
+
+/* ==========================================================
+   12. RESPONSIVIDADE — TABLETS
+========================================================== */
+
+@media (max-width: 900px) {
+
+    /* Perfil em uma coluna */
+
+    .therapist-detail {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+
+        padding: 75px 7%;
+    }
+
+    /* Imagem centralizada */
+
+    .therapist-detail-image {
+        width: 100%;
         max-width: 600px;
+        height: 550px;
+
         margin: 0 auto;
     }
 
+    /* Conteúdo */
+
     .therapist-detail-content {
         max-width: 650px;
+
         margin: 0 auto;
     }
 
     .therapist-back-link {
         margin-bottom: 35px;
     }
+
+    /* Especialidades */
+
+    .therapist-specialties-section {
+        padding: 85px 7%;
+    }
+
+    .therapist-specialties-header {
+        margin-bottom: 40px;
+    }
+
+    /* Mensagem final */
+
+    .therapist-detail-quote {
+        padding: 85px 7%;
+    }
 }
 
-/* =====================================================
-   RESPONSIVIDADE — CELULARES
-===================================================== */
+/* ==========================================================
+   13. RESPONSIVIDADE — CELULARES
+========================================================== */
 
 @media (max-width: 600px) {
+
+    /* Perfil */
+
     .therapist-detail {
         padding: 45px 22px 65px;
+
         gap: 35px;
     }
+
+    /* Imagem */
 
     .therapist-detail-image {
         height: 430px;
     }
 
+    .therapist-detail-image-caption {
+        bottom: 18px;
+        left: 18px;
+
+        padding: 9px 12px;
+
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    /* Título */
+
     .therapist-detail-content h1 {
         font-size: 38px;
     }
 
+    .therapist-detail-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+    }
+
+    /* Introdução */
+
+    .therapist-detail-intro {
+        font-size: 13px;
+        line-height: 1.85;
+    }
+
+    /* Informações pessoais */
+
     .therapist-personal-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
         gap: 25px 15px;
     }
 
+    .therapist-info-item strong {
+        font-size: 13px;
+    }
+
+    /* Status */
+
+    .therapist-detail-status {
+        margin-top: 28px;
+
+        font-size: 9px;
+    }
+
+    /* Botão */
+
     .therapist-detail-button {
         max-width: none;
+
+        margin-top: 32px;
+        padding: 18px 20px;
     }
+
+    /* Especialidades */
 
     .therapist-specialties-section {
         padding: 75px 22px;
     }
 
+    .therapist-specialties-header {
+        margin-bottom: 35px;
+    }
+
+    .therapist-specialties-header h2 {
+        font-size: 36px;
+    }
+
+    .therapist-specialties-header p {
+        font-size: 12px;
+    }
+
     .therapist-specialties-list {
         flex-direction: column;
+
+        gap: 12px;
     }
 
     .therapist-specialty-item {
         justify-content: center;
+
+        width: 100%;
+        box-sizing: border-box;
+
+        padding: 15px 18px;
     }
+
+    /* Mensagem final */
 
     .therapist-detail-quote {
         padding: 75px 22px;
     }
+
+    .therapist-detail-quote h2 {
+        font-size: 36px;
+    }
+
+    .therapist-detail-quote p {
+        font-size: 12px;
+    }
 }
 
-/* =====================================================
-   MOVIMENTO REDUZIDO
-===================================================== */
+/* ==========================================================
+   14. RESPONSIVIDADE — CELULARES PEQUENOS
+========================================================== */
+
+@media (max-width: 380px) {
+
+    .therapist-detail {
+        padding: 35px 16px 55px;
+
+        gap: 28px;
+    }
+
+    .therapist-detail-image {
+        height: 360px;
+    }
+
+    .therapist-detail-image-caption {
+        bottom: 14px;
+        left: 14px;
+
+        font-size: 7px;
+        letter-spacing: 1.8px;
+    }
+
+    .therapist-back-link {
+        margin-bottom: 28px;
+
+        font-size: 11px;
+    }
+
+    .therapist-detail-content h1 {
+        font-size: 33px;
+    }
+
+    .therapist-detail-intro {
+        font-size: 12px;
+    }
+
+    .therapist-personal-info {
+        gap: 22px 12px;
+    }
+
+    .therapist-info-item span {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .therapist-info-item strong {
+        font-size: 12px;
+    }
+
+    .therapist-detail-button {
+        gap: 12px;
+
+        padding: 16px;
+        font-size: 10px;
+    }
+
+    .therapist-specialties-section {
+        padding: 60px 16px;
+    }
+
+    .therapist-specialties-header h2 {
+        font-size: 32px;
+    }
+
+    .therapist-specialty-item {
+        gap: 10px;
+
+        padding: 14px;
+        font-size: 11px;
+    }
+
+    .therapist-detail-quote {
+        padding: 65px 16px;
+    }
+
+    .therapist-detail-quote h2 {
+        font-size: 31px;
+    }
+
+    .therapist-detail-quote > span {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .therapist-detail-quote a {
+        padding: 15px 22px;
+
+        font-size: 10px;
+    }
+}
+
+/* ==========================================================
+   15. ACESSIBILIDADE — MOVIMENTO REDUZIDO
+========================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
+    .therapist-back-link,
     .therapist-detail-button,
     .therapist-specialty-item,
-    .therapist-back-link,
     .therapist-detail-quote a {
         transition: none;
     }
+
+    .therapist-detail-button:hover,
+    .therapist-specialty-item:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================================
+   16. DISPOSITIVOS SEM HOVER
+========================================================== */
+
+@media (hover: none) {
 
     .therapist-detail-button:hover,
     .therapist-specialty-item:hover {

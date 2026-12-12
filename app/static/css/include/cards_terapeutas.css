@@ -1,215 +1,420 @@
 
-/* ==========================================
-   CARTÕES EDITORIAIS — ANAVRIN
-   Foto preenchendo todo o cartão
-   Informações sobrepostas à imagem
-========================================== */
+/* ==================================================
+   ANAVRIN — CARTÕES EDITORIAIS DA EQUIPE
+   Luxury Editorial Design
+   Fotografias com informações sobrepostas
+================================================== */
+
+/* ==================================================
+   01. SEÇÃO PRINCIPAL
+================================================== */
 
 .team-members {
-    padding: 35px 8% 120px;
-    background: #f7f6f1;
+    width: 100%;
+
+    padding: clamp(35px, 5vw, 65px) 6% clamp(80px, 9vw, 120px);
+
+    background: var(--anavrin-cream, #f7f6f1);
+
     box-sizing: border-box;
 }
 
+/* ==================================================
+   02. GRADE DE CARTÕES
+================================================== */
+
 .team-grid {
     display: grid;
+
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
+
+    gap: clamp(20px, 2.2vw, 30px);
+
     width: 100%;
-    max-width: 1280px;
+    max-width: 1320px;
+
     margin: 0 auto;
 }
 
-/* LINK DO CARTÃO */
+/* ==================================================
+   03. LINK DO CARTÃO
+================================================== */
 
 .team-card-link {
     display: block;
+
     min-width: 0;
+
     color: inherit;
     text-decoration: none;
+
+    border-radius: 2px;
+
+    outline: none;
 }
 
-/* CARTÃO */
+/* ==================================================
+   04. CARTÃO
+================================================== */
 
 .team-card {
     position: relative;
+
+    width: 100%;
     height: 500px;
+
     overflow: hidden;
-    background: #35483b;
     isolation: isolate;
-    transition: transform .5s ease;
+
+    background: var(--anavrin-green, #35483b);
+
+    box-sizing: border-box;
+
+    transition:
+        transform .5s ease,
+        box-shadow .5s ease;
 }
 
-.team-card-link:hover .team-card {
-    transform: translateY(-6px);
-}
-
-/* FOTOGRAFIA */
+/* ==================================================
+   05. FOTOGRAFIA
+================================================== */
 
 .team-card-image {
     position: absolute;
     inset: 0;
+
     width: 100%;
     height: 100%;
+
     overflow: hidden;
-    background: #eae7dc;
+
+    background: var(--anavrin-sand, #eae7dc);
 }
 
 .team-card-image img {
     display: block;
+
     width: 100%;
     height: 100%;
+
     object-fit: cover;
     object-position: center;
-    transition: transform 1s cubic-bezier(.2,.7,.2,1);
+
+    transform: scale(1);
+
+    transition:
+        transform 1s cubic-bezier(.2, .7, .2, 1),
+        filter .6s ease;
 }
 
-.team-card-link:hover .team-card-image img {
-    transform: scale(1.06);
-}
-
-/* DEGRADÊ PARA LEITURA DO TEXTO */
+/* ==================================================
+   06. DEGRADÊ PARA LEITURA
+================================================== */
 
 .team-card::after {
     position: absolute;
-    z-index: 1;
     inset: 0;
+
+    z-index: 1;
+
     content: "";
-    background: linear-gradient(
-        to top,
-        rgba(24, 37, 28, .92) 0%,
-        rgba(24, 37, 28, .65) 25%,
-        rgba(24, 37, 28, .12) 58%,
-        rgba(24, 37, 28, 0) 100%
-    );
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(24, 37, 28, .12) 0%,
+            rgba(24, 37, 28, .02) 30%,
+            rgba(24, 37, 28, .28) 52%,
+            rgba(24, 37, 28, .72) 76%,
+            rgba(24, 37, 28, .94) 100%
+        );
+
     pointer-events: none;
 }
 
-/* NUMERAÇÃO */
+/* ==================================================
+   07. NUMERAÇÃO EDITORIAL
+================================================== */
 
 .team-card-number {
     position: absolute;
-    z-index: 2;
     top: 22px;
     left: 22px;
-    color: #fff;
-    font-family: Georgia, serif;
-    font-size: 15px;
+
+    z-index: 2;
+
+    color: rgba(255, 255, 255, .95);
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 16px;
+    font-weight: 400;
+
     letter-spacing: 2px;
+    line-height: 1.5;
+
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .25);
 }
 
-/* INFORMAÇÕES SOBRE A FOTO */
+/* ==================================================
+   08. INFORMAÇÕES SOBRE A FOTOGRAFIA
+================================================== */
 
 .team-card-info {
     position: absolute;
-    z-index: 2;
+
     right: 0;
     bottom: 0;
     left: 0;
-    padding: 35px 28px;
+
+    z-index: 2;
+
+    padding: clamp(24px, 3vw, 35px);
+
     box-sizing: border-box;
-    color: #fff;
+
+    color: var(--anavrin-white, #fff);
 }
 
-/* ESPECIALIDADES */
+/* ==================================================
+   09. ESPECIALIDADES
+================================================== */
 
 .team-card-specialty {
     display: block;
+
     margin-bottom: 12px;
+
     color: #d4d9c9;
+
     font-size: 9px;
     font-weight: 500;
+
     letter-spacing: 2px;
     line-height: 1.8;
+
     text-transform: uppercase;
 }
 
-/* NOME */
+/* ==================================================
+   10. NOME DA PROFISSIONAL
+================================================== */
 
 .team-card-info h3 {
     margin: 0 0 13px;
-    color: #fff;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(23px, 2.3vw, 29px);
+
+    color: var(--anavrin-white, #fff);
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+
+    font-size: clamp(25px, 2.3vw, 32px);
     font-weight: 400;
-    line-height: 1.2;
+
+    line-height: 1.15;
+    letter-spacing: .2px;
+
+    overflow-wrap: break-word;
 }
 
-/* DESCRIÇÃO */
+/* ==================================================
+   11. DESCRIÇÃO
+================================================== */
 
 .team-card-info p {
+    max-width: 420px;
+
     margin: 0;
-    color: rgba(255,255,255,.85);
+
+    color: rgba(255, 255, 255, .88);
+
     font-size: 12px;
+    font-weight: 400;
+
     line-height: 1.8;
 }
 
-/* STATUS */
+/* ==================================================
+   12. STATUS
+================================================== */
 
 .team-status {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 7px 12px;
-    border: 1px solid rgba(255,255,255,.45);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 14px;
+    padding: 7px 13px;
+
+    border: 1px solid rgba(255, 255, 255, .45);
     border-radius: 30px;
+
     color: #fff;
-    font-size: 9px;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-}
 
-/* FOCO DE ACESSIBILIDADE */
-
-.team-card-link:focus-visible {
-    outline: 2px solid #858c72;
-    outline-offset: 5px;
-}
-
-/* PRESENÇA DA TERAPEUTA */
-
-.team-presence {
-    display: inline-block;
-    margin: 0 0 12px;
-    padding: 7px 12px;
-    border: 1px solid rgba(255,255,255,.45);
-    border-radius: 30px;
-    color: #fff;
     font-size: 9px;
     font-weight: 500;
+
     letter-spacing: 1.2px;
+    line-height: 1.4;
+
     text-transform: uppercase;
 }
+
+/* ==================================================
+   13. PRESENÇA DA TERAPEUTA
+================================================== */
+
+.team-presence {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 0 12px;
+    padding: 7px 12px;
+
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 30px;
+
+    color: #fff;
+
+    font-size: 9px;
+    font-weight: 500;
+
+    letter-spacing: 1.2px;
+    line-height: 1.4;
+
+    text-transform: uppercase;
+}
+
+/* Terapeuta presente */
 
 .team-presence-inside {
     background: rgba(91, 125, 83, .85);
 }
 
+/* Terapeuta ausente */
+
 .team-presence-outside {
-    background: rgba(80, 80, 80, .65);
+    background: rgba(80, 80, 80, .70);
 }
 
+/* ==================================================
+   14. INTERAÇÃO — HOVER
+================================================== */
 
-/* RESPONSIVIDADE */
+@media (hover: hover) and (pointer: fine) {
+
+    .team-card-link:hover .team-card {
+        transform: translateY(-6px);
+
+        box-shadow:
+            0 18px 40px rgba(30, 45, 34, .16);
+    }
+
+    .team-card-link:hover .team-card-image img {
+        transform: scale(1.06);
+    }
+}
+
+/* ==================================================
+   15. FOCO DE ACESSIBILIDADE
+================================================== */
+
+.team-card-link:focus-visible {
+    outline: 2px solid var(--anavrin-olive, #858c72);
+    outline-offset: 5px;
+}
+
+/* ==================================================
+   16. NOTEBOOKS
+================================================== */
+
+@media (max-width: 1200px) {
+
+    .team-members {
+        padding-right: 5%;
+        padding-left: 5%;
+    }
+
+    .team-grid {
+        gap: 22px;
+    }
+
+    .team-card {
+        height: 470px;
+    }
+
+    .team-card-info {
+        padding: 26px;
+    }
+}
+
+/* ==================================================
+   17. TABLETS E TELAS INTERMEDIÁRIAS
+================================================== */
 
 @media (max-width: 1050px) {
+
     .team-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px;
+
+        gap: 24px;
     }
 
     .team-card {
         height: 460px;
     }
+
+    .team-card-info h3 {
+        font-size: 29px;
+    }
 }
 
-@media (max-width: 650px) {
+/* ==================================================
+   18. TABLETS PEQUENOS
+================================================== */
+
+@media (max-width: 768px) {
+
     .team-members {
-        padding: 20px 20px 80px;
+        padding: 30px 25px 85px;
     }
 
     .team-grid {
-        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .team-card {
+        height: 430px;
+    }
+
+    .team-card-info {
+        padding: 24px 20px;
+    }
+
+    .team-card-info h3 {
+        font-size: 27px;
+    }
+
+    .team-card-info p {
+        font-size: 11px;
+    }
+}
+
+/* ==================================================
+   19. CELULARES
+================================================== */
+
+@media (max-width: 650px) {
+
+    .team-members {
+        padding: 25px 20px 75px;
+    }
+
+    .team-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        width: 100%;
         max-width: 440px;
+
         gap: 25px;
     }
 
@@ -218,18 +423,130 @@
         aspect-ratio: 4 / 5;
     }
 
+    .team-card-image img {
+        object-position: center;
+    }
+
     .team-card-info {
-        padding: 28px 22px;
+        padding: 28px 24px;
     }
 
     .team-card-info h3 {
-        font-size: 27px;
+        font-size: clamp(25px, 7vw, 30px);
+    }
+
+    .team-card-info p {
+        max-width: 100%;
+        font-size: 12px;
     }
 }
 
+/* ==================================================
+   20. CELULARES PEQUENOS
+================================================== */
+
+@media (max-width: 400px) {
+
+    .team-members {
+        padding: 20px 15px 65px;
+    }
+
+    .team-grid {
+        gap: 20px;
+    }
+
+    .team-card {
+        aspect-ratio: 4 / 5.2;
+    }
+
+    .team-card-number {
+        top: 17px;
+        left: 17px;
+
+        font-size: 14px;
+    }
+
+    .team-card-info {
+        padding: 23px 19px;
+    }
+
+    .team-card-specialty {
+        margin-bottom: 9px;
+
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .team-card-info h3 {
+        margin-bottom: 10px;
+        font-size: 25px;
+    }
+
+    .team-card-info p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .team-presence,
+    .team-status {
+        padding: 6px 10px;
+        font-size: 8px;
+    }
+}
+
+/* ==================================================
+   21. TELAS MUITO PEQUENAS
+================================================== */
+
+@media (max-width: 320px) {
+
+    .team-members {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .team-card-info {
+        padding: 20px 16px;
+    }
+
+    .team-card-info h3 {
+        font-size: 23px;
+    }
+
+    .team-card-info p {
+        font-size: 10px;
+    }
+}
+
+/* ==================================================
+   22. DISPOSITIVOS SEM HOVER
+================================================== */
+
+@media (hover: none) {
+
+    .team-card-link:hover .team-card {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .team-card-link:hover .team-card-image img {
+        transform: none;
+    }
+}
+
+/* ==================================================
+   23. MOVIMENTO REDUZIDO
+================================================== */
+
 @media (prefers-reduced-motion: reduce) {
+
     .team-card,
     .team-card-image img {
         transition: none;
+    }
+
+    .team-card-link:hover .team-card,
+    .team-card-link:hover .team-card-image img {
+        transform: none;
     }
 }

@@ -46,14 +46,29 @@
                             </span>
                         {% endif %}
 
-                        <img
-                            src="{{ url_for(
-                                'static',
-                                filename=profissional.foto_perfil or profissional.foto_apresentacao
-                            ) }}"
-                            alt="Foto de {{ profissional.nome }}"
-                            loading="lazy"
-                        >
+                        {% set foto_publica = (
+                            profissional.foto_perfil
+                            if profissional.foto_perfil_publica and profissional.foto_perfil
+                            else (
+                                profissional.foto_apresentacao
+                                if profissional.foto_apresentacao_publica and profissional.foto_apresentacao
+                                else none
+                            )
+                        ) %}
+
+                        {% if foto_publica %}
+                            <img
+                                src="{{ url_for('static', filename=foto_publica) }}"
+                                alt="Foto de {{ profissional.nome }}"
+                                loading="lazy"
+                            >
+                        {% else %}
+                            <img
+                                src="{{ url_for('static', filename='img/terapeutas/foto-padrao.jpg') }}"
+                                alt="Terapeuta Anavrin"
+                                loading="lazy"
+                            >
+                        {% endif %}
 
                     </div>
 
@@ -94,14 +109,19 @@
                             </span>
                         {% endif %}
 
-                        <img
-                            src="{{ url_for(
-                                'static',
-                                filename=profissional.foto_perfil or profissional.foto_apresentacao
-                            ) }}"
-                            alt=""
-                            loading="lazy"
-                        >
+                        {% if foto_publica %}
+                            <img
+                                src="{{ url_for('static', filename=foto_publica) }}"
+                                alt=""
+                                loading="lazy"
+                            >
+                        {% else %}
+                            <img
+                                src="{{ url_for('static', filename='img/terapeutas/foto-padrao.jpg') }}"
+                                alt=""
+                                loading="lazy"
+                            >
+                        {% endif %}
 
                     </div>
 

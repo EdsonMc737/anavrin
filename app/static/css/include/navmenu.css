@@ -1,72 +1,88 @@
 
-/* =====================================
+/* ==========================================================
    ANAVRIN — NAVBAR
-===================================== */
+   Luxury Editorial Design
+   Navegação responsiva para desktop, tablets e celulares
+========================================================== */
+
+/* ==========================================================
+   01. ESTRUTURA PRINCIPAL
+========================================================== */
 
 .navbar {
     position: absolute;
     top: 0;
     left: 0;
+
     width: 100%;
     height: 90px;
+
     z-index: 9999;
+
     background: transparent;
+
     font-family: Arial, sans-serif;
 }
 
 .navbar-container {
-    width: 90%;
-    max-width: 1400px;
-    height: 100%;
-    margin: auto;
+    position: relative;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    position: relative;
+    width: 90%;
+    max-width: 1400px;
+    height: 100%;
+
+    margin: 0 auto;
 }
 
-/* =====================================
-   LOGO
-===================================== */
+/* ==========================================================
+   02. LOGO
+========================================================== */
 
 .navbar-logo {
+    position: relative;
+    z-index: 10001;
+
     display: flex;
     flex-direction: column;
-    text-decoration: none;
+
+    flex-shrink: 0;
 
     color: #F3EBDD;
+
     font-family: Georgia, serif;
     font-size: 27px;
     letter-spacing: 5px;
 
-    flex-shrink: 0;
-    position: relative;
-    z-index: 10001;
+    text-decoration: none;
 }
 
 .navbar-logo span {
     margin-top: 5px;
 
     color: #D1BE98;
+
     font-family: Arial, sans-serif;
     font-size: 9px;
     letter-spacing: 3px;
 }
 
-/* =====================================
-   LINKS DESKTOP
-===================================== */
+/* ==========================================================
+   03. MENU DESKTOP
+========================================================== */
 
 .navbar-menu {
     display: flex;
     align-items: center;
     gap: 35px;
 
-    list-style: none;
     margin: 0;
     padding: 0;
+
+    list-style: none;
 }
 
 .navbar-menu li {
@@ -75,67 +91,95 @@
 
 .navbar-menu a {
     color: #F3EBDD;
-    text-decoration: none;
 
     font-size: 12px;
     letter-spacing: 1.5px;
+
     text-transform: uppercase;
+    text-decoration: none;
 
     transition: color .3s ease;
 }
 
-.navbar-menu a:hover {
-    color: #D1BE98;
+@media (hover: hover) {
+    .navbar-menu a:hover {
+        color: #D1BE98;
+    }
 }
 
-/* =====================================
-   BOTÃO AGENDAMENTO DESKTOP
-===================================== */
+/* ==========================================================
+   04. BOTÃO LOGIN
+   IMPORTANTE: corresponde ao HTML .navbar-button
+========================================================== */
 
-.navbar-button {
-    padding: 14px 23px;
+.navbar .navbar-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-height: 42px;
+
+    padding: 12px 23px;
 
     border: 1px solid #D1BE98;
 
+    background: transparent;
     color: #F3EBDD;
-    text-decoration: none;
 
+    font-family: Arial, sans-serif;
     font-size: 11px;
+    font-weight: 500;
     letter-spacing: 1.5px;
+
     text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
 
-    transition: all .3s ease;
+    cursor: pointer;
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        border-color .3s ease;
 }
 
-.navbar-button:hover {
-    background: #F3EBDD;
-    color: #45472F;
+@media (hover: hover) {
+    .navbar .navbar-button:hover {
+        border-color: #F3EBDD;
+
+        background: #F3EBDD;
+        color: #45472F;
+    }
 }
 
-/* =====================================
-   BOTÃO HAMBÚRGUER
-===================================== */
+/* ==========================================================
+   05. BOTÃO HAMBÚRGUER
+========================================================== */
 
 .navbar-toggle {
     display: none;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    position: relative;
+    z-index: 10002;
+
+    flex-shrink: 0;
 
     width: 44px;
     height: 44px;
     padding: 9px;
 
     border: none;
-    outline: none;
+
     background: transparent;
 
     cursor: pointer;
-
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 6px;
-
-    position: relative;
-    z-index: 10002;
 }
 
 .navbar-toggle span {
@@ -151,7 +195,7 @@
         opacity .3s ease;
 }
 
-/* ANIMAÇÃO DO HAMBÚRGUER */
+/* Animação do hambúrguer */
 
 .navbar-toggle.active span:nth-child(1) {
     transform: translateY(8px) rotate(45deg);
@@ -165,15 +209,17 @@
     transform: translateY(-8px) rotate(-45deg);
 }
 
-/* AGENDAMENTO MOBILE */
+/* ==========================================================
+   06. AGENDAMENTO MOBILE
+========================================================== */
 
 .mobile-agendamento {
     display: none;
 }
 
-/* =====================================
-   TABLETS E CELULARES
-===================================== */
+/* ==========================================================
+   07. TABLETS E CELULARES
+========================================================== */
 
 @media (max-width: 850px) {
 
@@ -183,61 +229,92 @@
 
     .navbar-container {
         width: 90%;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 10px;
     }
 
-    /* MOSTRAR HAMBÚRGUER */
+    /* Logo */
+
+    .navbar-logo {
+        font-size: 24px;
+        letter-spacing: 4px;
+    }
+
+    /* Hambúrguer */
 
     .navbar-toggle {
         display: flex;
+
+        order: 3;
     }
 
-    /* ESCONDER BOTÃO DESKTOP */
+    /*
+       LOGIN SEMPRE VISÍVEL.
+       Não ocultar .navbar-button neste breakpoint.
+    */
 
-    .navbar-button {
-        display: none;
+    .navbar .navbar-button {
+        display: inline-flex !important;
+
+        order: 2;
+
+        margin-left: auto;
+        margin-right: 2px;
+
+        min-height: 38px;
+
+        padding: 9px 17px;
+
+        font-size: 10px;
+        letter-spacing: 1.2px;
     }
 
-    /* MENU MOBILE */
+    /* Menu mobile */
 
     .navbar-menu {
         display: none;
 
         position: absolute;
-
         top: 100%;
         left: -5.56%;
+
         width: 111.12%;
-
         box-sizing: border-box;
-
-        padding: 30px 20px 35px;
-        margin: 0;
-
-        background: #45472F;
 
         flex-direction: column;
         align-items: center;
         gap: 25px;
 
+        margin: 0;
+        padding: 30px 20px 35px;
+
+        background: #45472F;
+
         list-style: none;
 
-        box-shadow: 0 12px 25px rgba(0,0,0,.20);
+        border-bottom: 1px solid rgba(243, 235, 221, .15);
 
-        border-bottom: 1px solid rgba(243,235,221,.15);
+        box-shadow:
+            0 12px 25px rgba(0, 0, 0, .20);
 
         z-index: 10000;
     }
 
-    /* MENU ABERTO */
+    /* Menu aberto pelo JavaScript */
 
     .navbar-menu.active {
         display: flex;
     }
 
-    /* LINKS MOBILE */
+    /* Links do menu */
 
     .navbar-menu li {
         width: 100%;
+
         text-align: center;
     }
 
@@ -252,25 +329,19 @@
         letter-spacing: 1.8px;
 
         text-decoration: none;
-
-        transition: color .3s ease;
     }
 
-    .navbar-menu a:hover {
-        color: #D1BE98;
-    }
-
-    /* AGENDAMENTO MOBILE */
+    /* Agendamento dentro do menu */
 
     .mobile-agendamento {
         display: block;
 
         width: 100%;
 
-        padding-top: 22px;
         margin-top: 5px;
+        padding-top: 22px;
 
-        border-top: 1px solid rgba(243,235,221,.2);
+        border-top: 1px solid rgba(243, 235, 221, .2);
 
         text-align: center;
     }
@@ -281,20 +352,17 @@
         font-size: 11px;
         letter-spacing: 2px;
     }
-
-    .mobile-agendamento a:hover {
-        color: #F3EBDD;
-    }
 }
 
-/* =====================================
-   CELULARES PEQUENOS
-===================================== */
+/* ==========================================================
+   08. CELULARES PEQUENOS
+========================================================== */
 
-@media (max-width: 380px) {
+@media (max-width: 480px) {
 
-    .navbar {
-        height: 70px;
+    .navbar-container {
+        width: 92%;
+        gap: 7px;
     }
 
     .navbar-logo {
@@ -307,9 +375,16 @@
         letter-spacing: 2px;
     }
 
+    .navbar .navbar-button {
+        padding: 9px 13px;
+
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
     .navbar-toggle {
-        width: 40px;
-        height: 40px;
+        width: 42px;
+        height: 42px;
     }
 
     .navbar-toggle span {
@@ -318,17 +393,97 @@
 
     .navbar-menu {
         padding: 25px 15px 30px;
+        gap: 20px;
     }
 }
 
-/* =====================================
-   TELAS MUITO LARGAS
-===================================== */
+/* ==========================================================
+   09. TELAS MUITO PEQUENAS
+========================================================== */
+
+@media (max-width: 360px) {
+
+    .navbar {
+        height: 70px;
+    }
+
+    .navbar-container {
+        width: 94%;
+        gap: 5px;
+    }
+
+    .navbar-logo {
+        font-size: 19px;
+        letter-spacing: 2px;
+    }
+
+    .navbar-logo span {
+        font-size: 7px;
+        letter-spacing: 1.5px;
+    }
+
+    .navbar .navbar-button {
+        min-height: 35px;
+
+        padding: 8px 10px;
+
+        font-size: 9px;
+        letter-spacing: .8px;
+    }
+
+    .navbar-toggle {
+        width: 38px;
+        height: 40px;
+        padding: 7px;
+    }
+
+    .navbar-toggle span {
+        width: 23px;
+    }
+}
+
+/* ==========================================================
+   10. TELAS MUITO LARGAS
+========================================================== */
 
 @media (min-width: 1600px) {
-
     .navbar-container {
         width: 88%;
     }
+}
 
+/* ==========================================================
+   11. ACESSIBILIDADE
+========================================================== */
+
+.navbar a:focus-visible,
+.navbar-toggle:focus-visible {
+    outline: 2px solid #D1BE98;
+    outline-offset: 5px;
+}
+
+/* ==========================================================
+   12. DISPOSITIVOS SEM HOVER
+========================================================== */
+
+@media (hover: none) {
+    .navbar-menu a:hover,
+    .navbar .navbar-button:hover {
+        background: transparent;
+        color: #F3EBDD;
+    }
+}
+
+/* ==========================================================
+   13. MOVIMENTO REDUZIDO
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar *,
+    .navbar *::before,
+    .navbar *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
 }

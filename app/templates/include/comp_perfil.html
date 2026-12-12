@@ -4,10 +4,22 @@
 
     <div class="therapist-detail-image">
 
-        <img
-            src="{{ url_for('static', filename=terapeuta.foto_perfil or terapeuta.foto_apresentacao) }}"
-            alt="Foto de {{ terapeuta.nome }}"
-        >
+        {% set foto_publica = (
+            terapeuta.foto_perfil
+            if terapeuta.foto_perfil_publica and terapeuta.foto_perfil
+            else (
+                terapeuta.foto_apresentacao
+                if terapeuta.foto_apresentacao_publica and terapeuta.foto_apresentacao
+                else none
+            )
+        ) %}
+
+        {% if foto_publica %}
+            <img
+                src="{{ url_for('static', filename=foto_publica) }}"
+                alt="Foto de {{ terapeuta.nome }}"
+            >
+        {% endif %}
 
         <span class="therapist-detail-image-caption">
             EQUIPE ANAVRIN
@@ -130,7 +142,6 @@
 
     <div class="therapist-specialties-list">
 
-        <!-- CATEGORIAS VINCULADAS À TERAPEUTA -->
         {% set atendimentos = terapeuta.tipos_atendimento or [] %}
 
         {% if atendimentos %}

@@ -1,21 +1,30 @@
 
-/* =========================================
-   OUTRAS TERAPEUTAS — ANAVRIN
-   Luxury Editorial
-========================================= */
+/* ==========================================================
+   ANAVRIN — OUTRAS TERAPEUTAS
+   Luxury Editorial | Carrossel de profissionais
+========================================================== */
+
+
+/* ==========================================================
+   01 — SEÇÃO PRINCIPAL
+========================================================== */
 
 .anavrin-other-therapists {
     width: 100%;
-    padding: 100px 0 110px;
+    padding: clamp(70px, 8vw, 100px) 0 clamp(80px, 9vw, 110px);
     overflow: hidden;
     background: var(--massage-bg-soft, #eee9df);
 }
 
-/* CABEÇALHO */
+
+/* ==========================================================
+   02 — CABEÇALHO
+========================================================== */
 
 .other-therapists-header {
+    width: 100%;
     max-width: 1200px;
-    margin: 0 auto 65px;
+    margin: 0 auto clamp(40px, 5vw, 65px);
     padding: 0 7%;
     text-align: left;
 }
@@ -28,6 +37,7 @@
     font-size: 10px;
     font-weight: 400;
     letter-spacing: 5px;
+    line-height: 1.8;
     text-transform: uppercase;
 }
 
@@ -35,16 +45,16 @@
     margin: 0;
     color: var(--anavrin-green, #35483b);
     font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(48px, 7vw, 78px);
+    font-size: clamp(42px, 7vw, 78px);
     font-weight: 400;
-    line-height: .95;
+    line-height: .98;
     letter-spacing: -1px;
 }
 
 .other-therapists-header h2 em {
+    color: var(--massage-gold, #b49a68);
     font-weight: 400;
     font-style: italic;
-    color: var(--massage-gold, #b49a68);
 }
 
 .other-therapists-header p {
@@ -52,17 +62,22 @@
     margin: 22px 0 0;
     color: var(--massage-text, #625e54);
     font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 21px;
-    line-height: 1.4;
+    font-size: clamp(18px, 2vw, 21px);
+    line-height: 1.5;
 }
 
-/* JANELA DO CARROSSEL */
+
+/* ==========================================================
+   03 — JANELA DO CARROSSEL
+========================================================== */
 
 .other-therapists-window {
+    position: relative;
     width: 100%;
     overflow: hidden;
-    position: relative;
 }
+
+/* Gradientes laterais para suavizar as extremidades */
 
 .other-therapists-window::before,
 .other-therapists-window::after {
@@ -70,8 +85,8 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 65px;
     z-index: 2;
+    width: clamp(25px, 5vw, 65px);
     pointer-events: none;
 }
 
@@ -93,7 +108,10 @@
     );
 }
 
-/* FAIXA ANIMADA */
+
+/* ==========================================================
+   04 — FAIXA ANIMADA
+========================================================== */
 
 .other-therapists-track {
     display: flex;
@@ -102,13 +120,17 @@
     will-change: transform;
 }
 
+/* Grupos de terapeutas */
+
 .other-therapists-group {
     display: flex;
     align-items: flex-start;
     flex-shrink: 0;
-    gap: 30px;
+    gap: clamp(18px, 2.5vw, 30px);
     padding: 0 15px;
 }
+
+/* Movimento contínuo */
 
 @keyframes anavrin-therapists-scroll {
     from {
@@ -120,28 +142,29 @@
     }
 }
 
-.other-therapists-window:hover .other-therapists-track {
-    animation-play-state: paused;
-}
 
-/* CARD */
+/* ==========================================================
+   05 — CARD DA TERAPEUTA
+========================================================== */
 
 .other-therapist-card {
     display: flex;
     flex-direction: column;
-    width: 270px;
     flex-shrink: 0;
-    text-decoration: none;
+    width: clamp(195px, 22vw, 270px);
+    min-width: 0;
     color: var(--anavrin-green, #35483b);
+    text-decoration: none;
 }
 
-/* FOTOGRAFIA */
+/* Fotografia */
 
 .other-therapist-photo {
     position: relative;
     display: block;
     width: 100%;
-    height: 350px;
+    height: auto;
+    aspect-ratio: 270 / 350;
     overflow: hidden;
     background: var(--anavrin-sand, #eae7dc);
 }
@@ -157,11 +180,10 @@
     transition: transform .8s cubic-bezier(.2, .65, .3, 1);
 }
 
-.other-therapist-card:hover .other-therapist-photo img {
-    transform: scale(1.055);
-}
 
-/* STATUS ONLINE / OFFLINE */
+/* ==========================================================
+   06 — STATUS ONLINE / OFFLINE
+========================================================== */
 
 .other-therapist-presence {
     position: absolute;
@@ -170,19 +192,20 @@
     z-index: 3;
     display: inline-flex;
     align-items: center;
+    max-width: calc(100% - 24px);
     padding: 8px 12px;
     border-radius: 3px;
+    color: #fff;
     font-family: Arial, sans-serif;
     font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.8px;
+    letter-spacing: .8px;
+    line-height: 1.3;
     text-transform: uppercase;
-    color: #fff;
-    line-height: 1;
     pointer-events: none;
 }
 
-/* ONLINE — PONTO VERDE PULSANTE */
+/* ONLINE */
 
 .other-therapist-presence.inside {
     background: #35483b;
@@ -197,23 +220,26 @@
     margin-right: 7px;
     border-radius: 50%;
     background: #65e58a;
-    box-shadow: 0 0 7px rgba(101, 229, 138, 0.8);
+    box-shadow: 0 0 7px rgba(101, 229, 138, .8);
     animation: anavrin-online-pulse 1.8s ease-in-out infinite;
 }
 
+/* Pulsação do indicador online */
+
 @keyframes anavrin-online-pulse {
-    0%, 100% {
+    0%,
+    100% {
         opacity: 1;
-        box-shadow: 0 0 7px rgba(101, 229, 138, 0.8);
+        box-shadow: 0 0 7px rgba(101, 229, 138, .8);
     }
 
     50% {
         opacity: .45;
-        box-shadow: 0 0 2px rgba(101, 229, 138, 0.4);
+        box-shadow: 0 0 2px rgba(101, 229, 138, .4);
     }
 }
 
-/* OFFLINE — PONTO VERMELHO */
+/* OFFLINE */
 
 .other-therapist-presence.outside {
     background: #77766f;
@@ -228,24 +254,28 @@
     margin-right: 7px;
     border-radius: 50%;
     background: #ff5555;
-    box-shadow: 0 0 5px rgba(255, 85, 85, 0.5);
+    box-shadow: 0 0 5px rgba(255, 85, 85, .5);
 }
 
-/* NOME DA TERAPEUTA */
+
+/* ==========================================================
+   07 — NOME DA TERAPEUTA
+========================================================== */
 
 .other-therapist-name {
     display: block;
     margin-top: 20px;
     color: var(--anavrin-green, #35483b);
     font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 29px;
+    font-size: clamp(23px, 2.5vw, 29px);
     font-weight: 400;
     font-style: italic;
-    line-height: 1.1;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
     transition: color .35s ease;
 }
 
-/* IDENTIFICAÇÃO */
+/* Identificação profissional */
 
 .other-therapist-role {
     display: block;
@@ -255,23 +285,74 @@
     font-size: 9px;
     font-weight: 400;
     letter-spacing: 3px;
+    line-height: 1.7;
     text-transform: uppercase;
 }
 
-.other-therapist-card:hover .other-therapist-name {
-    color: var(--anavrin-olive, #858c72);
+
+/* ==========================================================
+   08 — INTERAÇÕES
+========================================================== */
+
+/* Pausa ao posicionar o mouse */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .other-therapists-window:hover .other-therapists-track {
+        animation-play-state: paused;
+    }
+
+    .other-therapist-card:hover .other-therapist-photo img {
+        transform: scale(1.055);
+    }
+
+    .other-therapist-card:hover .other-therapist-name {
+        color: var(--anavrin-olive, #858c72);
+    }
 }
 
-/* FOCO ACESSÍVEL */
+/* Pausa quando um card recebe foco pelo teclado */
 
 .other-therapist-card:focus-visible {
     outline: 2px solid var(--massage-gold, #b49a68);
     outline-offset: 5px;
 }
 
-/* TABLETS */
+.other-therapists-window:focus-within .other-therapists-track {
+    animation-play-state: paused;
+}
+
+
+/* ==========================================================
+   09 — NOTEBOOKS
+========================================================== */
+
+@media (max-width: 1100px) {
+
+    .other-therapists-header {
+        padding: 0 6%;
+    }
+
+    .other-therapists-track {
+        animation-duration: 42s;
+    }
+
+    .other-therapist-card {
+        width: 240px;
+    }
+
+    .other-therapist-group {
+        gap: 24px;
+    }
+}
+
+
+/* ==========================================================
+   10 — TABLETS
+========================================================== */
 
 @media (max-width: 768px) {
+
     .anavrin-other-therapists {
         padding: 75px 0 85px;
     }
@@ -282,7 +363,7 @@
     }
 
     .other-therapists-header h2 {
-        font-size: clamp(46px, 9vw, 65px);
+        font-size: clamp(44px, 9vw, 65px);
     }
 
     .other-therapists-header p {
@@ -291,14 +372,11 @@
 
     .other-therapists-group {
         gap: 22px;
+        padding: 0 12px;
     }
 
     .other-therapist-card {
-        width: 230px;
-    }
-
-    .other-therapist-photo {
-        height: 300px;
+        width: 220px;
     }
 
     .other-therapist-name {
@@ -310,28 +388,37 @@
     }
 }
 
-/* CELULARES */
+
+/* ==========================================================
+   11 — CELULARES
+========================================================== */
 
 @media (max-width: 480px) {
+
     .anavrin-other-therapists {
         padding: 65px 0 75px;
     }
 
     .other-therapists-header {
         margin-bottom: 38px;
+        padding: 0 22px;
     }
 
     .other-therapists-header > span {
+        margin-bottom: 14px;
         font-size: 9px;
         letter-spacing: 3px;
     }
 
     .other-therapists-header h2 {
-        font-size: 47px;
+        font-size: clamp(39px, 10vw, 47px);
+        line-height: 1;
     }
 
     .other-therapists-header p {
+        margin-top: 18px;
         font-size: 18px;
+        line-height: 1.5;
     }
 
     .other-therapists-group {
@@ -344,7 +431,14 @@
     }
 
     .other-therapist-photo {
-        height: 300px;
+        aspect-ratio: 195 / 270;
+    }
+
+    .other-therapist-presence {
+        top: 9px;
+        left: 9px;
+        padding: 7px 9px;
+        font-size: 9px;
     }
 
     .other-therapist-name {
@@ -352,20 +446,74 @@
         font-size: 24px;
     }
 
+    .other-therapist-role {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
     .other-therapists-track {
-        animation-duration: 32s;
+        animation-duration: 34s;
     }
 }
 
-/* ACESSIBILIDADE */
+
+/* ==========================================================
+   12 — CELULARES PEQUENOS
+========================================================== */
+
+@media (max-width: 360px) {
+
+    .anavrin-other-therapists {
+        padding: 55px 0 65px;
+    }
+
+    .other-therapists-header {
+        padding: 0 18px;
+    }
+
+    .other-therapists-header h2 {
+        font-size: 39px;
+    }
+
+    .other-therapists-group {
+        gap: 14px;
+    }
+
+    .other-therapist-card {
+        width: 175px;
+    }
+
+    .other-therapist-photo {
+        aspect-ratio: 175 / 250;
+    }
+
+    .other-therapist-name {
+        font-size: 22px;
+    }
+
+    .other-therapist-role {
+        font-size: 7px;
+        letter-spacing: 1.5px;
+    }
+}
+
+
+/* ==========================================================
+   13 — ACESSIBILIDADE
+========================================================== */
+
+/* Movimento reduzido pelo sistema operacional */
 
 @media (prefers-reduced-motion: reduce) {
+
     .other-therapists-track {
         animation: none;
         transform: none;
+        will-change: auto;
     }
 
-    .other-therapist-photo img {
+    .other-therapist-photo img,
+    .other-therapist-name {
         transition: none;
     }
 

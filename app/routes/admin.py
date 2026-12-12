@@ -4,6 +4,7 @@ import secrets
 from pathlib import Path
 from functools import wraps
 from datetime import datetime
+from sqlalchemy.orm.attributes import flag_modified
 
 from flask import (
     Blueprint,
@@ -68,7 +69,6 @@ def registrar_atividade(
     db.session.add(atividade)
 
 
-
 def buscar_administrador_logado():
     admin_id = session.get("admin_id")
 
@@ -83,12 +83,14 @@ def buscar_administrador_logado():
     return administrador
 
 def administrador_eh_central():
+
     administrador = buscar_administrador_logado()
 
     return (
         administrador is not None
         and administrador.perfil == "central"
     )
+
 def verificar_acesso_terapeuta(terapeuta):
     administrador = buscar_administrador_logado()
 
@@ -335,11 +337,13 @@ def adicionar_administrador():
         unidades=unidades,
         administrador=administrador_logado,
     )
+
 @admin_bp.route(
     "/administradores/<string:administrador_id>/editar",
     methods=["GET", "POST"],
 )
 @login_obrigatorio
+
 def editar_administrador(administrador_id):
     administrador_logado = buscar_administrador_logado()
 
@@ -466,6 +470,7 @@ def redefinir_senha_administrador(administrador_id):
     )
 
     return redirect(url_for("admin.administradores"))
+
 @admin_bp.route(
     "/administradores/<string:administrador_id>/alternar-status",
     methods=["POST"],
@@ -907,8 +912,6 @@ def adicionar_terapeuta():
 # EDITAR TERAPEUTA
 # ==================================================
 
-
-
 @admin_bp.route(
     "/terapeutas/<string:terapeuta_id>/editar",
     methods=["GET", "POST"],
@@ -953,13 +956,28 @@ def editar_terapeuta(terapeuta_id):
         if ensaio else []
     )
 
+    # Fotos antigas sem configuração de privacidade são públicas.
+    for foto in fotografias:
+        if isinstance(foto, dict):
+            foto.setdefault("publica", True)
+
     acesso_terapeuta = AcessoTerapeuta.query.filter_by(
         terapeuta_id=terapeuta_id
-        ).first()
+    ).first()
 
     if request.method == "POST":
 
         validar_csrf()
+
+        print(
+            "CAMPOS DE PRIVACIDADE RECEBIDOS:",
+            {
+                chave: valor
+                for chave, valor in request.form.items()
+                if "privacidade_foto_ensaio" in chave
+            },
+            flush=True
+        )
 
         nome = request.form.get("nome", "").strip()
         signo = request.form.get("signo", "").strip()
@@ -1065,6 +1083,20 @@ def editar_terapeuta(terapeuta_id):
                 terapeuta_id=terapeuta_id
             ))
 
+        # -----------------------------------------
+        # PRIVACIDADE DAS FOTOS DE PERFIL E APRESENTAÇÃO
+        # -----------------------------------------
+
+        if "foto_perfil_publica" in request.form:
+            terapeuta.foto_perfil_publica = (
+                request.form.get("foto_perfil_publica") == "publica"
+            )
+
+        if "foto_apresentacao_publica" in request.form:
+            terapeuta.foto_apresentacao_publica = (
+                request.form.get("foto_apresentacao_publica") == "publica"
+            )
+
         extensoes_permitidas = {
             ".jpg", ".jpeg", ".png", ".webp"
         }
@@ -1073,6 +1105,7 @@ def editar_terapeuta(terapeuta_id):
         uploads = []
 
         for campo in ("foto_perfil", "foto_apresentacao"):
+
             arquivo = request.files.get(campo)
 
             if arquivo and arquivo.filename:
@@ -1087,6 +1120,7 @@ def editar_terapeuta(terapeuta_id):
         for arquivo in fotos_ensaio:
             uploads.append((arquivo, "ensaio"))
 
+        # Validação dos arquivos.
         for arquivo, campo in uploads:
 
             nome_seguro = secure_filename(arquivo.filename)
@@ -1131,6 +1165,47 @@ def editar_terapeuta(terapeuta_id):
             if ensaio else []
         )
 
+        # Preserva a privacidade das fotos antigas.
+        for foto in fotografias_atuais:
+            if isinstance(foto, dict):
+                foto.setdefault("publica", True)
+
+        print("DEBUG PRIVACIDADE - CAMPOS RECEBIDOS:")
+        for chave, valor in request.form.items():
+            if chave.startswith("privacidade_foto_ensaio_"):
+                print(f"{chave} = {valor}")
+
+        print("DEBUG PRIVACIDADE - FOTOS ANTES DA ATUALIZAÇÃO:")
+        print(fotografias_atuais)
+
+        # Atualiza a privacidade individual das fotos existentes.
+        fotografias_atualizadas = []
+
+        for indice, foto in enumerate(fotografias_atuais):
+
+            if not isinstance(foto, dict):
+                continue
+
+            campo_privacidade = f"privacidade_foto_ensaio_{indice}"
+
+            if campo_privacidade in request.form:
+                foto["publica"] = (
+                    request.form.get(campo_privacidade) == "publica"
+                )
+
+            fotografias_atualizadas.append(foto)
+
+        fotografias_atuais = fotografias_atualizadas
+
+        print("DEBUG PRIVACIDADE - FOTOS APÓS ATUALIZAÇÃO:")
+        for foto in fotografias_atuais:
+            print(
+                foto.get("ordem"),
+                foto.get("foto"),
+                foto.get("publica")
+            )
+
+        # Identifica as fotos que serão removidas.
         indices_remover = {
             int(valor)
             for valor in request.form.getlist("remover_fotos")
@@ -1139,7 +1214,9 @@ def editar_terapeuta(terapeuta_id):
 
         fotos_removidas = [
             foto
-            for indice, foto in enumerate(fotografias_atuais)
+            for indice, foto in enumerate(
+                ensaio.fotografias or [] if ensaio else []
+            )
             if indice in indices_remover
         ]
 
@@ -1189,9 +1266,11 @@ def editar_terapeuta(terapeuta_id):
                 arquivos_salvos.append(destino)
 
                 if campo == "foto_perfil":
+
                     terapeuta.foto_perfil = caminho
 
                 elif campo == "foto_apresentacao":
+
                     terapeuta.foto_apresentacao = caminho
 
                 else:
@@ -1209,14 +1288,17 @@ def editar_terapeuta(terapeuta_id):
                         "foto": caminho,
                         "descricao": descricao or "Foto do ensaio",
                         "ordem": len(fotografias_atuais) + 1,
+                        "publica": True,
                     })
 
+            # Renumera as fotografias.
             for ordem, foto in enumerate(
                 fotografias_atuais,
                 start=1
             ):
                 foto["ordem"] = ordem
 
+            # Atualiza os dados da terapeuta.
             terapeuta.nome = nome
             terapeuta.signo = signo or None
             terapeuta.unidade_id = unidade_obj.id
@@ -1227,6 +1309,7 @@ def editar_terapeuta(terapeuta_id):
             terapeuta.tipos_atendimento = tipos_atendimento
             terapeuta.ativo = ativo
 
+            # Atualiza ou cria o ensaio.
             if fotografias_atuais:
 
                 if ensaio is None:
@@ -1245,6 +1328,14 @@ def editar_terapeuta(terapeuta_id):
                     ensaio.nome = f"Ensaio {nome}"[:150]
                     ensaio.fotografias = fotografias_atuais
 
+                    flag_modified(ensaio, "fotografias")
+
+                    for foto in ensaio.fotografias:
+                        print(
+                            "ORDEM:", foto.get("ordem"),
+                            "| PUBLICA:", foto.get("publica")
+                        )
+
             elif ensaio is not None:
 
                 ensaio.fotografias = []
@@ -1258,8 +1349,40 @@ def editar_terapeuta(terapeuta_id):
                 terapeuta_id=terapeuta_id,
                 terapeuta_nome=nome,
             )
+            print("========== DEBUG JSON ANTES DO COMMIT ==========")
 
+            print("OBJETO ENSAIO:", ensaio.id if ensaio else None)
+
+            if ensaio:
+                print("ALTERADO NA SESSÃO:",
+                    db.session.is_modified(ensaio, include_collections=True))
+
+                print("TOTAL DE FOTOS:", len(ensaio.fotografias or []))
+
+                for foto in ensaio.fotografias or []:
+                    print(
+                        "ORDEM:", foto.get("ordem"),
+                        "| FOTO:", foto.get("foto"),
+                        "| PUBLICA:", repr(foto.get("publica")),
+                        "| TIPO:", type(foto.get("publica")).__name__
+                    )
+
+            print("===============================================")
+                    
             db.session.commit()
+
+           
+
+            print("ID:", ensaio.id if ensaio else None)
+            print("TERAPEUTA:", ensaio.terapeuta_id if ensaio else None)
+
+            if ensaio:
+                for foto in ensaio.fotografias:
+                    print(
+                        "ORDEM:", foto.get("ordem"),
+                        "| FOTO:", foto.get("foto"),
+                        "| PUBLICA:", foto.get("publica")
+        )
 
         except Exception:
 
@@ -1270,7 +1393,10 @@ def editar_terapeuta(terapeuta_id):
 
             raise
 
-        # Identifica todas as fotografias que continuam sendo utilizadas.
+        # -----------------------------------------
+        # LIMPEZA SEGURA DE FOTOGRAFIAS REMOVIDAS
+        # -----------------------------------------
+
         pasta_static = (
             Path(__file__).resolve().parents[1] / "static"
         ).resolve()
@@ -1289,20 +1415,21 @@ def editar_terapeuta(terapeuta_id):
             try:
                 arquivo.relative_to(pasta_permitida)
                 fotos_em_uso.add(arquivo)
+
             except ValueError:
                 pass
 
-        # Fotos de perfil e apresentação dos cadastros ativos.
+        # Fotos dos cadastros ativos.
         for registro in Terapeuta.query.all():
             registrar_foto_em_uso(registro.foto_perfil)
             registrar_foto_em_uso(registro.foto_apresentacao)
 
-        # Fotos de perfil e apresentação dos cadastros arquivados.
+        # Fotos dos cadastros arquivados.
         for registro in TerapeutaArquivada.query.all():
             registrar_foto_em_uso(registro.foto_perfil)
             registrar_foto_em_uso(registro.foto_apresentacao)
 
-        # Fotografias de todos os ensaios que continuam cadastrados.
+        # Fotos de todos os ensaios.
         for registro_ensaio in Ensaio.query.all():
 
             for foto in registro_ensaio.fotografias or []:
@@ -1310,7 +1437,7 @@ def editar_terapeuta(terapeuta_id):
                 if isinstance(foto, dict):
                     registrar_foto_em_uso(foto.get("foto"))
 
-        # Exclui somente arquivos que não são mais utilizados.
+        # Exclui apenas os arquivos que não estão mais em uso.
         arquivos_removidos = 0
 
         for foto in fotos_removidas:
@@ -1361,6 +1488,7 @@ def editar_terapeuta(terapeuta_id):
         fotografias=fotografias,
         administrador=administrador,
     )
+
 
 # ==================================================
 # ATIVAR / DESATIVAR TERAPEUTA
@@ -1885,6 +2013,19 @@ def agenda():
         .all()
     )
 
+    consulta_clientes = Cliente.query.filter_by(ativo=True)
+
+    if administrador.perfil == "responsavel_unidade":
+        consulta_clientes = consulta_clientes.filter_by(
+            unidade_id=administrador.unidade_id
+        )
+
+    clientes = (
+        consulta_clientes
+        .order_by(Cliente.nome.asc())
+        .all()
+    )
+
     agendamentos = (
         consulta_agendamentos
         .order_by(
@@ -1898,6 +2039,7 @@ def agenda():
         "admin/agenda.html",
         terapeutas=terapeutas,
         agendamentos=agendamentos,
+        clientes=clientes,
     )
 
 # ==================================================
@@ -2258,6 +2400,7 @@ def arquivar_cliente(cliente_id):
 # ==================================================
 # CADASTRAR AGENDAMENTO
 # ==================================================
+
 @admin_bp.route("/agenda/novo", methods=["POST"])
 @login_obrigatorio
 def novo_agendamento():
@@ -2266,9 +2409,9 @@ def novo_agendamento():
 
     try:
         terapeuta_id = request.form.get("terapeuta_id", "").strip()
-        cliente_nome = request.form.get("cliente_nome", "").strip()
-        cliente_telefone = request.form.get("cliente_telefone", "").strip()
+        cliente_id = request.form.get("cliente_id", "").strip()
         tipo_atendimento = request.form.get("tipo_atendimento", "").strip()
+
         data = datetime.strptime(
             request.form.get("data", ""),
             "%Y-%m-%d"
@@ -2287,11 +2430,7 @@ def novo_agendamento():
         status = request.form.get("status", "agendado").strip()
         observacoes = request.form.get("observacoes", "").strip()
 
-        if not all([
-            terapeuta_id,
-            cliente_nome,
-            tipo_atendimento
-        ]):
+        if not all([terapeuta_id, cliente_id, tipo_atendimento]):
             raise ValueError("Preencha todos os campos obrigatórios.")
 
         if hora_fim <= hora_inicio:
@@ -2304,6 +2443,19 @@ def novo_agendamento():
 
         verificar_acesso_terapeuta(terapeuta)
 
+        cliente = db.session.get(Cliente, cliente_id)
+
+        if cliente is None or not cliente.ativo:
+            raise ValueError("Selecione uma cliente cadastrada e ativa.")
+
+        administrador = buscar_administrador_logado()
+
+        if (
+            administrador.perfil == "responsavel_unidade"
+            and cliente.unidade_id != administrador.unidade_id
+        ):
+            abort(403)
+
         if status not in [
             "agendado",
             "confirmado",
@@ -2314,8 +2466,9 @@ def novo_agendamento():
 
         agendamento = Agendamento(
             terapeuta_id=terapeuta_id,
-            cliente_nome=cliente_nome,
-            cliente_telefone=cliente_telefone or None,
+            cliente_id=cliente.id,
+            cliente_nome=cliente.nome,
+            cliente_telefone=cliente.telefone,
             tipo_atendimento=tipo_atendimento,
             data=data,
             hora_inicio=hora_inicio,
@@ -2328,7 +2481,7 @@ def novo_agendamento():
 
         registrar_atividade(
             acao="cadastro",
-            descricao=f"Agendamento de {cliente_nome} com {terapeuta.nome} cadastrado.",
+            descricao=f"Agendamento de {cliente.nome} com {terapeuta.nome} cadastrado.",
             terapeuta_id=terapeuta.id,
             terapeuta_nome=terapeuta.nome,
         )
@@ -2436,6 +2589,7 @@ def eventos_agenda():
 # EDITAR AGENDAMENTO
 # ==================================================
 
+
 @admin_bp.route("/agenda/<string:agendamento_id>/editar", methods=["POST"])
 @login_obrigatorio
 def editar_agendamento(agendamento_id):
@@ -2449,7 +2603,6 @@ def editar_agendamento(agendamento_id):
             flash("Agendamento não encontrado.", "danger")
             return redirect(url_for("admin.agenda"))
 
-        # Verifica se o agendamento original pertence à unidade autorizada
         terapeuta_original = db.session.get(
             Terapeuta,
             agendamento.terapeuta_id
@@ -2461,21 +2614,32 @@ def editar_agendamento(agendamento_id):
         verificar_acesso_terapeuta(terapeuta_original)
 
         terapeuta_id = request.form.get("terapeuta_id", "").strip()
-        cliente_nome = request.form.get("cliente_nome", "").strip()
-        cliente_telefone = request.form.get("cliente_telefone", "").strip()
+        cliente_id = request.form.get("cliente_id", "").strip()
         tipo_atendimento = request.form.get("tipo_atendimento", "").strip()
         observacoes = request.form.get("observacoes", "").strip()
+
+        if not all([terapeuta_id, cliente_id, tipo_atendimento]):
+            raise ValueError("Preencha todos os campos obrigatórios.")
 
         terapeuta = db.session.get(Terapeuta, terapeuta_id)
 
         if terapeuta is None or not terapeuta.ativo:
             raise ValueError("Selecione uma terapeuta ativa.")
 
-        # Verifica se a nova terapeuta também pertence à unidade autorizada
         verificar_acesso_terapeuta(terapeuta)
 
-        if not cliente_nome or not tipo_atendimento:
-            raise ValueError("Preencha os campos obrigatórios.")
+        cliente = db.session.get(Cliente, cliente_id)
+
+        if cliente is None or not cliente.ativo:
+            raise ValueError("Selecione uma cliente cadastrada e ativa.")
+
+        administrador = buscar_administrador_logado()
+
+        if (
+            administrador.perfil == "responsavel_unidade"
+            and cliente.unidade_id != administrador.unidade_id
+        ):
+            raise ValueError("Você não tem autorização para selecionar esta cliente.")
 
         data = datetime.strptime(
             request.form.get("data", ""),
@@ -2497,12 +2661,18 @@ def editar_agendamento(agendamento_id):
 
         status = request.form.get("status", "agendado").strip()
 
-        if status not in ["agendado", "confirmado", "realizado", "cancelado"]:
+        if status not in [
+            "agendado",
+            "confirmado",
+            "realizado",
+            "cancelado"
+        ]:
             raise ValueError("Status inválido.")
 
         agendamento.terapeuta_id = terapeuta_id
-        agendamento.cliente_nome = cliente_nome
-        agendamento.cliente_telefone = cliente_telefone or None
+        agendamento.cliente_id = cliente.id
+        agendamento.cliente_nome = cliente.nome
+        agendamento.cliente_telefone = cliente.telefone
         agendamento.tipo_atendimento = tipo_atendimento
         agendamento.data = data
         agendamento.hora_inicio = hora_inicio
@@ -2512,7 +2682,7 @@ def editar_agendamento(agendamento_id):
 
         registrar_atividade(
             acao="edicao",
-            descricao=f"Agendamento de {cliente_nome} com {terapeuta.nome} atualizado.",
+            descricao=f"Agendamento de {cliente.nome} com {terapeuta.nome} atualizado.",
             terapeuta_id=terapeuta.id,
             terapeuta_nome=terapeuta.nome,
         )

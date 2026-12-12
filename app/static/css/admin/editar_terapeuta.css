@@ -1,0 +1,253 @@
+
+/* =========================================
+   PRIVACIDADE DAS FOTOGRAFIAS
+========================================= */
+
+.photo-privacy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+    margin: 12px 0;
+    box-sizing: border-box;
+}
+
+.photo-privacy label {
+    display: block;
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.photo-privacy select {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    min-height: 40px;
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #333;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.photo-privacy select:focus {
+    outline: none;
+    border-color: #888;
+}
+
+/* =========================================
+   CARTÕES DAS FOTOGRAFIAS
+========================================= */
+
+.current-photo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 18px;
+    padding: 12px;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    background-color: #fff;
+    box-sizing: border-box;
+}
+
+.current-photo p {
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   IMAGENS ATUAIS
+========================================= */
+
+.edit-current-photo {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: 220px;
+    margin: 0 0 10px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   FOTOS DO ENSAIO
+========================================= */
+
+.current-photo .photo-privacy {
+    margin-top: 10px;
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 768px) {
+    .current-photo {
+        padding: 10px;
+    }
+
+    .edit-current-photo {
+        max-width: 100%;
+        height: 220px;
+    }
+
+    .photo-privacy select {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .edit-current-photo {
+        height: 190px;
+    }
+}
+
+/* =========================================
+   ANAVRIN - EDITAR TERAPEUTA
+========================================= */
+
+.therapist-form {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.therapist-form .form-section {
+    margin-bottom: 28px;
+}
+
+.therapist-form .form-section h3 {
+    margin-bottom: 18px;
+}
+
+.therapist-form .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.therapist-form .form-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.therapist-form .form-field input,
+.therapist-form .form-field select {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.therapist-form .form-description {
+    margin-bottom: 16px;
+}
+
+/* FOTOGRAFIAS */
+
+.therapist-form .current-photo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    min-width: 0;
+    margin: 12px 0 18px;
+    padding: 12px;
+    border: 1px solid var(--anavrin-border);
+    border-radius: 8px;
+    background: var(--anavrin-white);
+    box-sizing: border-box;
+}
+
+.therapist-form .edit-current-photo {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: 220px;
+    margin-bottom: 10px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 6px;
+}
+
+.therapist-form .photo-privacy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+    margin: 12px 0;
+}
+
+.therapist-form .photo-privacy label {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.therapist-form .photo-privacy select {
+    width: 100%;
+    max-width: 240px;
+    padding: 9px 12px;
+    border: 1px solid var(--anavrin-border);
+    border-radius: 6px;
+    background: white;
+    box-sizing: border-box;
+}
+
+.therapist-form .current-photo .form-checkbox {
+    margin-top: 8px;
+}
+
+/* CHECKBOXES */
+
+.therapist-form .form-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.therapist-form .form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* AÇÕES */
+
+.therapist-form .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .therapist-form .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .therapist-form .edit-current-photo {
+        max-width: 100%;
+    }
+
+    .therapist-form .photo-privacy select {
+        max-width: 100%;
+    }
+
+    .therapist-form .form-actions {
+        flex-wrap: wrap;
+    }
+}

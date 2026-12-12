@@ -1,28 +1,45 @@
 
-/* =========================================
-   ANAVRIN — LUXURY EDITORIAL
-   SEÇÃO DE SERVIÇOS
-========================================= */
+/* ==========================================================
+   ANAVRIN — SEÇÃO DE SERVIÇOS
+   Luxury Editorial Design | Responsive Layout
+========================================================== */
+
+/* ==========================================================
+   01. CONFIGURAÇÕES GERAIS
+========================================================== */
+
+.services-section,
+.services-section *,
+.services-section *::before,
+.services-section *::after {
+    box-sizing: border-box;
+}
 
 .services-section {
     width: 100%;
     padding: 105px 6% 115px;
-    box-sizing: border-box;
+
     background: var(--massage-bg, #f8f6f1);
 }
 
-/* CABEÇALHO */
+/* ==========================================================
+   02. CABEÇALHO
+========================================================== */
 
 .services-header {
     width: 100%;
     max-width: 760px;
     margin: 0 auto 58px;
+
     text-align: center;
 }
+
+/* Etiqueta */
 
 .services-label {
     display: inline-block;
     margin-bottom: 18px;
+
     color: var(--massage-gold, #b49a68);
     font-size: 10px;
     font-weight: 600;
@@ -30,14 +47,19 @@
     text-transform: uppercase;
 }
 
+/* Título */
+
 .services-header h2 {
     margin: 0;
+
     color: var(--massage-ink, #292820);
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(36px, 4vw, 50px);
     font-weight: 400;
     line-height: 1.2;
     letter-spacing: -.7px;
+
+    overflow-wrap: break-word;
 }
 
 .services-header h2 span {
@@ -45,75 +67,100 @@
     font-style: italic;
 }
 
+/* Descrição */
+
 .services-header p {
     max-width: 590px;
     margin: 22px auto 0;
+
     color: var(--massage-text, #625e54);
     font-size: 14px;
     line-height: 1.9;
 }
 
-/* GRADE */
+/* ==========================================================
+   03. GRADE DE SERVIÇOS
+========================================================== */
 
 .services-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
+
     width: 100%;
     max-width: 1450px;
     margin: 0 auto;
 }
 
-/* CARD */
+/* ==========================================================
+   04. CARTÃO
+========================================================== */
 
 .service-card {
     position: relative;
+    isolation: isolate;
+
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+
+    width: 100%;
     min-width: 0;
     min-height: 420px;
+
     aspect-ratio: 3 / 4;
     padding: 25px 23px;
-    box-sizing: border-box;
+
     overflow: hidden;
-    isolation: isolate;
+
     background: var(--anavrin-green-dark, #26382d);
     border: 1px solid rgba(180, 154, 104, .28);
     border-radius: 2px;
+
     transition:
         transform .45s ease,
         box-shadow .45s ease,
         border-color .45s ease;
 }
 
-/* IMAGEM */
+/* ==========================================================
+   05. IMAGEM
+========================================================== */
 
 .service-image {
     position: absolute;
     inset: 0;
     z-index: -2;
+
     width: 100%;
     height: 100%;
+
     overflow: hidden;
 }
 
 .service-image img {
     display: block;
+
     width: 100%;
     height: 100%;
+
     object-fit: cover;
     object-position: center;
+
     transition: transform .9s cubic-bezier(.2, .65, .3, 1);
 }
 
-/* DEGRADÊ SUAVE */
+/* ==========================================================
+   06. SOBREPOSIÇÃO DEGRADÊ
+========================================================== */
 
 .service-card::before {
     content: "";
+
     position: absolute;
     inset: 0;
     z-index: -1;
+
     background: linear-gradient(
         to top,
         rgba(27, 38, 30, .96) 0%,
@@ -122,74 +169,96 @@
         rgba(27, 38, 30, .08) 76%,
         rgba(27, 38, 30, .02) 100%
     );
+
     pointer-events: none;
 }
 
-/* NUMERAÇÃO */
+/* ==========================================================
+   07. NUMERAÇÃO
+========================================================== */
 
 .service-number {
     position: relative;
     z-index: 1;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 34px;
     height: 34px;
+
     color: var(--massage-gold-light, #d9c294);
     background: rgba(38, 56, 45, .72);
     border: 1px solid rgba(217, 194, 148, .48);
+
     font-family: Georgia, "Times New Roman", serif;
     font-size: 13px;
     font-weight: 400;
 }
 
-/* CONTEÚDO */
+/* ==========================================================
+   08. CONTEÚDO
+========================================================== */
 
 .service-content {
     position: relative;
     z-index: 1;
+
+    min-width: 0;
     margin-top: auto;
 }
 
-/* CATEGORIA */
+/* Categoria */
 
 .service-category {
     display: block;
     margin-bottom: 13px;
+
     color: var(--massage-gold-light, #d9c294);
     font-size: 9px;
     font-weight: 600;
     letter-spacing: 2px;
     line-height: 1.7;
     text-transform: uppercase;
+
+    overflow-wrap: anywhere;
 }
 
-/* TÍTULO */
+/* Título */
 
 .service-content h3 {
     margin: 0 0 14px;
+
     color: var(--anavrin-white, #fff);
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(19px, 1.7vw, 23px);
     font-weight: 400;
     line-height: 1.3;
+
     overflow-wrap: anywhere;
 }
 
-/* DESCRIÇÃO */
+/* Descrição */
 
 .service-content p {
     margin: 0;
+
     color: rgba(255, 255, 255, .82);
     font-size: 12px;
     font-weight: 400;
     line-height: 1.8;
+
+    overflow-wrap: break-word;
 }
 
-/* INTERAÇÃO */
+/* ==========================================================
+   09. INTERAÇÕES
+========================================================== */
 
 .service-card:hover {
     transform: translateY(-5px);
+
     border-color: var(--massage-gold, #b49a68);
     box-shadow: 0 18px 40px rgba(38, 33, 24, .16);
 }
@@ -198,50 +267,65 @@
     transform: scale(1.045);
 }
 
-/* BOTÃO GERAL */
+/* ==========================================================
+   10. RODAPÉ E BOTÃO GERAL
+========================================================== */
 
 .services-footer {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+
     width: 100%;
     margin: 50px auto 0;
 }
+
+/* Botão */
 
 .services-main-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 16px;
+
     min-height: 53px;
+    max-width: 100%;
     padding: 0 32px;
-    box-sizing: border-box;
+
     color: var(--anavrin-white, #fff);
     background: var(--anavrin-green, #35483b);
     border: 1px solid var(--anavrin-green, #35483b);
     border-radius: 1px;
+
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 1.5px;
     text-decoration: none;
     text-transform: uppercase;
+
     transition:
         background .35s ease,
         border-color .35s ease,
         transform .35s ease;
 }
 
+/* Seta */
+
 .services-main-button span {
     color: var(--massage-gold-light, #d9c294);
     font-size: 17px;
     font-weight: 400;
+
     transition: transform .35s ease;
 }
+
+/* Hover */
 
 .services-main-button:hover {
     color: var(--anavrin-white, #fff);
     background: var(--anavrin-green-dark, #26382d);
     border-color: var(--anavrin-green-dark, #26382d);
+
     transform: translateY(-2px);
 }
 
@@ -249,14 +333,19 @@
     transform: translate(3px, -3px);
 }
 
+/* Foco acessível */
+
 .services-main-button:focus-visible {
     outline: 2px solid var(--massage-gold, #b49a68);
     outline-offset: 5px;
 }
 
-/* NOTEBOOKS E TABLETS */
+/* ==========================================================
+   11. NOTEBOOKS E TABLETS
+========================================================== */
 
 @media (max-width: 1100px) {
+
     .services-section {
         padding: 90px 5%;
     }
@@ -275,9 +364,12 @@
     }
 }
 
-/* CELULARES */
+/* ==========================================================
+   12. CELULARES
+========================================================== */
 
 @media (max-width: 650px) {
+
     .services-section {
         padding: 75px 5%;
     }
@@ -296,8 +388,9 @@
     }
 
     .services-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 17px;
+
         max-width: 420px;
     }
 
@@ -322,17 +415,22 @@
     .services-main-button {
         width: 100%;
         max-width: 340px;
+
         min-height: 52px;
         padding: 0 15px;
         gap: 12px;
+
         font-size: 9px;
         letter-spacing: 1.2px;
     }
 }
 
-/* CELULARES PEQUENOS */
+/* ==========================================================
+   13. CELULARES PEQUENOS
+========================================================== */
 
 @media (max-width: 380px) {
+
     .services-section {
         padding: 60px 16px;
     }
@@ -352,9 +450,12 @@
     }
 }
 
-/* DISPOSITIVOS SEM HOVER */
+/* ==========================================================
+   14. DISPOSITIVOS SEM HOVER
+========================================================== */
 
 @media (hover: none) {
+
     .service-card:hover {
         transform: none;
         box-shadow: none;
@@ -367,15 +468,32 @@
     .services-main-button:hover {
         transform: none;
     }
+
+    .services-main-button:hover span {
+        transform: none;
+    }
 }
 
-/* ACESSIBILIDADE */
+/* ==========================================================
+   15. ACESSIBILIDADE — MOVIMENTO REDUZIDO
+========================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
     .service-card,
     .service-image img,
     .services-main-button,
     .services-main-button span {
         transition: none;
     }
+
+    .service-card:hover,
+    .service-card:hover .service-image img,
+    .services-main-button:hover {
+        transform: none;
+    }
 }
+
+/* ==========================================================
+   FIM — SEÇÃO DE SERVIÇOS
+========================================================== */

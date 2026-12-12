@@ -16,11 +16,23 @@
 
                 <div class="team-card-image">
 
-                    <img
-                        src="{{ url_for('static', filename=terapeuta.foto_perfil or terapeuta.foto_apresentacao) }}"
-                        alt="Foto de {{ terapeuta.nome }}"
-                        loading="lazy"
-                    >
+                    {% set foto_publica = (
+                        terapeuta.foto_perfil
+                        if terapeuta.foto_perfil_publica and terapeuta.foto_perfil
+                        else (
+                            terapeuta.foto_apresentacao
+                            if terapeuta.foto_apresentacao_publica and terapeuta.foto_apresentacao
+                            else none
+                        )
+                    ) %}
+
+                    {% if foto_publica %}
+                        <img
+                            src="{{ url_for('static', filename=foto_publica) }}"
+                            alt="Foto de {{ terapeuta.nome }}"
+                            loading="lazy"
+                        >
+                    {% endif %}
 
                     <span class="team-card-number">
                         {{ "%02d"|format(loop.index) }}
@@ -39,15 +51,16 @@
                     </span>
 
                     <h3>{{ terapeuta.nome }}</h3>
-                  {% if terapeuta.presenca == "dentro" %}
-                    <span class="team-presence team-presence-inside">
-                        Presente na casa
-                    </span>
-                {% else %}
-                    <span class="team-presence team-presence-outside">
-                        Fora da casa
-                    </span>
-                {% endif %}
+
+                    {% if terapeuta.presenca == "dentro" %}
+                        <span class="team-presence team-presence-inside">
+                            Presente na casa
+                        </span>
+                    {% else %}
+                        <span class="team-presence team-presence-outside">
+                            Fora da casa
+                        </span>
+                    {% endif %}
 
                     {% if terapeuta.status_equipe == "NOVA" %}
                         <span class="team-status">Nova integrante</span>

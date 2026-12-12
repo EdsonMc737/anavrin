@@ -32,22 +32,39 @@ class AcessoTerapeuta(db.Model):
 
 
 
+
 class Terapeuta(db.Model):
     __tablename__ = "terapeutas"
 
     id = db.Column(db.String(50), primary_key=True)
     status_equipe = db.Column(db.String(100), nullable=True)
+
     foto_apresentacao = db.Column(db.String(255), nullable=True)
+    foto_apresentacao_publica = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=True,
+        server_default=db.true()
+    )
+
     foto_perfil = db.Column(db.String(255), nullable=True)
+    foto_perfil_publica = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=True,
+        server_default=db.true()
+    )
+
     nome = db.Column(db.String(150), nullable=False)
     signo = db.Column(db.String(50), nullable=True)
     unidade = db.Column(db.String(100), nullable=True)
-    
+
     unidade_id = db.Column(
-            db.String(50),
-            db.ForeignKey("unidades.id"),
-            nullable=False
-        )
+        db.String(50),
+        db.ForeignKey("unidades.id"),
+        nullable=False
+    )
+
     idade = db.Column(db.Integer, nullable=True)
     experiencia = db.Column(db.String(100), nullable=True)
     tipos_atendimento = db.Column(db.JSON, nullable=False)
@@ -55,6 +72,7 @@ class Terapeuta(db.Model):
 
     def get(self, chave, padrao=None):
         return getattr(self, chave, padrao)
+
 
 class HistoricoPresencaTerapeuta(db.Model):
     __tablename__ = "historico_presenca_terapeutas"
@@ -134,16 +152,24 @@ class TerapeutaArquivada(db.Model):
         return getattr(self, chave, padrao)
 
 
+
 class Ensaio(db.Model):
     __tablename__ = "ensaios"
 
-    chave = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    chave = db.Column(
+        db.Integer,
+        primary_key=True,
+        autoincrement=True
+    )
+
     id = db.Column(db.String(50), nullable=False)
+
     terapeuta_id = db.Column(
         db.String(50),
         db.ForeignKey("terapeutas.id"),
         nullable=False
     )
+
     nome = db.Column(db.String(150), nullable=False)
     fotografias = db.Column(db.JSON, nullable=False)
 

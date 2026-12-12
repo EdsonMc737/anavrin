@@ -1,124 +1,164 @@
 
-/* =========================================
-   BANNER TERAPEUTAS — ANAVRIN
-   Editorial Premium com imagem de fundo
-========================================= */
+/* ==================================================
+   ANAVRIN — BANNER DE TERAPEUTAS
+   Editorial Premium
+   Imagem de fundo e composição responsiva
+================================================== */
+
+/* ==================================================
+   01. ESTRUTURA PRINCIPAL
+================================================== */
 
 .therapists-hero {
     position: relative;
-    width: 100%;
-    min-height: 480px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    overflow: hidden;
+    width: 100%;
+    min-height: clamp(400px, 42vw, 520px);
 
-    background: #EAE4D8;
+    overflow: hidden;
     isolation: isolate;
+
+    background: var(--anavrin-sand, #eae4d8);
+
+    box-sizing: border-box;
 }
 
-/* =========================================
-   IMAGEM DE FUNDO
-========================================= */
+/* ==================================================
+   02. IMAGEM DE FUNDO
+================================================== */
 
 .therapists-hero-background {
     position: absolute;
     inset: 0;
+
     z-index: -2;
 
-    background-image: url("/static/img/banner/MassagemRelaxante.png");
+    background-image:
+        url("/static/img/banner/MassagemRelaxante.jpg");
+
     background-size: cover;
     background-position: center 45%;
     background-repeat: no-repeat;
 
     transform: scale(1.02);
+
+    transition: transform 1.2s ease;
 }
 
-/* =========================================
-   SOBREPOSIÇÃO DA IMAGEM
-========================================= */
+/* ==================================================
+   03. SOBREPOSIÇÃO DA IMAGEM
+================================================== */
 
 .therapists-hero-overlay {
     position: absolute;
     inset: 0;
+
     z-index: -1;
 
-    background: linear-gradient(
-        90deg,
-        rgba(35, 43, 32, 0.78) 0%,
-        rgba(35, 43, 32, 0.58) 50%,
-        rgba(35, 43, 32, 0.38) 100%
-    );
+    background:
+        linear-gradient(
+            90deg,
+            rgba(35, 43, 32, .76) 0%,
+            rgba(35, 43, 32, .58) 50%,
+            rgba(35, 43, 32, .42) 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(25, 35, 27, .12) 0%,
+            rgba(25, 35, 27, .18) 55%,
+            rgba(25, 35, 27, .48) 100%
+        );
 }
 
-/* =========================================
-   CONTEÚDO
-========================================= */
+/* ==================================================
+   04. CONTEÚDO CENTRAL
+================================================== */
 
 .therapists-hero-content {
     position: relative;
     z-index: 2;
 
-    width: 100%;
-    max-width: 950px;
-
-    padding: 145px 25px 85px;
-
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 1050px;
+
+    margin: 0 auto;
+
+    padding: clamp(110px, 11vw, 145px) 30px 85px;
+
+    box-sizing: border-box;
 
     text-align: center;
 }
 
-/* =========================================
-   IDENTIFICAÇÃO
-========================================= */
+/* ==================================================
+   05. IDENTIFICAÇÃO SUPERIOR
+================================================== */
 
 .therapists-hero-eyebrow {
-    margin-bottom: 24px;
+    margin: 0 0 26px;
 
-    color: #D6C49D;
+    color: var(--massage-gold-light, #d6c49d);
 
     font-family: Arial, sans-serif;
+
     font-size: 10px;
     font-weight: 500;
+
     letter-spacing: 6px;
+    line-height: 1.8;
+
     text-transform: uppercase;
 }
 
-/* =========================================
-   TÍTULO
-========================================= */
+/* ==================================================
+   06. TÍTULO PRINCIPAL
+================================================== */
 
 .therapists-hero h1 {
+    max-width: 100%;
+
     margin: 0;
 
-    color: #FFFFFF;
+    color: var(--anavrin-white, #fff);
 
     font-family: "Cormorant Garamond", Georgia, serif;
+
     font-size: clamp(55px, 8vw, 100px);
     font-weight: 400;
-    line-height: 0.95;
+
+    line-height: .98;
     letter-spacing: -2px;
+
+    overflow-wrap: break-word;
+
+    text-shadow: 0 3px 20px rgba(0, 0, 0, .15);
 }
+
+/* Destaque editorial */
 
 .therapists-hero h1 em {
     display: block;
 
     margin-top: 5px;
 
-    color: #D6C49D;
+    color: var(--massage-gold-light, #d6c49d);
 
     font-weight: 400;
     font-style: italic;
 }
 
-/* =========================================
-   DETALHE DECORATIVO
-========================================= */
+/* ==================================================
+   07. DETALHE DECORATIVO
+================================================== */
 
 .therapists-hero-divider {
     display: flex;
@@ -126,8 +166,11 @@
     justify-content: center;
 
     gap: 12px;
+
     margin: 30px 0 22px;
 }
+
+/* Linhas laterais */
 
 .therapists-hero-divider span {
     display: block;
@@ -135,8 +178,10 @@
     width: 45px;
     height: 1px;
 
-    background: #D6C49D;
+    background: var(--massage-gold-light, #d6c49d);
 }
+
+/* Losango central */
 
 .therapists-hero-divider i {
     display: block;
@@ -144,74 +189,111 @@
     width: 7px;
     height: 7px;
 
-    border: 1px solid #D6C49D;
+    border: 1px solid var(--massage-gold-light, #d6c49d);
+
     transform: rotate(45deg);
 }
 
-/* =========================================
-   DESCRIÇÃO
-========================================= */
+/* ==================================================
+   08. DESCRIÇÃO
+================================================== */
 
 .therapists-hero-content p {
-    max-width: 570px;
+    max-width: 590px;
+
     margin: 0;
 
-    color: rgba(255, 255, 255, 0.92);
+    color: rgba(255, 255, 255, .93);
 
     font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(19px, 2vw, 23px);
+
+    font-size: clamp(19px, 2vw, 24px);
     font-weight: 400;
-    line-height: 1.5;
+
+    line-height: 1.55;
 }
 
-/* =========================================
-   ASSINATURA
-========================================= */
+/* ==================================================
+   09. ASSINATURA ANAVRIN
+================================================== */
 
 .therapists-hero-brand {
     margin-top: 35px;
 
-    color: #D6C49D;
+    color: var(--massage-gold-light, #d6c49d);
 
     font-family: Arial, sans-serif;
+
     font-size: 9px;
     font-weight: 400;
+
     letter-spacing: 7px;
+    line-height: 1.8;
+
+    text-transform: uppercase;
 }
 
-/* =========================================
-   ELEMENTO DECORATIVO
-========================================= */
+/* ==================================================
+   10. ELEMENTO DECORATIVO CIRCULAR
+================================================== */
 
 .therapists-hero-decoration {
     position: absolute;
 
-    width: 380px;
-    height: 380px;
-
     right: -190px;
     bottom: -240px;
 
-    border: 1px solid rgba(214, 196, 157, 0.35);
+    z-index: 2;
+
+    width: 380px;
+    height: 380px;
+
+    border: 1px solid rgba(214, 196, 157, .35);
     border-radius: 50%;
 
     pointer-events: none;
-    z-index: 2;
 }
 
-.therapists-hero-decoration::before {
-    content: "";
+/* Círculo interno */
 
+.therapists-hero-decoration::before {
     position: absolute;
     inset: 25px;
 
-    border: 1px solid rgba(214, 196, 157, 0.25);
+    content: "";
+
+    border: 1px solid rgba(214, 196, 157, .25);
     border-radius: 50%;
 }
 
-/* =========================================
-   TABLETS
-========================================= */
+/* ==================================================
+   11. NOTEBOOKS
+================================================== */
+
+@media (max-width: 1100px) {
+
+    .therapists-hero {
+        min-height: 470px;
+    }
+
+    .therapists-hero-content {
+        max-width: 900px;
+        padding-right: 35px;
+        padding-left: 35px;
+    }
+
+    .therapists-hero h1 {
+        font-size: clamp(55px, 8.5vw, 88px);
+    }
+
+    .therapists-hero-content p {
+        max-width: 540px;
+    }
+}
+
+/* ==================================================
+   12. TABLETS
+================================================== */
 
 @media (max-width: 768px) {
 
@@ -224,26 +306,58 @@
     }
 
     .therapists-hero-overlay {
-        background: rgba(35, 43, 32, 0.62);
+        background:
+            linear-gradient(
+                180deg,
+                rgba(35, 43, 32, .52) 0%,
+                rgba(35, 43, 32, .65) 55%,
+                rgba(35, 43, 32, .76) 100%
+            );
     }
 
     .therapists-hero-content {
-        padding: 125px 30px 70px;
+        padding: 115px 30px 70px;
+    }
+
+    .therapists-hero-eyebrow {
+        margin-bottom: 22px;
+
+        font-size: 9px;
+        letter-spacing: 5px;
     }
 
     .therapists-hero h1 {
-        font-size: clamp(52px, 10vw, 76px);
+        font-size: clamp(48px, 9vw, 76px);
+
+        letter-spacing: -1.5px;
+    }
+
+    .therapists-hero-divider {
+        margin: 26px 0 20px;
     }
 
     .therapists-hero-content p {
         max-width: 500px;
         font-size: 20px;
     }
+
+    .therapists-hero-brand {
+        margin-top: 30px;
+        letter-spacing: 6px;
+    }
+
+    .therapists-hero-decoration {
+        right: -230px;
+        bottom: -260px;
+
+        width: 340px;
+        height: 340px;
+    }
 }
 
-/* =========================================
-   CELULARES
-========================================= */
+/* ==================================================
+   13. CELULARES
+================================================== */
 
 @media (max-width: 480px) {
 
@@ -256,35 +370,200 @@
     }
 
     .therapists-hero-overlay {
-        background: rgba(35, 43, 32, 0.68);
+        background:
+            linear-gradient(
+                180deg,
+                rgba(35, 43, 32, .62) 0%,
+                rgba(35, 43, 32, .68) 50%,
+                rgba(35, 43, 32, .82) 100%
+            );
     }
 
     .therapists-hero-content {
-        padding: 115px 24px 65px;
+        padding: 105px 22px 65px;
     }
 
     .therapists-hero-eyebrow {
-        font-size: 9px;
-        letter-spacing: 4px;
         margin-bottom: 22px;
+
+        font-size: 8px;
+        letter-spacing: 3.5px;
     }
 
     .therapists-hero h1 {
-        font-size: 55px;
-        line-height: 0.98;
+        font-size: clamp(43px, 11vw, 56px);
+
+        line-height: 1.02;
+        letter-spacing: -1px;
+    }
+
+    .therapists-hero h1 em {
+        margin-top: 7px;
     }
 
     .therapists-hero-divider {
+        gap: 10px;
         margin: 25px 0 18px;
     }
 
+    .therapists-hero-divider span {
+        width: 35px;
+    }
+
+    .therapists-hero-divider i {
+        width: 6px;
+        height: 6px;
+    }
+
     .therapists-hero-content p {
+        max-width: 340px;
+
         font-size: 18px;
-        line-height: 1.45;
+        line-height: 1.5;
     }
 
     .therapists-hero-brand {
-        margin-top: 28px;
+        margin-top: 27px;
+
         font-size: 8px;
+        letter-spacing: 5px;
+    }
+
+    .therapists-hero-decoration {
+        right: -245px;
+        bottom: -270px;
+
+        width: 300px;
+        height: 300px;
+    }
+
+    .therapists-hero-decoration::before {
+        inset: 20px;
+    }
+}
+
+/* ==================================================
+   14. CELULARES PEQUENOS
+================================================== */
+
+@media (max-width: 360px) {
+
+    .therapists-hero {
+        min-height: 380px;
+    }
+
+    .therapists-hero-content {
+        padding: 95px 17px 60px;
+    }
+
+    .therapists-hero-eyebrow {
+        font-size: 7px;
+        letter-spacing: 3px;
+    }
+
+    .therapists-hero h1 {
+        font-size: 42px;
+        letter-spacing: -.5px;
+    }
+
+    .therapists-hero-divider {
+        margin: 22px 0 16px;
+    }
+
+    .therapists-hero-content p {
+        font-size: 17px;
+    }
+
+    .therapists-hero-brand {
+        margin-top: 23px;
+        font-size: 7px;
+        letter-spacing: 4px;
+    }
+}
+
+/* ==================================================
+   15. TELAS MUITO PEQUENAS
+================================================== */
+
+@media (max-width: 320px) {
+
+    .therapists-hero {
+        min-height: 360px;
+    }
+
+    .therapists-hero-content {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .therapists-hero h1 {
+        font-size: 37px;
+    }
+
+    .therapists-hero-content p {
+        font-size: 16px;
+    }
+
+    .therapists-hero-divider span {
+        width: 28px;
+    }
+
+    .therapists-hero-brand {
+        letter-spacing: 3px;
+    }
+}
+
+/* ==================================================
+   16. TELAS COM POUCA ALTURA
+================================================== */
+
+@media (max-height: 550px) and (min-width: 769px) {
+
+    .therapists-hero {
+        min-height: 400px;
+    }
+
+    .therapists-hero-content {
+        padding-top: 75px;
+        padding-bottom: 55px;
+    }
+
+    .therapists-hero-eyebrow {
+        margin-bottom: 16px;
+    }
+
+    .therapists-hero h1 {
+        font-size: clamp(48px, 6vw, 72px);
+    }
+
+    .therapists-hero-divider {
+        margin: 18px 0 14px;
+    }
+
+    .therapists-hero-brand {
+        margin-top: 20px;
+    }
+}
+
+/* ==================================================
+   17. DISPOSITIVOS SEM HOVER
+================================================== */
+
+@media (hover: none) {
+
+    .therapists-hero-background {
+        transform: none;
+    }
+}
+
+/* ==================================================
+   18. MOVIMENTO REDUZIDO
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .therapists-hero-background {
+        transform: none;
+        transition: none;
     }
 }
