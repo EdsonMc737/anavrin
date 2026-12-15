@@ -815,7 +815,7 @@ def editar_terapeuta(terapeuta_id):
         # -----------------------------------------
 
         pasta_static = (
-            Path(__file__).resolve().parents[2] / "static"
+            Path(__file__).resolve().parents[1] / "static"
         ).resolve()
 
         pasta_permitida = pasta_base.resolve()
@@ -1117,7 +1117,7 @@ def excluir_terapeuta(terapeuta_id):
 
     # Pasta principal de arquivos estáticos.
     pasta_static = (
-        Path(__file__).resolve().parents[2] / "static"
+        Path(__file__).resolve().parents[1] / "static"
     ).resolve()
 
     # Reúne os caminhos das fotos do cadastro.

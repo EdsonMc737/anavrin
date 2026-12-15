@@ -520,7 +520,7 @@ def logout():
     validar_csrf()
     session.clear()
 
-    return redirect(url_for("admin.login"))
+    return redirect(url_for("publica.home_index"))
 
 
 # ==================================================
@@ -749,7 +749,7 @@ def adicionar_terapeuta():
         limite_foto = 8 * 1024 * 1024
 
         pasta_fotos = (
-            Path(__file__).resolve().parents[2]
+            Path(__file__).resolve().parents[1]
             / "static"
             / "img"
             / "terapeutas"
@@ -844,10 +844,14 @@ def adicionar_terapeuta():
                     })
 
                 else:
-                    destino = pasta_fotos / nome_arquivo
+                    pasta_terapeuta = pasta_fotos / terapeuta_id
+                    pasta_terapeuta.mkdir(parents=True, exist_ok=True)
+
+                    destino = pasta_terapeuta / nome_arquivo
 
                     caminho_relativo = (
-                        f"img/terapeutas/cadastradas/{nome_arquivo}"
+                        f"img/terapeutas/cadastradas/"
+                        f"{terapeuta_id}/{nome_arquivo}"
                     )
 
                     caminhos_fotos[identificador] = caminho_relativo
@@ -1151,7 +1155,7 @@ def editar_terapeuta(terapeuta_id):
                 ))
 
         pasta_base = (
-            Path(__file__).resolve().parents[2]
+           Path(__file__).resolve().parents[1]
             / "static"
             / "img"
             / "terapeutas"
@@ -1398,7 +1402,7 @@ def editar_terapeuta(terapeuta_id):
         # -----------------------------------------
 
         pasta_static = (
-            Path(__file__).resolve().parents[2] / "static"
+            Path(__file__).resolve().parents[1] / "static"
         ).resolve()
 
         pasta_permitida = pasta_base.resolve()
@@ -1701,7 +1705,7 @@ def excluir_terapeuta(terapeuta_id):
 
     # Pasta principal de arquivos estáticos.
     pasta_static = (
-        Path(__file__).resolve().parents[2] / "static"
+        Path(__file__).resolve().parents[1] / "static"
     ).resolve()
 
     # Reúne os caminhos das fotos do cadastro.
