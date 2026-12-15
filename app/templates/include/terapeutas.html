@@ -4,7 +4,7 @@
     {% for terapeuta in terapeutas[:5] %}
 
         <a
-            href="{{ url_for('home.perfil_terapeuta', terapeuta_id=terapeuta.id) }}"
+            href="{{ url_for('publica.perfil_terapeuta', terapeuta_id=terapeuta.id) }}"
             class="therapist-card-link"
             aria-label="Conheça o perfil de {{ terapeuta.nome or 'Terapeuta Anavrin' }}"
             title="Ver perfil de {{ terapeuta.nome or 'Terapeuta Anavrin' }}"
@@ -82,7 +82,7 @@
 <!-- Botão para visualizar todos os terapeutas -->
 <div class="therapists-more">
 
-    <a href="{{ url_for('home.terapeutas_pro') }}" class="btn-all-therapists">
+    <a href="{{ url_for('publica.terapeutas_pro') }}" class="btn-all-therapists">
         Conheça todos os terapeutas
         <span aria-hidden="true">→</span>
     </a>

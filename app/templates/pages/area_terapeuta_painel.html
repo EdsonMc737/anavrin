@@ -50,7 +50,7 @@
 
                 <form
                     method="POST"
-                    action="{{ url_for('home.alterar_presenca') }}"
+                    action="{{ url_for('auth.alterar_presenca') }}"
                 >
                     <button
                         type="submit"
@@ -177,7 +177,7 @@
                     <p>Você ainda não possui registros de presença.</p>
                 {% endif %}
                  <div class="sair-portal-terapeuta">
-                <a href="{{ url_for('home.area_terapeuta_logout') }}">
+                <a href="{{ url_for('auth.area_terapeuta_logout') }}">
                     Sair do portal
                 </a>
             </div>

@@ -27,6 +27,9 @@ services:
     restart: unless-stopped
 
     volumes:
+      # Código completo do projeto
+      - .:/app
+
       # Fotos exclusivas enviadas
       - ./app/fotos_exclusivas:/app/fotos_exclusivas
 
