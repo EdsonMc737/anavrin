@@ -1,0 +1,98 @@
+
+/* ==================================================
+   EQUIPE ANAVRIN — PAINEL DO PACIENTE
+   Ajustes exclusivos para a área autenticada
+================================================== */
+
+.equipe-paciente {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.equipe-paciente .team-members {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px 15px 50px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.equipe-paciente .team-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 260px), 1fr)
+    );
+    width: 100%;
+    max-width: 100%;
+    gap: 24px;
+    box-sizing: border-box;
+}
+
+.equipe-paciente .team-card-link {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+.equipe-paciente .team-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.equipe-paciente .team-card-info {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.equipe-paciente .team-card-info h3 {
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   NAVBAR — PAINEL DO PACIENTE
+   Versão para fundo claro
+================================================== */
+
+body:has(.pagina-acesso) .navbar {
+    position: relative;
+    background: #45472F;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.10);
+}
+
+body:has(.pagina-acesso) .navbar-logo {
+    color: #F3EBDD;
+}
+
+body:has(.pagina-acesso) .navbar-logo span {
+    color: #D1BE98;
+}
+
+body:has(.pagina-acesso) .navbar-menu a {
+    color: #F3EBDD;
+}
+
+body:has(.pagina-acesso) .navbar .navbar-button {
+    color: #F3EBDD;
+    border-color: #D1BE98;
+}
+
+body:has(.pagina-acesso) .navbar-toggle span {
+    background: #F3EBDD;
+}
+
+@media (max-width: 850px) {
+    body:has(.pagina-acesso) .navbar-menu {
+        background: #45472F;
+    }
+}
+
+
+@media (max-width: 600px) {
+    .equipe-paciente .team-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

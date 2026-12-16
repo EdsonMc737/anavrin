@@ -29,6 +29,16 @@
 
                 {% for profissional in outras_terapeutas %}
 
+                {% set foto_publica = (
+                    profissional.foto_perfil
+                    if profissional.foto_perfil_publica and profissional.foto_perfil
+                    else (
+                        profissional.foto_apresentacao
+                        if profissional.foto_apresentacao_publica and profissional.foto_apresentacao
+                        else none
+                    )
+                ) %}
+
                 <a
                     href="{{ url_for('publica.perfil_terapeuta', terapeuta_id=profissional.id) }}"
                     class="other-therapist-card"
@@ -45,16 +55,6 @@
                                 OFFLINE
                             </span>
                         {% endif %}
-
-                        {% set foto_publica = (
-                            profissional.foto_perfil
-                            if profissional.foto_perfil_publica and profissional.foto_perfil
-                            else (
-                                profissional.foto_apresentacao
-                                if profissional.foto_apresentacao_publica and profissional.foto_apresentacao
-                                else none
-                            )
-                        ) %}
 
                         {% if foto_publica %}
                             <img
@@ -90,6 +90,16 @@
             <div class="other-therapists-group" aria-hidden="true">
 
                 {% for profissional in outras_terapeutas %}
+
+                {% set foto_publica = (
+                    profissional.foto_perfil
+                    if profissional.foto_perfil_publica and profissional.foto_perfil
+                    else (
+                        profissional.foto_apresentacao
+                        if profissional.foto_apresentacao_publica and profissional.foto_apresentacao
+                        else none
+                    )
+                ) %}
 
                 <a
                     href="{{ url_for('publica.perfil_terapeuta', terapeuta_id=profissional.id) }}"

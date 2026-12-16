@@ -1,0 +1,84 @@
+
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/acesso.css') }}">
+{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="pagina-acesso">
+    <div class="acesso-container">
+
+        <span class="acesso-subtitulo">ANAVRIN SPA & BEM-ESTAR</span>
+
+        <h1>Alterar senha</h1>
+
+        <p class="acesso-descricao">
+            Escolha uma nova senha para proteger sua conta.
+        </p>
+
+        <form method="POST" class="form-login-paciente">
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token }}"
+            >
+
+            <div class="campo-login">
+                <label for="senha_atual">Senha atual</label>
+                <input
+                    type="password"
+                    id="senha_atual"
+                    name="senha_atual"
+                    required
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <div class="campo-login">
+                <label for="nova_senha">Nova senha</label>
+                <input
+                    type="password"
+                    id="nova_senha"
+                    name="nova_senha"
+                    minlength="8"
+                    required
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <div class="campo-login">
+                <label for="confirmar_senha">Confirme a nova senha</label>
+                <input
+                    type="password"
+                    id="confirmar_senha"
+                    name="confirmar_senha"
+                    minlength="8"
+                    required
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <button type="submit" class="botao-login-paciente">
+                ALTERAR MINHA SENHA
+            </button>
+
+        </form>
+
+        <p class="acesso-descricao" style="margin-top: 30px;">
+            <a href="{{ url_for('auth.painel_paciente') }}">
+                Voltar para minha área
+            </a>
+        </p>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block footer %}{% endblock %}

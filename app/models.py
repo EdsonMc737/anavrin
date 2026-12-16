@@ -32,7 +32,6 @@ class AcessoTerapeuta(db.Model):
 
 
 
-
 class Terapeuta(db.Model):
     __tablename__ = "terapeutas"
 
@@ -133,16 +132,34 @@ class TerapeutaArquivada(db.Model):
 
     id = db.Column(db.String(50), primary_key=True)
     status_equipe = db.Column(db.String(100), nullable=True)
+
     foto_apresentacao = db.Column(db.String(255), nullable=True)
     foto_perfil = db.Column(db.String(255), nullable=True)
+
+    foto_apresentacao_publica = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=True,
+        server_default=db.true()
+    )
+
+    foto_perfil_publica = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=True,
+        server_default=db.true()
+    )
+
     nome = db.Column(db.String(150), nullable=False)
     signo = db.Column(db.String(50), nullable=True)
     unidade = db.Column(db.String(100), nullable=True)
+
     unidade_id = db.Column(
         db.String(50),
         db.ForeignKey("unidades.id"),
         nullable=True
     )
+
     idade = db.Column(db.Integer, nullable=True)
     experiencia = db.Column(db.String(100), nullable=True)
     tipos_atendimento = db.Column(db.JSON, nullable=False)

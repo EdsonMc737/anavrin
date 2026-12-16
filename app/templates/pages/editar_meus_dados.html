@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/acesso.css') }}">
+{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="pagina-acesso">
+    <div class="acesso-container">
+
+        <span class="acesso-subtitulo">ANAVRIN SPA & BEM-ESTAR</span>
+
+        <h1>Meus dados</h1>
+
+        <p class="acesso-descricao">
+            Mantenha suas informações pessoais atualizadas.
+        </p>
+
+        <form method="POST" class="form-login-paciente">
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token }}"
+            >
+
+            <div class="campo-login">
+                <label for="nome">Nome completo</label>
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    value="{{ paciente.nome }}"
+                    required
+                    maxlength="150"
+                    autocomplete="name"
+                >
+            </div>
+
+            <div class="campo-login">
+                <label for="telefone">Telefone</label>
+                <input
+                    type="tel"
+                    id="telefone"
+                    name="telefone"
+                    value="{{ paciente.telefone }}"
+                    required
+                    maxlength="30"
+                    autocomplete="tel"
+                >
+            </div>
+
+            <div class="campo-login">
+                <label for="data_nascimento">Data de nascimento</label>
+                <input
+                    type="date"
+                    id="data_nascimento"
+                    name="data_nascimento"
+                    value="{{ paciente.data_nascimento.isoformat() if paciente.data_nascimento else '' }}"
+                >
+            </div>
+
+            <div class="campo-login">
+                <label for="observacoes">Observações</label>
+                <textarea
+                    id="observacoes"
+                    name="observacoes"
+                    rows="4"
+                >{{ paciente.observacoes or '' }}</textarea>
+            </div>
+
+            <button type="submit" class="botao-login-paciente">
+                SALVAR ALTERAÇÕES
+            </button>
+
+        </form>
+
+        <p class="acesso-descricao" style="margin-top: 30px;">
+            <a href="{{ url_for('auth.painel_paciente') }}">
+                Voltar para minha área
+            </a>
+        </p>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block footer %}{% endblock %}

@@ -332,10 +332,19 @@
 
                             <div class="current-photo">
 
-                                <img
-                                    src="{{ url_for('static', filename=foto.get('foto', '')) }}"
+                               <img
+                                    src="{% if foto.get('publica', true) %}
+                                        {{ url_for('static', filename=foto.get('foto', '')) }}
+                                    {% else %}
+                                        {{ url_for(
+                                            'publica.foto_ensaio_privada',
+                                            terapeuta_id=terapeuta.id,
+                                            filename=foto.get('foto', '').split('/')[-1]
+                                        ) }}
+                                    {% endif %}"
                                     alt="{{ foto.get('descricao', 'Foto do ensaio') }}"
                                     class="edit-current-photo"
+                                    loading="lazy"
                                 >
 
                                 <p>
@@ -399,28 +408,28 @@
         </div>
 
         <!-- ADICIONAR NOVAS FOTOS -->
-        <div class="form-field">
+            <div class="form-field">
 
-            <label for="fotos_ensaio">
-                Adicionar fotos ao ensaio
-            </label>
+                <label for="fotos_ensaio">
+                    Adicionar fotos ao ensaio
+                </label>
 
-            <input
-                type="file"
-                id="fotos_ensaio"
-                name="fotos_ensaio"
-                accept=".jpg,.jpeg,.png,.webp"
-                multiple
-            >
+                <input
+                    type="file"
+                    id="fotos_ensaio"
+                    name="fotos_ensaio"
+                    accept=".jpg,.jpeg,.png,.webp"
+                    multiple
+                >
 
-            <small>
-                Você pode selecionar várias fotos.
-                As novas fotografias serão adicionadas às atuais,
-                sem substituir as que já estão cadastradas.
-                Novas fotos serão públicas por padrão.
-            </small>
+                <div id="privacidade_novas_fotos"></div>
 
-        </div>
+                <small>
+                    Selecione a privacidade individual de cada fotografia.
+                    As imagens serão adicionadas às atuais, sem substituir as existentes.
+                </small>
+
+            </div>
 
     </section>
 
@@ -460,4 +469,9 @@
     </div>
 
 </form>
+
+    <script src="{{ url_for(
+        'static',
+        filename='js/include/privacidade_fotos_ensaio.js'
+    ) }}" defer></script>
 {% endblock %}

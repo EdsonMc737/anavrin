@@ -135,7 +135,7 @@
         <figure class="editorial-photo editorial-photo-{{ loop.index }}">
 
             <img
-                src="{{ url_for('static', filename=foto.foto) }}"
+                src="{{ foto.url }}"
                 alt="{{ foto.descricao }} - {{ terapeuta.nome }}"
                 loading="lazy"
             >

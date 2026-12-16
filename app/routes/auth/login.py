@@ -1,3 +1,4 @@
+import secrets
 from flask import current_app
 from datetime import date, datetime
 
@@ -613,36 +614,272 @@ def painel_paciente():
     # Monta um conjunto com os IDs das terapeutas
     # relacionadas aos agendamentos encontrados.
     # O conjunto evita IDs duplicados.
+
+    # Terapeutas vinculadas aos agendamentos
     terapeutas_ids = {
         agendamento.terapeuta_id
         for agendamento in agendamentos
     }
 
-    # Busca no banco somente as terapeutas necessárias.
-    # Se não houver agendamentos, utiliza uma lista vazia.
-    terapeutas = (
+    terapeutas_agendamentos = (
         Terapeuta.query
         .filter(Terapeuta.id.in_(terapeutas_ids))
         .all()
         if terapeutas_ids else []
     )
 
-    # Cria um dicionário para localizar rapidamente
-    # uma terapeuta pelo seu ID.
     terapeutas_por_id = {
         terapeuta.id: terapeuta
-        for terapeuta in terapeutas
+        for terapeuta in terapeutas_agendamentos
     }
+
+    # Todas as terapeutas ativas para os cartões da equipe
+    terapeutas = (
+        Terapeuta.query
+        .filter_by(ativo=True)
+        .order_by(Terapeuta.nome)
+        .all()
+    )
+
+    # Carrega a presença de cada terapeuta
+    acessos = {
+        acesso.terapeuta_id: acesso
+        for acesso in AcessoTerapeuta.query.filter(
+            AcessoTerapeuta.terapeuta_id.in_(
+                [terapeuta.id for terapeuta in terapeutas]
+            )
+        ).all()
+    } if terapeutas else {}
+
+    for terapeuta in terapeutas:
+        acesso = acessos.get(terapeuta.id)
+        terapeuta.presenca = (
+            acesso.presenca if acesso else "fora"
+        )
+
 
     # Renderiza o template do painel do paciente,
     # enviando os dados necessários para a página.
     return render_template(
-        "pages/painel_paciente.html",
+    "pages/painel_paciente.html",
         title="Minha Área | Anavrin",
         paciente=paciente,
         agendamentos=agendamentos,
-        terapeutas_por_id=terapeutas_por_id
+        terapeutas_por_id=terapeutas_por_id,
+        terapeutas=terapeutas
     )
+
+# ==================================================
+# PROTEÇÃO CSRF DA ÁREA DO PACIENTE
+# ==================================================
+
+@auth_bp.context_processor
+def auth_context():
+    if "csrf_token" not in session:
+        session["csrf_token"] = secrets.token_urlsafe(32)
+
+    return {
+        "csrf_token": session["csrf_token"]
+    }
+
+
+def validar_csrf_paciente():
+    token_formulario = request.form.get("csrf_token", "")
+    token_sessao = session.get("csrf_token", "")
+
+    if (
+        not token_formulario
+        or not token_sessao
+        or not secrets.compare_digest(
+            token_formulario,
+            token_sessao
+        )
+    ):
+        abort(400)
+
+
+# ==================================================
+# EDIÇÃO DOS DADOS DO PACIENTE
+# ==================================================
+
+@auth_bp.route(
+    "/area-paciente/meus-dados",
+    methods=["GET", "POST"]
+)
+def editar_meus_dados():
+
+    paciente_id = session.get("paciente_id")
+
+    if not paciente_id:
+        flash("Faça login para acessar sua área.", "warning")
+        return redirect(url_for("auth.area_paciente_login"))
+
+    paciente = Cliente.query.filter_by(
+        id=paciente_id,
+        ativo=True
+    ).first()
+
+    if not paciente:
+        session.pop("paciente_id", None)
+        session.pop("paciente_nome", None)
+
+        flash("Acesso indisponível. Faça login novamente.", "warning")
+        return redirect(url_for("auth.area_paciente_login"))
+
+    if request.method == "POST":
+
+        validar_csrf_paciente()
+
+        nome = request.form.get("nome", "").strip()
+        telefone = request.form.get("telefone", "").strip()
+        data_nascimento = request.form.get(
+            "data_nascimento", ""
+        ).strip()
+        observacoes = request.form.get("observacoes", "").strip()
+
+        if not nome or not telefone:
+            flash("Nome e telefone são obrigatórios.", "danger")
+            return redirect(url_for("auth.editar_meus_dados"))
+
+        try:
+            if data_nascimento:
+                nascimento = datetime.strptime(
+                    data_nascimento,
+                    "%Y-%m-%d"
+                ).date()
+
+                if nascimento > date.today():
+                    flash("A data de nascimento não pode ser futura.", "danger")
+                    return redirect(url_for("auth.editar_meus_dados"))
+            else:
+                nascimento = None
+
+            paciente.nome = nome
+            paciente.telefone = telefone
+            paciente.data_nascimento = nascimento
+            paciente.observacoes = observacoes or None
+
+            db.session.commit()
+
+            session["paciente_nome"] = paciente.nome
+
+            flash("Seus dados foram atualizados com sucesso.", "success")
+
+            return redirect(url_for("auth.painel_paciente"))
+
+        except ValueError:
+            flash("Informe uma data de nascimento válida.", "danger")
+            return redirect(url_for("auth.editar_meus_dados"))
+
+        except Exception:
+            db.session.rollback()
+
+            current_app.logger.exception(
+                "Erro ao atualizar dados do paciente."
+            )
+
+            flash("Não foi possível atualizar seus dados.", "danger")
+            return redirect(url_for("auth.editar_meus_dados"))
+
+    return render_template(
+        "pages/editar_meus_dados.html",
+        title="Meus dados | Anavrin",
+        paciente=paciente
+    )
+
+
+# ==================================================
+# ALTERAÇÃO DE SENHA DO PACIENTE
+# ==================================================
+
+@auth_bp.route(
+    "/area-paciente/alterar-senha",
+    methods=["GET", "POST"]
+)
+def alterar_senha_paciente():
+
+    paciente_id = session.get("paciente_id")
+
+    if not paciente_id:
+        flash("Faça login para acessar sua área.", "warning")
+        return redirect(url_for("auth.area_paciente_login"))
+
+    acesso = AcessoCliente.query.filter_by(
+        cliente_id=paciente_id
+    ).first()
+
+    if not acesso:
+        flash("Acesso do paciente não encontrado.", "danger")
+        return redirect(url_for("auth.painel_paciente"))
+
+    if request.method == "POST":
+
+        validar_csrf_paciente()
+
+        senha_atual = request.form.get("senha_atual", "")
+        nova_senha = request.form.get("nova_senha", "")
+        confirmar_senha = request.form.get("confirmar_senha", "")
+
+        if not check_password_hash(
+            acesso.senha_hash,
+            senha_atual
+        ):
+            flash("A senha atual está incorreta.", "danger")
+            return redirect(url_for("auth.alterar_senha_paciente"))
+
+        if len(nova_senha) < 8:
+            flash("A nova senha deve ter pelo menos 8 caracteres.", "danger")
+            return redirect(url_for("auth.alterar_senha_paciente"))
+
+        if nova_senha != confirmar_senha:
+            flash("A confirmação da nova senha não confere.", "danger")
+            return redirect(url_for("auth.alterar_senha_paciente"))
+
+        if nova_senha == senha_atual:
+            flash("A nova senha deve ser diferente da atual.", "warning")
+            return redirect(url_for("auth.alterar_senha_paciente"))
+
+        try:
+            acesso.senha_hash = generate_password_hash(nova_senha)
+
+            db.session.commit()
+
+            flash("Sua senha foi alterada com sucesso.", "success")
+            return redirect(url_for("auth.painel_paciente"))
+
+        except Exception:
+            db.session.rollback()
+
+            current_app.logger.exception(
+                "Erro ao alterar senha do paciente."
+            )
+
+            flash("Não foi possível alterar sua senha.", "danger")
+            return redirect(url_for("auth.alterar_senha_paciente"))
+
+    return render_template(
+        "pages/alterar_senha_paciente.html",
+        title="Alterar senha | Anavrin"
+    )
+
+# ==================================================
+# SAÍDA DA ÁREA DO PACIENTE
+# ==================================================
+
+@auth_bp.route(
+    "/area-paciente/sair",
+    methods=["POST"]
+)
+def sair_paciente():
+
+    validar_csrf_paciente()
+
+    session.pop("paciente_id", None)
+    session.pop("paciente_nome", None)
+
+    flash("Você saiu da sua conta com segurança.", "success")
+
+    return redirect(url_for("publica.home_index"))
 
 
 

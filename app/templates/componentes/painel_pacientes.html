@@ -2,7 +2,10 @@
 <section class="pagina-acesso">
     <div class="acesso-container">
 
-        <span class="acesso-subtitulo">ANAVRIN SPA & BEM-ESTAR</span>
+        <!-- CABEÇALHO -->
+        <span class="acesso-subtitulo">
+            ANAVRIN SPA & BEM-ESTAR
+        </span>
 
         <h1>Olá, {{ session.get('paciente_nome', 'Paciente') }}!</h1>
 
@@ -10,81 +13,192 @@
             Seja bem-vindo à sua área pessoal.
         </p>
 
+        <!-- OPÇÕES DA ÁREA DO PACIENTE -->
         <div class="acesso-opcoes">
 
+            <!-- MEUS AGENDAMENTOS -->
             <a href="#lista-agendamentos" class="acesso-card">
                 <span class="acesso-icone">
                     <i class="fa-solid fa-calendar-check"></i>
                 </span>
+
                 <h2>Meus agendamentos</h2>
-                <p>Consulte seus horários e acompanhe seus atendimentos.</p>
+
+                <p>
+                    Consulte seus horários e acompanhe seus atendimentos.
+                </p>
+
                 <span class="acesso-link">ACESSAR</span>
             </a>
 
-            <a href="#" class="acesso-card">
+            <!-- MEUS DADOS -->
+            <a href="{{ url_for('auth.editar_meus_dados') }}"
+               class="acesso-card">
+
                 <span class="acesso-icone">
                     <i class="fa-solid fa-user"></i>
                 </span>
+
                 <h2>Meus dados</h2>
-                <p>Visualize suas informações pessoais.</p>
+
+                <p>
+                    Visualize suas informações pessoais.
+                </p>
+
+                <span class="acesso-link">ACESSAR</span>
+            </a>
+
+            <!-- ALTERAR SENHA -->
+            <a href="{{ url_for('auth.alterar_senha_paciente') }}"
+               class="acesso-card">
+
+                <span class="acesso-icone">
+                    <i class="fa-solid fa-lock"></i>
+                </span>
+
+                <h2>Alterar senha</h2>
+
+                <p>
+                    Atualize sua senha de acesso com segurança.
+                </p>
+
                 <span class="acesso-link">ACESSAR</span>
             </a>
 
         </div>
 
-        <div id="lista-agendamentos" style="margin-top: 45px; text-align: left;">
+        <!-- ======================================
+             EQUIPE ANAVRIN — CARROSSEL INFINITO
+        ======================================= -->
 
-            <h2>Meus agendamentos</h2>
+        {% if terapeutas %}
+        <section class="equipe-paciente anavrin-other-therapists"
+                 style="margin-top: 55px;">
 
-            {% if agendamentos %}
+            <header class="other-therapists-header">
 
-                {% for agendamento in agendamentos %}
+                <span class="acesso-subtitulo">
+                    NOSSA EQUIPE
+                </span>
 
-                    {% set terapeuta = terapeutas_por_id.get(agendamento.terapeuta_id) %}
+                <h2>Conheça nossas terapeutas</h2>
 
-                    <div class="acesso-card" style="margin-top: 18px;">
+                <p class="acesso-descricao">
+                    Conheça nossa equipe e acesse o perfil de cada profissional.
+                </p>
 
-                        <h3>{{ agendamento.tipo_atendimento }}</h3>
+            </header>
 
-                        <p>
-                            <strong>Data:</strong>
-                            {{ agendamento.data.strftime('%d/%m/%Y') }}
-                        </p>
+            <div class="other-therapists-window">
 
-                        <p>
-                            <strong>Horário:</strong>
-                            {{ agendamento.hora_inicio.strftime('%H:%M') }}
-                            às
-                            {{ agendamento.hora_fim.strftime('%H:%M') }}
-                        </p>
+                <div class="other-therapists-track">
 
-                        <p>
-                            <strong>Terapeuta:</strong>
-                            {{ terapeuta.nome if terapeuta else 'Não identificada' }}
-                        </p>
+                    {% for grupo in [terapeutas, terapeutas] %}
 
-                        <p>
-                            <strong>Status:</strong>
-                            {{ agendamento.status|capitalize }}
-                        </p>
+                    <div class="other-therapists-group"
+                         {% if loop.index == 2 %}aria-hidden="true"{% endif %}>
+
+                        {% for terapeuta in grupo %}
+
+                        {% set foto = (
+                            terapeuta.foto_perfil
+                            if terapeuta.foto_perfil
+                            else (
+                                terapeuta.foto_apresentacao
+                                if terapeuta.foto_apresentacao
+                                else 'img/terapeutas/foto-padrao.jpg'
+                            )
+                        ) %}
+
+                        <a href="{{ url_for(
+                                'publica.perfil_terapeuta',
+                                terapeuta_id=terapeuta.id
+                            ) }}"
+                           class="other-therapist-card">
+
+                            <figure class="other-therapist-photo editorial-photo">
+
+                                <img
+                                    src="{{ url_for('static', filename=foto) }}"
+                                    alt="Foto de {{ terapeuta.nome }}"
+                                    loading="lazy"
+                                >
+
+                                <figcaption>
+                                    {{ terapeuta.nome }}
+                                </figcaption>
+
+                                <span class="other-therapist-presence
+                                    {% if terapeuta.presenca == 'dentro' %}
+                                        inside
+                                    {% else %}
+                                        outside
+                                    {% endif %}">
+
+                                    {% if terapeuta.presenca == 'dentro' %}
+                                        ONLINE
+                                    {% else %}
+                                        OFFLINE
+                                    {% endif %}
+
+                                </span>
+
+                            </figure>
+
+                            <div class="other-therapist-info">
+
+                                <h3 class="other-therapist-name">
+                                    {{ terapeuta.nome }}
+                                </h3>
+
+                                <span class="other-therapist-role">
+                                    TERAPEUTA
+                                </span>
+
+                            </div>
+
+                        </a>
+
+                        {% endfor %}
 
                     </div>
 
-                {% endfor %}
+                    {% endfor %}
 
-            {% else %}
+                </div>
 
-                <p class="acesso-descricao">
-                    Você ainda não possui agendamentos vinculados à sua conta.
-                </p>
+            </div>
 
-            {% endif %}
+        </section>
+        {% endif %}
+
+        <!-- ======================================
+             LISTA DE AGENDAMENTOS
+        ======================================= -->
+
+        <!-- MANTENHA AQUI O BLOCO DE AGENDAMENTOS
+             QUE JÁ EXISTE NO SEU TEMPLATE -->
+
+        <!-- SAIR DA CONTA -->
+        <div class="paciente-sair" style="margin-top: 55px;">
+
+            <form method="POST"
+                  action="{{ url_for('auth.sair_paciente') }}">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token }}"
+                >
+
+                <button type="submit" class="botao-login-paciente">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    SAIR DA MINHA CONTA
+                </button>
+
+            </form>
 
         </div>
-
-        <p class="acesso-descricao" style="margin-top: 42px;">
-            Cuidar de você é a nossa essência.
-        </p>
 
     </div>
 </section>
