@@ -32,7 +32,7 @@
                 {% for profissional in outras_terapeutas %}
 
                 <a
-                    href="{{ url_for('home.perfil_terapeuta', terapeuta_id=profissional.id) }}"
+                    href="{{ url_for('publica.perfil_terapeuta', terapeuta_id=profissional.id) }}"
                     class="other-therapist-card"
                 >
 
@@ -84,7 +84,7 @@
                 {% for profissional in outras_terapeutas %}
 
                 <a
-                    href="{{ url_for('home.perfil_terapeuta', terapeuta_id=profissional.id) }}"
+                    href="{{ url_for('publica.perfil_terapeuta', terapeuta_id=profissional.id) }}"
                     class="other-therapist-card"
                     tabindex="-1"
                 >

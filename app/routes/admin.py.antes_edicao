@@ -282,7 +282,7 @@ def adicionar_terapeuta():
         limite_foto = 8 * 1024 * 1024
 
         pasta_fotos = (
-            Path(__file__).resolve().parents[1]
+            Path(__file__).resolve().parents[2]
             / "static"
             / "img"
             / "terapeutas"

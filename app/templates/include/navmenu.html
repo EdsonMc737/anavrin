@@ -3,7 +3,7 @@
     <div class="navbar-container">
 
         <!-- LOGO -->
-        <a href="{{ url_for('home.home_index') }}" class="navbar-logo">
+        <a href="{{ url_for('publica.home_index') }}" class="navbar-logo">
             ANAVRIN
             <span>SPA & BEM-ESTAR</span>
         </a>
@@ -11,18 +11,18 @@
       
         <!-- LINKS -->
         <ul class="navbar-menu" id="navbarMenu">
-            <li><a href="{{ url_for('home.home_index') }}#massagens">Massagens</a></li>
-            <li><a href="{{ url_for('home.terapeutas_pro') }}">Terapeutas</a></li>
-            <li><a href="{{ url_for('home.unidades') }}#nossas-unidades">Unidades</a></li>
-            <li><a href="{{ url_for('home.home_index') }}#a-casa">A Casa</a></li>
+            <li><a href="{{ url_for('publica.home_index') }}#massagens">Massagens</a></li>
+            <li><a href="{{ url_for('publica.terapeutas_pro') }}">Terapeutas</a></li>
+            <li><a href="{{ url_for('publica.unidades') }}#nossas-unidades">Unidades</a></li>
+            <li><a href="{{ url_for('publica.home_index') }}#a-casa">A Casa</a></li>
              <li>
-                <a  href="{{ url_for('home.home_index') }}#agendamento">
+                <a  href="{{ url_for('publica.home_index') }}#agendamento">
                     Agendar experiência
                 </a>
         </li>
 
             <li class="mobile-agendamento">
-                <a href="{{ url_for('home.home_index') }}#agendamento">
+                <a href="{{ url_for('publica.home_index') }}#agendamento">
                     Agendar experiência
                 </a>
             </li>
@@ -30,7 +30,7 @@
 
 
         <!-- BOTÃO DESKTOP -->
-          <a href="{{ url_for('home.acesso') }}"
+          <a href="{{ url_for('auth.acesso') }}"
            class="navbar-button">
             Login
 

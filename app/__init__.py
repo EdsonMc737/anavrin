@@ -4,8 +4,11 @@ from flask import Flask
 
 from app.extensions import db, migrate, mail
 from app import models
-from app.routes.home import home_bp
+
+from app.routes.auth import auth_bp
+from app.routes.publica import publica_bp
 from app.routes.admin import admin_bp
+
 
 def create_app():
     app = Flask(__name__)
@@ -41,7 +44,8 @@ def create_app():
     migrate.init_app(app, db)
     mail.init_app(app)
 
-    app.register_blueprint(home_bp)
+    app.register_blueprint(publica_bp)
+    app.register_blueprint(auth_bp)
     app.register_blueprint(admin_bp)
 
     return app
