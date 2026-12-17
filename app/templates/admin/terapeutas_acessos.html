@@ -1,0 +1,203 @@
+
+{% extends 'base_admin.html' %}
+
+{% block title %}Acessos das terapeutas | Anavrin{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-title">
+
+    <div>
+        <h2>Acessos das terapeutas</h2>
+        <p>Gerencie os e-mails e as senhas utilizados na área da terapeuta.</p>
+    </div>
+
+    <div class="therapist-actions">
+
+        <a
+            href="{{ url_for('admin.adicionar_acesso_terapeuta') }}"
+            class="secondary-button"
+        >
+            + Cadastrar acesso
+        </a>
+
+        <a
+            href="{{ url_for('admin.dashboard') }}"
+            class="secondary-button"
+        >
+            Voltar ao dashboard
+        </a>
+
+        <a
+            href="{{ url_for('admin.terapeutas_acessos') }}"
+            class="secondary-button"
+        >
+            Atualizar lista
+        </a>
+
+    </div>
+
+</div>
+
+{% with mensagens = get_flashed_messages(with_categories=true) %}
+    {% if mensagens %}
+        {% for categoria, mensagem in mensagens %}
+            <div class="admin-alert {{ categoria }}">
+                {{ mensagem }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<section class="therapists-list">
+
+    {% for terapeuta, acesso in registros %}
+
+        <article class="therapist-card">
+
+            <div class="therapist-info">
+
+                <div>
+
+                    <h3>{{ terapeuta.nome }}</h3>
+
+                    <p>
+                        ID: {{ terapeuta.id }}
+                    </p>
+
+                    {% if acesso %}
+
+                        <p>
+                            E-mail: {{ acesso.email }}
+                        </p>
+
+                        <span class="status-label status-active">
+                            Acesso cadastrado
+                        </span>
+
+                    {% else %}
+
+                        <p>
+                            Nenhum e-mail de acesso cadastrado.
+                        </p>
+
+                        <span class="status-label status-inactive">
+                            Sem acesso
+                        </span>
+
+                    {% endif %}
+
+                    {% if not terapeuta.ativo %}
+                        <p>
+                            <span class="status-label status-inactive">
+                                Terapeuta inativa
+                            </span>
+                        </p>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <div class="therapist-actions">
+
+                {% if acesso %}
+
+                    <a
+                        href="{{ url_for(
+                            'admin.editar_acesso_terapeuta',
+                            terapeuta_id=terapeuta.id
+                        ) }}"
+                        class="secondary-button"
+                    >
+                        Alterar e-mail
+                    </a>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'admin.redefinir_senha_acesso_terapeuta',
+                            terapeuta_id=terapeuta.id
+                        ) }}"
+                        onsubmit="return confirm('Deseja realmente redefinir a senha desta terapeuta?');"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token }}"
+                        >
+
+                        <label for="senha-{{ terapeuta.id }}">
+                            Nova senha
+                        </label>
+
+                        <input
+                            type="password"
+                            id="senha-{{ terapeuta.id }}"
+                            name="senha"
+                            minlength="12"
+                            maxlength="256"
+                            required
+                            placeholder="Mínimo de 12 caracteres"
+                        >
+
+                        <label for="confirmacao-{{ terapeuta.id }}">
+                            Confirmar nova senha
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirmacao-{{ terapeuta.id }}"
+                            name="confirmacao"
+                            minlength="12"
+                            maxlength="256"
+                            required
+                            placeholder="Repita a nova senha"
+                        >
+
+                        <button
+                            type="submit"
+                            class="secondary-button"
+                        >
+                            Redefinir senha
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    {% if terapeuta.ativo %}
+
+                        <a
+                            href="{{ url_for(
+                                'admin.adicionar_acesso_terapeuta'
+                            ) }}"
+                            class="secondary-button"
+                        >
+                            Cadastrar acesso
+                        </a>
+
+                    {% else %}
+
+                        <span>
+                            Ative a terapeuta para cadastrar o acesso.
+                        </span>
+
+                    {% endif %}
+
+                {% endif %}
+
+            </div>
+
+        </article>
+
+    {% else %}
+
+        <p>Nenhuma terapeuta cadastrada.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

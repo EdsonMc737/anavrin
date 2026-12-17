@@ -3,7 +3,6 @@
 
 {% block title %}Gerenciar terapeutas | Anavrin{% endblock %}
 
-
 {% block content %}
 
     <div class="admin-page-title">
@@ -20,6 +19,13 @@
                 class="secondary-button"
             >
                 + Adicionar terapeuta
+            </a>
+
+            <a
+                href="{{ url_for('admin.terapeutas_acessos') }}"
+                class="secondary-button"
+            >
+                Gerenciar acessos
             </a>
 
             <a

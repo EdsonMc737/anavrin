@@ -1,0 +1,152 @@
+
+{% extends 'base_admin.html' %}
+
+{% block title %}Cadastrar acesso | Anavrin{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-title">
+
+    <div>
+        <h2>Cadastrar acesso da terapeuta</h2>
+        <p>Crie as credenciais para acessar a área exclusiva da profissional.</p>
+    </div>
+
+    <div class="therapist-actions">
+        <a
+            href="{{ url_for('admin.terapeutas_acessos') }}"
+            class="secondary-button"
+        >
+            Voltar aos acessos
+        </a>
+    </div>
+
+</div>
+
+{% with mensagens = get_flashed_messages(with_categories=true) %}
+    {% if mensagens %}
+        {% for categoria, mensagem in mensagens %}
+            <div class="admin-alert {{ categoria }}">
+                {{ mensagem }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<section class="therapists-list">
+
+    <article class="therapist-card">
+
+        <form
+            method="POST"
+            action="{{ url_for(
+                'admin.adicionar_acesso_terapeuta',
+                terapeuta_id=terapeuta_id_selecionada
+            ) }}"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token }}"
+            >
+
+            <div class="form-group">
+                <label for="terapeuta_id">
+                    Selecionar terapeuta
+                </label>
+
+                <select
+                    id="terapeuta_id"
+                    name="terapeuta_id"
+                    required
+                >
+                    <option value="">Selecione uma terapeuta</option>
+
+                    {% for terapeuta in terapeutas %}
+                        <option
+                            value="{{ terapeuta.id }}"
+                            {% if terapeuta.id == terapeuta_id_selecionada %}selected{% endif %}
+                        >
+                            {{ terapeuta.nome }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    E-mail de acesso
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    maxlength="255"
+                    placeholder="email@exemplo.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="senha">
+                    Senha
+                </label>
+
+                <input
+                    type="password"
+                    id="senha"
+                    name="senha"
+                    minlength="12"
+                    maxlength="256"
+                    placeholder="Mínimo de 12 caracteres"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="confirmacao">
+                    Confirmar senha
+                </label>
+
+                <input
+                    type="password"
+                    id="confirmacao"
+                    name="confirmacao"
+                    minlength="12"
+                    maxlength="256"
+                    placeholder="Digite a senha novamente"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <div class="therapist-actions">
+
+                <button
+                    type="submit"
+                    class="activate-button"
+                >
+                    Cadastrar acesso
+                </button>
+
+                <a
+                    href="{{ url_for('admin.terapeutas_acessos') }}"
+                    class="secondary-button"
+                >
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </article>
+
+</section>
+
+{% endblock %}

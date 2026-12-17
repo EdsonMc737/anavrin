@@ -19,6 +19,18 @@
                 Entre com seu e-mail e sua senha para acessar seu espaço exclusivo.
             </p>
 
+            {% with mensagens = get_flashed_messages(with_categories=true) %}
+                {% if mensagens %}
+                    <div class="mensagens-flash">
+                        {% for categoria, mensagem in mensagens %}
+                            <div class="alert alert-{{ categoria }}">
+                                {{ mensagem }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
             <form
                 method="POST"
                 action="{{ url_for('auth.area_terapeuta_login') }}"
