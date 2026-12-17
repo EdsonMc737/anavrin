@@ -57,9 +57,9 @@
     font-size: 13px;
     font-weight: 650;
 }
-
 .login-card input[type="email"],
-.login-card input[type="password"] {
+.login-card input[type="password"],
+.login-card input[type="text"] {
     width: 100%;
     min-height: 46px;
     margin-bottom: 21px;
@@ -161,6 +161,74 @@
 .login-card .back-site:focus-visible {
     outline: 3px solid rgba(133, 140, 114, .3);
     outline-offset: 3px;
+}
+
+/* BOTÃO MOSTRAR/OCULTAR SENHA */
+.login-senha-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.login-senha-container input[type="password"],
+.login-senha-container input[type="text"] {
+    padding-right: 85px;
+    margin-bottom: 21px;
+}
+
+.login-card .login-mostrar-senha {
+    position: absolute;
+    right: 10px;
+    top: 0;
+    height: 46px;
+    padding: 0 8px;
+    border: none;
+    background: transparent;
+    color: #6b7869;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-card .login-mostrar-senha:hover {
+    color: #35483b;
+    text-decoration: underline;
+}
+
+.login-card .login-mostrar-senha:focus-visible {
+    outline: 2px solid #858c72;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.login-senha-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.login-senha-container input[type="password"],
+.login-senha-container input[type="text"] {
+    width: 100%;
+    margin-bottom: 21px;
+    padding-right: 85px;
+    box-sizing: border-box;
+}
+
+.login-card .login-mostrar-senha {
+    position: absolute;
+    right: 10px;
+    top: 0;
+    height: 46px;
+    padding: 0 8px;
+    border: none;
+    background: transparent;
+    color: #6b7869;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
 }
 
 /* CELULARES */

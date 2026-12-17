@@ -23,7 +23,6 @@
                 method="POST"
                 action="{{ url_for('auth.area_terapeuta_login') }}"
             >
-
                 <div class="form-field">
                     <label for="email">E-mail</label>
                     <input
@@ -38,24 +37,39 @@
 
                 <div class="form-field">
                     <label for="senha">Senha</label>
-                    <input
-                        type="password"
-                        id="senha"
-                        name="senha"
-                        placeholder="Digite sua senha"
-                        autocomplete="current-password"
-                        required
-                    >
+
+                    <div class="login-senha-container" data-alternar-senha>
+                        <input
+                            type="password"
+                            id="senha"
+                            name="senha"
+                            placeholder="Digite sua senha"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="login-mostrar-senha"
+                            aria-label="Mostrar senha"
+                        >
+                            Mostrar
+                        </button>
+                    </div>
                 </div>
 
                 <button type="submit" class="admin-submit-button">
                     Entrar
                 </button>
-
             </form>
 
         </div>
     </div>
 </section>
+{% endblock %}
+
 {% block footer %}{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/include/alternar-senha.js') }}" defer></script>
 {% endblock %}

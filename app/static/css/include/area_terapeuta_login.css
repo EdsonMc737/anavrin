@@ -150,6 +150,43 @@
     color: #aaa69b;
 }
 
+/* MOSTRAR / OCULTAR SENHA */
+.area-terapeuta .login-senha-container {
+    position: relative;
+    width: 100%;
+}
+
+.area-terapeuta .login-senha-container input {
+    padding-right: 90px;
+}
+
+.area-terapeuta .login-senha-container .login-mostrar-senha {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 52px;
+    padding: 0 14px;
+
+    border: none;
+    background: transparent;
+
+    color: var(--anavrin-green, #35483b);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.area-terapeuta .login-senha-container .login-mostrar-senha:hover {
+    color: var(--massage-gold, #b49a68);
+}
+
+.area-terapeuta .login-senha-container .login-mostrar-senha:focus-visible {
+    outline: 2px solid var(--massage-gold, #b49a68);
+    outline-offset: -3px;
+}
+
 @media (hover: hover) {
     .area-terapeuta .form-field input:hover {
         border-color: var(--massage-gold, #b49a68);

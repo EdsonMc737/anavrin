@@ -392,3 +392,39 @@
 .form-login-paciente + p a:hover {
     text-decoration: underline;
 }
+
+/* BOTÃO MOSTRAR / OCULTAR SENHA - LOGIN PACIENTE */
+
+.pagina-acesso .login-senha-container {
+    position: relative;
+    width: 100%;
+}
+
+.pagina-acesso .login-senha-container input {
+    width: 100%;
+    padding-right: 90px;
+}
+
+.pagina-acesso .login-senha-container .login-mostrar-senha {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    padding: 0 14px;
+    border: none;
+    background: transparent;
+    color: var(--anavrin-green, #35483b);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pagina-acesso .login-senha-container .login-mostrar-senha:hover {
+    color: var(--massage-gold, #b49a68);
+}
+
+.pagina-acesso .login-senha-container .login-mostrar-senha:focus-visible {
+    outline: 2px solid var(--massage-gold, #b49a68);
+    outline-offset: -3px;
+}

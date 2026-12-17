@@ -1,18 +1,26 @@
+(function () {
+    function configurarBotaoSenha() {
+        const campoSenha = document.getElementById("senha");
+        const botaoSenha = document.getElementById("alternar-senha");
 
-document.addEventListener("DOMContentLoaded", function () {
-    const campoSenha = document.getElementById("senha");
-    const botaoSenha = document.getElementById("alternar-senha");
+        if (!campoSenha || !botaoSenha) return;
 
-    if (!campoSenha || !botaoSenha) return;
+        botaoSenha.addEventListener("click", function () {
+            const senhaVisivel = campoSenha.type === "text";
 
-    botaoSenha.addEventListener("click", function () {
-        const senhaVisivel = campoSenha.type === "text";
+            campoSenha.type = senhaVisivel ? "password" : "text";
+            botaoSenha.textContent = senhaVisivel ? "Mostrar" : "Ocultar";
 
-        campoSenha.type = senhaVisivel ? "password" : "text";
-        botaoSenha.textContent = senhaVisivel ? "Mostrar" : "Ocultar";
-        botaoSenha.setAttribute(
-            "aria-label",
-            senhaVisivel ? "Mostrar senha" : "Ocultar senha"
-        );
-    });
-});
+            botaoSenha.setAttribute(
+                "aria-label",
+                senhaVisivel ? "Mostrar senha" : "Ocultar senha"
+            );
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", configurarBotaoSenha);
+    } else {
+        configurarBotaoSenha();
+    }
+})();
