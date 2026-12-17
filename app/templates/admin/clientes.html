@@ -1,56 +1,84 @@
+
 {% extends "base_admin.html" %}
 
 {% block title %}Clientes | ANAVRIN{% endblock %}
 
 {% block content %}
 
-<section class="gestao-admin">
+<section class="crm-clientes">
 
-    <div class="gestao-admin__cabecalho">
+    <!-- CABEÇALHO -->
+    <header class="crm-header">
         <div>
-            <h2>Clientes</h2>
-            <p>Gerencie os clientes cadastrados na unidade.</p>
+            <h2>Gestão de clientes</h2>
+            <p>Gerencie os cadastros e acompanhe os clientes da unidade.</p>
         </div>
 
-        <div class="gestao-admin__acoes">
+        <div class="crm-actions">
 
             <a href="{{ url_for('admin.clientes_arquivados') }}"
-               class="gestao-admin__botao">
+               class="crm-button crm-button--secondary">
                 Clientes arquivados
             </a>
 
             <a href="{{ url_for('admin.adicionar_cliente') }}"
-               class="gestao-admin__botao">
-                Adicionar cliente
+               class="crm-button">
+                + Novo cliente
             </a>
 
         </div>
+    </header>
+
+    <!-- INDICADORES -->
+    <div class="crm-summary">
+
+        <article class="crm-summary-card">
+            <span>Clientes encontrados</span>
+            <strong>{{ clientes|length }}</strong>
+        </article>
+
+        <article class="crm-summary-card">
+            <span>Situação</span>
+            <strong>Ativos</strong>
+        </article>
+
     </div>
 
+    <!-- BUSCA -->
     <form method="GET"
           action="{{ url_for('admin.clientes') }}"
-          class="gestao-admin__busca">
+          class="crm-search">
 
         <input
-            type="text"
+            type="search"
             name="busca"
-            placeholder="Buscar por nome ou telefone"
+            placeholder="Buscar por nome ou telefone..."
             value="{{ busca }}"
+            aria-label="Buscar clientes"
         >
 
-        <button type="submit" class="gestao-admin__botao">
+        <button type="submit" class="crm-button">
             Buscar
         </button>
 
+        {% if busca %}
+            <a href="{{ url_for('admin.clientes') }}"
+               class="crm-button crm-button--secondary">
+                Limpar
+            </a>
+        {% endif %}
+
     </form>
 
-    <div class="gestao-admin__lista">
+    <!-- LISTAGEM -->
+    <div class="crm-list">
 
         {% for cliente in clientes %}
 
-            <article class="gestao-admin__card">
+            <article class="crm-client-card">
 
-                <div>
+                <div class="crm-client-info">
+
                     <h3>{{ cliente.nome }}</h3>
 
                     <p>
@@ -71,13 +99,19 @@
                             {{ cliente.data_nascimento.strftime('%d/%m/%Y') }}
                         </p>
                     {% endif %}
+
+                    <p>
+                        <strong>Unidade:</strong>
+                        {{ cliente.unidade.nome if cliente.unidade else 'Não definida' }}
+                    </p>
+
                 </div>
 
-                <div class="gestao-admin__acoes">
+                <div class="crm-client-actions">
 
                     <a
                         href="{{ url_for('admin.editar_cliente', cliente_id=cliente.id) }}"
-                        class="gestao-admin__botao"
+                        class="crm-button crm-button--secondary"
                     >
                         Editar
                     </a>
@@ -87,6 +121,7 @@
                         action="{{ url_for('admin.arquivar_cliente', cliente_id=cliente.id) }}"
                         onsubmit="return confirm('Deseja realmente arquivar este cliente?');"
                     >
+
                         <input
                             type="hidden"
                             name="csrf_token"
@@ -95,10 +130,11 @@
 
                         <button
                             type="submit"
-                            class="gestao-admin__botao"
+                            class="crm-button crm-button--danger"
                         >
                             Arquivar
                         </button>
+
                     </form>
 
                 </div>
@@ -107,7 +143,13 @@
 
         {% else %}
 
-            <p>Nenhum cliente encontrado.</p>
+            <div class="crm-empty">
+                {% if busca %}
+                    Nenhum cliente encontrado para "{{ busca }}".
+                {% else %}
+                    Nenhum cliente cadastrado nesta unidade.
+                {% endif %}
+            </div>
 
         {% endfor %}
 

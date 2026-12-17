@@ -1,4 +1,4 @@
-
+﻿
 /* ==================================================
    ANAVRIN — BANNER DE TERAPEUTAS
    Editorial Premium
@@ -38,7 +38,7 @@
     z-index: -2;
 
     background-image:
-        url("/static/img/banner/MassagemRelaxante.jpg");
+        none;
 
     background-size: cover;
     background-position: center 45%;

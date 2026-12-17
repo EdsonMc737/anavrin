@@ -2,7 +2,8 @@
 @import url('pages/index.css');
 @import url('pages/massagens.css');
 @import url('pages/unidades.css');
-@import url('pages/acesso.css');
+
+/*<!--@import url('pages/equipe_paciente.css');*/
 
 
 @import url('include/navmenu.css');
@@ -21,6 +22,7 @@
 @import url('include/banner_terapeutas.css');
 @import url('include/area_terapeuta_login.css');
 @import url('include/area_terapeuta.css');
+@import url();
 
 
 

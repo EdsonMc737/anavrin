@@ -175,19 +175,27 @@
                     <div class="current-photo">
                         <p>Foto atual:</p>
 
-                        <img
-                            src="{{ url_for('static', filename=terapeuta.foto_perfil) }}"
-                            alt="Foto de perfil atual"
-                            class="edit-current-photo"
-                        >
-                    </div>
-                {% endif %}
+                     <img
+                         src="{% if foto.get('publica', true) %}
+                            {{ url_for('static', filename=foto.get('foto', '')) }}
+                        {% else %}c
+                            {{ url_for(
+                                'publica.foto_ensaio_privada',
+                                terapeuta_id=terapeuta.id,
+                                filename=foto.get('foto', '').split('/')[-1]
+                            ) }}
+                {% endif %}"
+                     alt="{{ foto.get('descricao', 'Foto do ensaio') }}"
+                    class="edit-current-photo"
+                >               
+             </div>
+                        {% endif %}
 
-                <input
-                    type="file"
-                    id="foto_perfil"
-                    name="foto_perfil"
-                    accept=".jpg,.jpeg,.png,.webp"
+                        <input
+                            type="file"
+                            id="foto_perfil"
+                            name="foto_perfil"
+                            accept=".jpg,.jpeg,.png,.webp"
                 >
 
                 <small>

@@ -80,3 +80,13 @@ dist/
 # ==============================
 *.tmp
 *.bak
+# ==============================
+# Fotos privadas dos terapeutas
+# ==============================
+app/fotos_exclusivas/
+
+# ==============================
+# Backups do banco de dados
+# ==============================
+backup_*.sql
+backups/

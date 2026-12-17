@@ -1,4 +1,4 @@
-
+﻿
 /* ==================================================
    ANAVRIN — HERO PRINCIPAL
    Luxury Editorial Design
@@ -27,7 +27,7 @@
     background-color: var(--anavrin-green-dark, #26382d);
 
     background-image:
-        url("/static/img/banner/MassagemRelaxante.jpg");
+        none;
 
     background-size: cover;
     background-position: center;

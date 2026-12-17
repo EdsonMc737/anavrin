@@ -1,4 +1,4 @@
-
+﻿
 <section class="team-members" id="equipe">
 
     <div class="team-grid">
@@ -6,9 +6,9 @@
         {% for terapeuta in terapeutas %}
 
         <a
-            href="{{ url_for('publica.perfil_terapeutaterapeuta_id=terapeuta.id) }}"
+            href="{{ url_for('publica.perfil_terapeuta', terapeuta_id=terapeuta.id) }}"
             class="team-card-link"
-            aria-label="Conheça o perfil de {{ terapeuta.nome }}"
+            aria-label="ConheÃ§a o perfil de {{ terapeuta.nome }}"
             title="Ver perfil de {{ terapeuta.nome }}"
         >
 
@@ -27,8 +27,7 @@
                     ) %}
 
                     {% if foto_publica %}
-                        <img
-                            src="{{ url_for('static', filename=foto_publica) }}"
+                        <img src="{{ url_for('static', filename=foto_publica) }}"
                             alt="Foto de {{ terapeuta.nome }}"
                             loading="lazy"
                         >
@@ -44,7 +43,7 @@
 
                     <span class="team-card-specialty">
                         {% for atendimento in terapeuta.tipos_atendimento %}
-                            {{ atendimento }}{% if not loop.last %} · {% endif %}
+                            {{ atendimento }}{% if not loop.last %} Â· {% endif %}
                         {% else %}
                             EQUIPE ANAVRIN
                         {% endfor %}
@@ -65,7 +64,7 @@
                     {% if terapeuta.status_equipe == "NOVA" %}
                         <span class="team-status">Nova integrante</span>
                     {% elif terapeuta.status_equipe == "RET" %}
-                        <span class="team-status">De volta à Anavrin</span>
+                        <span class="team-status">De volta Ã  Anavrin</span>
                     {% elif terapeuta.status_equipe == "VET" %}
                         <span class="team-status">Veterana Anavrin</span>
                     {% endif %}
@@ -83,8 +82,8 @@
         {% else %}
 
             <p class="team-empty">
-                Nossa equipe está sendo atualizada.
-                Em breve você poderá conhecer nossas profissionais.
+                Nossa equipe estÃ¡ sendo atualizada.
+                Em breve vocÃª poderÃ¡ conhecer nossas profissionais.
             </p>
 
         {% endfor %}

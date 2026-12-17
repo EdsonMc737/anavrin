@@ -1,17 +1,22 @@
 
-{% extends "base.html" %}
+{% extends 'base.html' %}
 
 {% block extra_css %}
+
 <link rel="stylesheet"
       href="{{ url_for('static', filename='css/pages/acesso.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/include/cards_terapeutas.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/equipe_paciente.css') }}">
+
 {% endblock %}
 
-{% block navbar %}{% endblock %}
-
-{% block title %}{{ title }}{% endblock %}
 
 {% block content %}
-{%include "componentes/painel_pacientes.html" %}
-{% endblock %}
 
-{% block footer %}{% endblock %}
+{% include 'componentes/painel_pacientes.html' %}
+
+{% endblock %}
