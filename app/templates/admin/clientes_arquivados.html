@@ -1,31 +1,41 @@
-```html
+
 {% extends "base_admin.html" %}
 
 {% block title %}Clientes arquivados | ANAVRIN{% endblock %}
 
 {% block content %}
 
-<section class="gestao-admin">
+<section class="crm-clientes">
 
-    <div class="gestao-admin__cabecalho">
+    <header class="crm-header">
         <div>
             <h2>Clientes arquivados</h2>
             <p>Consulte e recupere clientes anteriormente arquivados.</p>
         </div>
 
         <a href="{{ url_for('admin.clientes') }}"
-           class="gestao-admin__botao">
+           class="crm-button crm-button--secondary">
             Voltar para clientes
         </a>
+    </header>
+
+    <div class="crm-summary">
+
+        <article class="crm-summary-card">
+            <span>Clientes arquivados</span>
+            <strong>{{ clientes|length }}</strong>
+        </article>
+
     </div>
 
-    <div class="gestao-admin__lista">
+    <div class="crm-list">
 
         {% for cliente in clientes %}
 
-            <article class="gestao-admin__card">
+            <article class="crm-client-card">
 
-                <div>
+                <div class="crm-client-info">
+
                     <h3>{{ cliente.nome }}</h3>
 
                     <p>
@@ -46,27 +56,31 @@
                             {{ cliente.data_nascimento.strftime('%d/%m/%Y') }}
                         </p>
                     {% endif %}
+
+                    <p>
+                        <strong>Unidade:</strong>
+                        {{ cliente.unidade.nome if cliente.unidade else 'Não definida' }}
+                    </p>
+
                 </div>
 
-                <div class="gestao-admin__acoes">
+                <div class="crm-client-actions">
 
                     <form
                         method="POST"
                         action="{{ url_for('admin.reativar_cliente', cliente_id=cliente.id) }}"
+                        onsubmit="return confirm('Deseja realmente reativar este cliente?');"
                     >
-                        <input
-                            type="hidden"
-                            name="csrf_token"
-                            value="{{ csrf_token }}"
-                        >
 
-                        <button
-                            type="submit"
-                            class="gestao-admin__botao"
-                            onclick="return confirm('Deseja reativar este cliente?');"
-                        >
-                            Reativar
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token }}">
+
+                        <button type="submit"
+                                class="crm-button">
+                            Reativar cliente
                         </button>
+
                     </form>
 
                 </div>
@@ -75,7 +89,9 @@
 
         {% else %}
 
-            <p>Nenhum cliente arquivado.</p>
+            <div class="crm-empty">
+                Nenhum cliente arquivado.
+            </div>
 
         {% endfor %}
 
@@ -84,4 +100,3 @@
 </section>
 
 {% endblock %}
-```

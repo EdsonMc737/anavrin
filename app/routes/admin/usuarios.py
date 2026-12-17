@@ -367,6 +367,6 @@ def logout():
     validar_csrf()
     session.clear()
 
-    return redirect(url_for("admin.login"))
+    return redirect(url_for("publica.home_index"))
 
 

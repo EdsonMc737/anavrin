@@ -122,3 +122,13 @@ def consulta_terapeutas_nao_arquivadas():
     ids_arquivadas = db.session.query(TerapeutaArquivada.id)
 
     return Terapeuta.query.filter(~Terapeuta.id.in_(ids_arquivadas))
+
+def admin_context():
+    if "csrf_token" not in session:
+        session["csrf_token"] = secrets.token_urlsafe(32)
+
+    return {
+        "csrf_token": session["csrf_token"],
+        "admin_nome": session.get("admin_nome"),
+        "administrador": buscar_administrador_logado(),
+    }

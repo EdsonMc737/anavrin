@@ -1,22 +1,27 @@
 
 {% extends "base_admin.html" %}
 
-{% block title %}Adicionar cliente | ANAVRIN{% endblock %}
+{% block title %}Novo cliente | ANAVRIN{% endblock %}
 
 {% block content %}
 
-<section class="gestao-admin">
+<section class="crm-clientes">
 
-    <div class="gestao-admin__cabecalho">
+    <header class="crm-header">
         <div>
             <h2>Novo cliente</h2>
-            <p>Preencha os dados para cadastrar um cliente.</p>
+            <p>Cadastre um novo cliente no sistema ANAVRIN.</p>
         </div>
-    </div>
+
+        <a href="{{ url_for('admin.clientes') }}"
+           class="crm-button crm-button--secondary">
+            Voltar para clientes
+        </a>
+    </header>
 
     <form method="POST"
           action="{{ url_for('admin.adicionar_cliente') }}"
-          class="gestao-admin__formulario">
+          class="crm-form">
 
         <input type="hidden"
                name="csrf_token"
@@ -24,49 +29,49 @@
 
         <div class="form-group">
             <label for="nome">Nome completo *</label>
-            <input
-                type="text"
-                id="nome"
-                name="nome"
-                maxlength="150"
-                required
-            >
+            <input type="text"
+                   id="nome"
+                   name="nome"
+                   maxlength="150"
+                   placeholder="Nome completo do cliente"
+                   required>
         </div>
 
         <div class="form-group">
             <label for="telefone">Telefone *</label>
-            <input
-                type="tel"
-                id="telefone"
-                name="telefone"
-                maxlength="30"
-                required
-            >
+            <input type="tel"
+                   id="telefone"
+                   name="telefone"
+                   maxlength="30"
+                   placeholder="(00) 00000-0000"
+                   required>
         </div>
 
         <div class="form-group">
             <label for="email">E-mail</label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                maxlength="255"
-            >
+            <input type="email"
+                   id="email"
+                   name="email"
+                   maxlength="255"
+                   placeholder="cliente@email.com">
         </div>
 
         <div class="form-group">
             <label for="data_nascimento">Data de nascimento</label>
-            <input
-                type="date"
-                id="data_nascimento"
-                name="data_nascimento"
-            >
+            <input type="date"
+                   id="data_nascimento"
+                   name="data_nascimento">
         </div>
 
         {% if administrador.perfil == "central" %}
+
             <div class="form-group">
                 <label for="unidade_id">Unidade *</label>
-                <select id="unidade_id" name="unidade_id" required>
+
+                <select id="unidade_id"
+                        name="unidade_id"
+                        required>
+
                     <option value="">Selecione uma unidade</option>
 
                     {% for unidade in unidades %}
@@ -74,38 +79,41 @@
                             {{ unidade.nome }}
                         </option>
                     {% endfor %}
+
                 </select>
             </div>
+
         {% else %}
+
             <div class="form-group">
-                <label>Unidade</label>
-                <input
-                    type="text"
-                    value="{{ administrador.unidade.nome }}"
-                    disabled
-                >
+                <label for="unidade">Unidade</label>
+                <input type="text"
+                       id="unidade"
+                       value="{{ administrador.unidade.nome }}"
+                       disabled>
             </div>
+
         {% endif %}
 
-        <div class="form-group">
+        <div class="form-group form-group--full">
             <label for="observacoes">Observações internas</label>
-            <textarea
-                id="observacoes"
-                name="observacoes"
-                rows="4"
-            ></textarea>
+            <textarea id="observacoes"
+                      name="observacoes"
+                      rows="5"
+                      placeholder="Informações internas sobre o cliente..."></textarea>
         </div>
 
-        <div class="gestao-admin__acoes">
+        <div class="crm-form-footer">
+
             <a href="{{ url_for('admin.clientes') }}"
-               class="gestao-admin__botao">
+               class="crm-button crm-button--secondary">
                 Cancelar
             </a>
 
-            <button type="submit"
-                    class="gestao-admin__botao">
+            <button type="submit" class="crm-button">
                 Salvar cliente
             </button>
+
         </div>
 
     </form>

@@ -5,18 +5,23 @@
 
 {% block content %}
 
-<section class="gestao-admin">
+<section class="crm-clientes">
 
-    <div class="gestao-admin__cabecalho">
+    <header class="crm-header">
         <div>
             <h2>Editar cliente</h2>
-            <p>Atualize as informações cadastrais.</p>
+            <p>Atualize as informações cadastrais de {{ cliente.nome }}.</p>
         </div>
-    </div>
+
+        <a href="{{ url_for('admin.clientes') }}"
+           class="crm-button crm-button--secondary">
+            Voltar para clientes
+        </a>
+    </header>
 
     <form method="POST"
           action="{{ url_for('admin.editar_cliente', cliente_id=cliente.id) }}"
-          class="gestao-admin__formulario">
+          class="crm-form">
 
         <input type="hidden"
                name="csrf_token"
@@ -24,94 +29,90 @@
 
         <div class="form-group">
             <label for="nome">Nome completo *</label>
-            <input
-                type="text"
-                id="nome"
-                name="nome"
-                maxlength="150"
-                value="{{ cliente.nome }}"
-                required
-            >
+            <input type="text"
+                   id="nome"
+                   name="nome"
+                   maxlength="150"
+                   value="{{ cliente.nome }}"
+                   required>
         </div>
 
         <div class="form-group">
             <label for="telefone">Telefone *</label>
-            <input
-                type="tel"
-                id="telefone"
-                name="telefone"
-                maxlength="30"
-                value="{{ cliente.telefone }}"
-                required
-            >
+            <input type="tel"
+                   id="telefone"
+                   name="telefone"
+                   maxlength="30"
+                   value="{{ cliente.telefone }}"
+                   required>
         </div>
 
         <div class="form-group">
             <label for="email">E-mail</label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                maxlength="255"
-                value="{{ cliente.email or '' }}"
-            >
+            <input type="email"
+                   id="email"
+                   name="email"
+                   maxlength="255"
+                   value="{{ cliente.email or '' }}">
         </div>
 
         <div class="form-group">
             <label for="data_nascimento">Data de nascimento</label>
-            <input
-                type="date"
-                id="data_nascimento"
-                name="data_nascimento"
-                value="{{ cliente.data_nascimento.isoformat() if cliente.data_nascimento else '' }}"
-            >
+            <input type="date"
+                   id="data_nascimento"
+                   name="data_nascimento"
+                   value="{{ cliente.data_nascimento.isoformat() if cliente.data_nascimento else '' }}">
         </div>
 
         {% if administrador.perfil == "central" %}
+
             <div class="form-group">
                 <label for="unidade_id">Unidade *</label>
 
-                <select id="unidade_id" name="unidade_id" required>
+                <select id="unidade_id"
+                        name="unidade_id"
+                        required>
+
                     {% for unidade in unidades %}
-                        <option
-                            value="{{ unidade.id }}"
-                            {% if unidade.id == cliente.unidade_id %}selected{% endif %}
-                        >
+                        <option value="{{ unidade.id }}"
+                            {% if unidade.id == cliente.unidade_id %}selected{% endif %}>
                             {{ unidade.nome }}
                         </option>
                     {% endfor %}
+
                 </select>
             </div>
+
         {% else %}
+
             <div class="form-group">
-                <label>Unidade</label>
-                <input
-                    type="text"
-                    value="{{ administrador.unidade.nome }}"
-                    disabled
-                >
+                <label for="unidade">Unidade</label>
+                <input type="text"
+                       id="unidade"
+                       value="{{ administrador.unidade.nome }}"
+                       disabled>
             </div>
+
         {% endif %}
 
-        <div class="form-group">
+        <div class="form-group form-group--full">
             <label for="observacoes">Observações internas</label>
-            <textarea
-                id="observacoes"
-                name="observacoes"
-                rows="4"
-            >{{ cliente.observacoes or '' }}</textarea>
+            <textarea id="observacoes"
+                      name="observacoes"
+                      rows="5">{{ cliente.observacoes or '' }}</textarea>
         </div>
 
-        <div class="gestao-admin__acoes">
+        <div class="crm-form-footer">
+
             <a href="{{ url_for('admin.clientes') }}"
-               class="gestao-admin__botao">
+               class="crm-button crm-button--secondary">
                 Cancelar
             </a>
 
-            <button type="submit"
-                    class="gestao-admin__botao">
+            <button type="submit" class="crm-button">
                 Salvar alterações
             </button>
+
         </div>
 
     </form>
