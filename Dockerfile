@@ -1,17 +1,25 @@
 
-FROM python:3.12-slim
+FROM python:3.14-slim
 
 WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
-    FLASK_DEBUG=0
+    FLASK_DEBUG=0 \
+    POETRY_VIRTUALENVS_CREATE=false \
+    POETRY_NO_INTERACTION=1
 
-COPY requirements.txt .
+# Instala o Poetry
+RUN pip install --no-cache-dir poetry==2.5.3
 
-RUN pip install --no-cache-dir -r requirements.txt
+# Copia os arquivos de dependências
+COPY pyproject.toml poetry.lock ./
 
+# Instala as dependências de produção
+RUN poetry install --only main --no-root
+
+# Copia o projeto
 COPY . .
 
 # Cria usuário sem privilégios administrativos
