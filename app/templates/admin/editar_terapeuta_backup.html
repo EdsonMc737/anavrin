@@ -313,17 +313,27 @@
     </section>
 
     <!-- AÇÕES -->
-    <div class="form-actions">
+ 
+        <div class="form-actions">
 
-        <a href="{{ url_for('admin.terapeutas') }}" class="secondary-button">
-            Cancelar
-        </a>
+            <a href="{{ url_for('admin.terapeutas') }}" class="secondary-button">
+                Cancelar
+            </a>
 
-        <button type="submit" class="admin-submit-button">
-            Salvar alterações
-        </button>
+            {% if terapeuta.id %}
+                <a
+                    href="{{ url_for('admin.terapeutas_acessos') }}"
+                    class="secondary-button"
+                >
+                    Gerenciar acessos
+                </a>
+            {% endif %}
 
-    </div>
+            <button type="submit" class="admin-submit-button">
+                Salvar alterações
+            </button>
+
+        </div>
 
 </form>
 

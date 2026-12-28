@@ -27,14 +27,8 @@ services:
     restart: unless-stopped
 
     volumes:
-      # Código completo do projeto
       - .:/app
-
-      # Fotos exclusivas enviadas
       - ./app/fotos_exclusivas:/app/fotos_exclusivas
-
-      # Fotos dos terapeutas cadastrados
-      - ./app/static/img/terapeutas/cadastradas:/app/app/static/img/terapeutas/cadastradas
 
   db:
     image: postgres:17

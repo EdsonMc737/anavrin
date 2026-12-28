@@ -1,0 +1,116 @@
+
+{% extends 'base_admin.html' %}
+
+{% block title %}Editar acesso | Anavrin{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-title">
+
+    <div>
+        <h2>Editar acesso da terapeuta</h2>
+        <p>Atualize o e-mail utilizado para entrar na área exclusiva.</p>
+    </div>
+
+    <div class="therapist-actions">
+
+        <a
+            href="{{ url_for('admin.terapeutas_acessos') }}"
+            class="secondary-button"
+        >
+            Voltar aos acessos
+        </a>
+
+    </div>
+
+</div>
+
+{% with mensagens = get_flashed_messages(with_categories=true) %}
+    {% if mensagens %}
+        {% for categoria, mensagem in mensagens %}
+            <div class="admin-alert {{ categoria }}">
+                {{ mensagem }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<section class="therapists-list">
+
+    <article class="therapist-card">
+
+        <div class="therapist-info">
+
+            <div>
+
+                <h3>{{ terapeuta.nome }}</h3>
+
+                <p>
+                    ID: {{ terapeuta.id }}
+                </p>
+
+                <span class="status-label status-active">
+                    Acesso cadastrado
+                </span>
+
+            </div>
+
+        </div>
+
+        <form
+            method="POST"
+            action="{{ url_for(
+                'admin.editar_acesso_terapeuta',
+                terapeuta_id=terapeuta.id
+            ) }}"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token }}"
+            >
+
+            <div class="form-group">
+
+                <label for="email">
+                    E-mail atual
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ acesso.email }}"
+                    maxlength="255"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+            <div class="therapist-actions">
+
+                <button
+                    type="submit"
+                    class="activate-button"
+                >
+                    Salvar alterações
+                </button>
+
+                <a
+                    href="{{ url_for('admin.terapeutas_acessos') }}"
+                    class="secondary-button"
+                >
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </article>
+
+</section>
+
+{% endblock %}

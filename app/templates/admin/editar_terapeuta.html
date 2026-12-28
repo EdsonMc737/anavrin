@@ -332,7 +332,7 @@
 
                             <div class="current-photo">
 
-                               <img
+                                <img
                                     src="{% if foto.get('publica', true) %}
                                         {{ url_for('static', filename=foto.get('foto', '')) }}
                                     {% else %}
@@ -408,28 +408,28 @@
         </div>
 
         <!-- ADICIONAR NOVAS FOTOS -->
-            <div class="form-field">
+        <div class="form-field">
 
-                <label for="fotos_ensaio">
-                    Adicionar fotos ao ensaio
-                </label>
+            <label for="fotos_ensaio">
+                Adicionar fotos ao ensaio
+            </label>
 
-                <input
-                    type="file"
-                    id="fotos_ensaio"
-                    name="fotos_ensaio"
-                    accept=".jpg,.jpeg,.png,.webp"
-                    multiple
-                >
+            <input
+                type="file"
+                id="fotos_ensaio"
+                name="fotos_ensaio"
+                accept=".jpg,.jpeg,.png,.webp"
+                multiple
+            >
 
-                <div id="privacidade_novas_fotos"></div>
+            <div id="privacidade_novas_fotos"></div>
 
-                <small>
-                    Selecione a privacidade individual de cada fotografia.
-                    As imagens serão adicionadas às atuais, sem substituir as existentes.
-                </small>
+            <small>
+                Selecione a privacidade individual de cada fotografia.
+                As imagens serão adicionadas às atuais, sem substituir as existentes.
+            </small>
 
-            </div>
+        </div>
 
     </section>
 
@@ -459,6 +459,36 @@
             Cancelar
         </a>
 
+        {% if administrador.perfil == "central" %}
+
+            {% if acesso_terapeuta %}
+
+                <a
+                    href="{{ url_for(
+                        'admin.editar_acesso_terapeuta',
+                        terapeuta_id=terapeuta.id
+                    ) }}"
+                    class="secondary-button"
+                >
+                    Gerenciar acesso
+                </a>
+
+            {% else %}
+
+                <a
+                    href="{{ url_for(
+                        'admin.adicionar_acesso_terapeuta',
+                        terapeuta_id=terapeuta.id
+                    ) }}"
+                    class="secondary-button"
+                >
+                    Cadastrar acesso
+                </a>
+
+            {% endif %}
+
+        {% endif %}
+
         <button
             type="submit"
             class="admin-submit-button"
@@ -470,8 +500,9 @@
 
 </form>
 
-    <script src="{{ url_for(
-        'static',
-        filename='js/include/privacidade_fotos_ensaio.js'
-    ) }}" defer></script>
+<script src="{{ url_for(
+    'static',
+    filename='js/include/privacidade_fotos_ensaio.js'
+) }}" defer></script>
+
 {% endblock %}
