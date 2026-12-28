@@ -26,6 +26,10 @@
     {% endif %}
 {% endwith %}
 
+<!-- =====================================================
+     FORMULÁRIO PRINCIPAL DE EDIÇÃO
+===================================================== -->
+
 <form
     method="POST"
     action="{{ url_for('admin.editar_terapeuta', terapeuta_id=terapeuta.id) }}"
@@ -500,6 +504,139 @@
 
 </form>
 
+<<<<<<< HEAD
+=======
+<!-- =====================================================
+     ACESSO À ÁREA DA TERAPEUTA
+     FORMULÁRIO INDEPENDENTE
+===================================================== -->
+
+<section class="form-section therapist-access-section">
+
+    <h3>Acesso à Área da Terapeuta</h3>
+
+    <p class="form-description">
+        Configure as credenciais que esta profissional utilizará
+        para acessar seu painel individual.
+    </p>
+
+    {% if acesso_terapeuta %}
+
+        <div class="admin-alert success">
+            Esta terapeuta já possui uma conta de acesso.
+        </div>
+
+    {% else %}
+
+        <div class="admin-alert warning">
+            Esta terapeuta ainda não possui uma conta de acesso.
+        </div>
+
+    {% endif %}
+
+    <form
+        method="POST"
+        action="{{ url_for(
+            'admin.configurar_acesso_terapeuta',
+            terapeuta_id=terapeuta.id
+        ) }}"
+        class="therapist-form"
+    >
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token }}"
+        >
+
+        <div class="form-grid">
+
+            <!-- E-MAIL -->
+            <div class="form-field">
+
+                <label for="acesso_email">
+                    E-mail de acesso *
+                </label>
+
+                <input
+                    type="email"
+                    id="acesso_email"
+                    name="email"
+                    maxlength="255"
+                    value="{{ acesso_terapeuta.email if acesso_terapeuta else '' }}"
+                    placeholder="email@exemplo.com"
+                    autocomplete="username"
+                    required
+                >
+
+            </div>
+
+            <!-- SENHA -->
+            <div class="form-field">
+
+                <label for="acesso_senha">
+                    {% if acesso_terapeuta %}
+                        Nova senha
+                    {% else %}
+                        Senha inicial *
+                    {% endif %}
+                </label>
+
+                <input
+                    type="password"
+                    id="acesso_senha"
+                    name="senha"
+                    minlength="8"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    {% if not acesso_terapeuta %}required{% endif %}
+                    placeholder="{% if acesso_terapeuta %}Deixe em branco para manter a senha atual{% else %}Mínimo de 8 caracteres{% endif %}"
+                >
+
+                {% if acesso_terapeuta %}
+
+                    <small>
+                        Para manter a senha atual, deixe este campo vazio.
+                        Preencha somente se desejar redefini-la.
+                    </small>
+
+                {% else %}
+
+                    <small>
+                        Crie uma senha com pelo menos 8 caracteres.
+                    </small>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <!-- BOTÃO -->
+        <div class="form-actions">
+
+            <button
+                type="submit"
+                class="admin-submit-button"
+            >
+                {% if acesso_terapeuta %}
+                    Atualizar acesso
+                {% else %}
+                    Criar acesso
+                {% endif %}
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+<!-- =====================================================
+     SCRIPT DE PRIVACIDADE DAS FOTOGRAFIAS
+===================================================== -->
+
+>>>>>>> fe69723 (acesso da terapeuta)
 <script src="{{ url_for(
     'static',
     filename='js/include/privacidade_fotos_ensaio.js'

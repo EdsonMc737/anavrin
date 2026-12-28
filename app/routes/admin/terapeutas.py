@@ -1,3 +1,4 @@
+
 import uuid
 from pathlib import Path
 
@@ -42,9 +43,14 @@ from app.routes.admin.helpers import (
 from app.routes.admin import admin_bp
 
 
+# ==================================================
+# LISTAGEM DE TERAPEUTAS
+# ==================================================
+
 @admin_bp.route("/terapeutas")
 @login_obrigatorio
 def terapeutas():
+
     administrador = buscar_administrador_logado()
 
     consulta = consulta_terapeutas_nao_arquivadas()
@@ -64,6 +70,10 @@ def terapeutas():
         terapeutas=lista,
     )
 
+
+# ==================================================
+# ADICIONAR TERAPEUTA
+# ==================================================
 
 @admin_bp.route("/terapeutas/adicionar", methods=["GET", "POST"])
 @login_obrigatorio
@@ -85,14 +95,15 @@ def adicionar_terapeuta():
 
     def exibir_formulario():
         return render_template(
-        "admin/adicionar_terapeuta.html",
-        catalogo=catalogo,
-        status_disponiveis=status_disponiveis,
-        unidades=unidades,
-        administrador=administrador,
-    )
+            "admin/adicionar_terapeuta.html",
+            catalogo=catalogo,
+            status_disponiveis=status_disponiveis,
+            unidades=unidades,
+            administrador=administrador,
+        )
 
     if request.method == "POST":
+
         validar_csrf()
 
         nome = request.form.get("nome", "").strip()
@@ -102,15 +113,22 @@ def adicionar_terapeuta():
 
         # Define a unidade de acordo com o perfil do administrador.
         if administrador.perfil == "central":
-            unidade_id = request.form.get("unidade_id", "").strip()
 
-            unidade_obj = db.session.get(Unidade, unidade_id)
+            unidade_id = request.form.get(
+                "unidade_id", ""
+            ).strip()
+
+            unidade_obj = db.session.get(
+                Unidade,
+                unidade_id
+            )
 
             if unidade_obj is None or not unidade_obj.ativo:
                 flash("Selecione uma unidade válida.", "danger")
                 return exibir_formulario()
 
         elif administrador.perfil == "responsavel_unidade":
+
             unidade_obj = db.session.get(
                 Unidade,
                 administrador.unidade_id
@@ -147,7 +165,9 @@ def adicionar_terapeuta():
                 flash("Informe uma idade válida.", "danger")
                 return exibir_formulario()
 
-        tipos_validos = {item.valor for item in catalogo}
+        tipos_validos = {
+            item.valor for item in catalogo
+        }
 
         if (
             not tipos_atendimento
@@ -159,15 +179,23 @@ def adicionar_terapeuta():
             )
             return exibir_formulario()
 
-        status_validos = {item.valor for item in status_disponiveis}
+        status_validos = {
+            item.valor for item in status_disponiveis
+        }
 
         if status_equipe and status_equipe not in status_validos:
-            flash("Selecione um status de equipe válido.", "danger")
+            flash(
+                "Selecione um status de equipe válido.",
+                "danger"
+            )
             return exibir_formulario()
 
         terapeuta_id = "ANV-TRP-" + uuid.uuid4().hex[:8].upper()
 
-        extensoes_permitidas = {".jpg", ".jpeg", ".png", ".webp"}
+        extensoes_permitidas = {
+            ".jpg", ".jpeg", ".png", ".webp"
+        }
+
         limite_foto = 8 * 1024 * 1024
 
         pasta_fotos = (
@@ -189,6 +217,7 @@ def adicionar_terapeuta():
         uploads = []
 
         for campo in ("foto_perfil", "foto_apresentacao"):
+
             arquivo = request.files.get(campo)
 
             if arquivo and arquivo.filename:
@@ -205,6 +234,7 @@ def adicionar_terapeuta():
 
         # Valida todos os arquivos antes de salvar.
         for arquivo, identificador in uploads:
+
             nome_seguro = secure_filename(arquivo.filename)
             extensao = Path(nome_seguro).suffix.lower()
 
@@ -227,11 +257,18 @@ def adicionar_terapeuta():
                 return exibir_formulario()
 
         try:
-            pasta_fotos.mkdir(parents=True, exist_ok=True)
 
-            pasta_ensaio = pasta_fotos / terapeuta_id / "ensaio"
+            pasta_fotos.mkdir(
+                parents=True,
+                exist_ok=True
+            )
+
+            pasta_ensaio = (
+                pasta_fotos / terapeuta_id / "ensaio"
+            )
 
             for arquivo, identificador in uploads:
+
                 extensao = Path(
                     secure_filename(arquivo.filename)
                 ).suffix.lower()
@@ -239,7 +276,11 @@ def adicionar_terapeuta():
                 nome_arquivo = uuid.uuid4().hex + extensao
 
                 if identificador.startswith("ensaio_"):
-                    pasta_ensaio.mkdir(parents=True, exist_ok=True)
+
+                    pasta_ensaio.mkdir(
+                        parents=True,
+                        exist_ok=True
+                    )
 
                     destino = pasta_ensaio / nome_arquivo
 
@@ -266,6 +307,7 @@ def adicionar_terapeuta():
                     })
 
                 else:
+
                     destino = pasta_fotos / nome_arquivo
 
                     caminho_relativo = (
@@ -296,6 +338,7 @@ def adicionar_terapeuta():
             db.session.flush()
 
             if fotografias_ensaio:
+
                 ensaio = Ensaio(
                     id="ENSAIO-" + uuid.uuid4().hex[:8].upper(),
                     terapeuta_id=terapeuta_id,
@@ -315,6 +358,7 @@ def adicionar_terapeuta():
             db.session.commit()
 
         except Exception:
+
             db.session.rollback()
 
             for caminho in arquivos_salvos:
@@ -329,6 +373,10 @@ def adicionar_terapeuta():
     return exibir_formulario()
 
 
+# ==================================================
+# EDITAR TERAPEUTA
+# ==================================================
+
 @admin_bp.route(
     "/terapeutas/<string:terapeuta_id>/editar",
     methods=["GET", "POST"],
@@ -336,7 +384,10 @@ def adicionar_terapeuta():
 @login_obrigatorio
 def editar_terapeuta(terapeuta_id):
 
-    terapeuta = db.session.get(Terapeuta, terapeuta_id)
+    terapeuta = db.session.get(
+        Terapeuta,
+        terapeuta_id
+    )
 
     if terapeuta is None:
         abort(404)
@@ -407,7 +458,8 @@ def editar_terapeuta(terapeuta_id):
             ).strip()
 
             unidade_obj = db.session.get(
-                Unidade, unidade_id
+                Unidade,
+                unidade_id
             )
 
             if unidade_obj is None or not unidade_obj.ativo:
@@ -471,7 +523,9 @@ def editar_terapeuta(terapeuta_id):
                     terapeuta_id=terapeuta_id
                 ))
 
-        tipos_validos = {item.valor for item in catalogo}
+        tipos_validos = {
+            item.valor for item in catalogo
+        }
 
         if (
             not tipos_atendimento
@@ -588,6 +642,7 @@ def editar_terapeuta(terapeuta_id):
                 foto.setdefault("publica", True)
 
         print("DEBUG PRIVACIDADE - CAMPOS RECEBIDOS:")
+
         for chave, valor in request.form.items():
             if chave.startswith("privacidade_foto_ensaio_"):
                 print(f"{chave} = {valor}")
@@ -603,7 +658,9 @@ def editar_terapeuta(terapeuta_id):
             if not isinstance(foto, dict):
                 continue
 
-            campo_privacidade = f"privacidade_foto_ensaio_{indice}"
+            campo_privacidade = (
+                f"privacidade_foto_ensaio_{indice}"
+            )
 
             if campo_privacidade in request.form:
                 foto["publica"] = (
@@ -615,6 +672,7 @@ def editar_terapeuta(terapeuta_id):
         fotografias_atuais = fotografias_atualizadas
 
         print("DEBUG PRIVACIDADE - FOTOS APÓS ATUALIZAÇÃO:")
+
         for foto in fotografias_atuais:
             print(
                 foto.get("ordem"),
@@ -645,7 +703,10 @@ def editar_terapeuta(terapeuta_id):
 
         try:
 
-            pasta_base.mkdir(parents=True, exist_ok=True)
+            pasta_base.mkdir(
+                parents=True,
+                exist_ok=True
+            )
 
             for arquivo, campo in uploads:
 
@@ -745,7 +806,10 @@ def editar_terapeuta(terapeuta_id):
                     ensaio.nome = f"Ensaio {nome}"[:150]
                     ensaio.fotografias = fotografias_atuais
 
-                    flag_modified(ensaio, "fotografias")
+                    flag_modified(
+                        ensaio,
+                        "fotografias"
+                    )
 
                     for foto in ensaio.fotografias:
                         print(
@@ -766,15 +830,28 @@ def editar_terapeuta(terapeuta_id):
                 terapeuta_id=terapeuta_id,
                 terapeuta_nome=nome,
             )
+
             print("========== DEBUG JSON ANTES DO COMMIT ==========")
 
-            print("OBJETO ENSAIO:", ensaio.id if ensaio else None)
+            print(
+                "OBJETO ENSAIO:",
+                ensaio.id if ensaio else None
+            )
 
             if ensaio:
-                print("ALTERADO NA SESSÃO:",
-                    db.session.is_modified(ensaio, include_collections=True))
 
-                print("TOTAL DE FOTOS:", len(ensaio.fotografias or []))
+                print(
+                    "ALTERADO NA SESSÃO:",
+                    db.session.is_modified(
+                        ensaio,
+                        include_collections=True
+                    )
+                )
+
+                print(
+                    "TOTAL DE FOTOS:",
+                    len(ensaio.fotografias or [])
+                )
 
                 for foto in ensaio.fotografias or []:
                     print(
@@ -785,13 +862,18 @@ def editar_terapeuta(terapeuta_id):
                     )
 
             print("===============================================")
-                    
+
             db.session.commit()
 
-           
+            print(
+                "ID:",
+                ensaio.id if ensaio else None
+            )
 
-            print("ID:", ensaio.id if ensaio else None)
-            print("TERAPEUTA:", ensaio.terapeuta_id if ensaio else None)
+            print(
+                "TERAPEUTA:",
+                ensaio.terapeuta_id if ensaio else None
+            )
 
             if ensaio:
                 for foto in ensaio.fotografias:
@@ -799,7 +881,7 @@ def editar_terapeuta(terapeuta_id):
                         "ORDEM:", foto.get("ordem"),
                         "| FOTO:", foto.get("foto"),
                         "| PUBLICA:", foto.get("publica")
-        )
+                    )
 
         except Exception:
 
@@ -814,8 +896,9 @@ def editar_terapeuta(terapeuta_id):
         # LIMPEZA SEGURA DE FOTOGRAFIAS REMOVIDAS
         # -----------------------------------------
 
+        # Correção: static fica dentro de app, portanto parents[2].
         pasta_static = (
-            Path(__file__).resolve().parents[1] / "static"
+            Path(__file__).resolve().parents[2] / "static"
         ).resolve()
 
         pasta_permitida = pasta_base.resolve()
@@ -827,7 +910,9 @@ def editar_terapeuta(terapeuta_id):
             if not isinstance(caminho, str) or not caminho:
                 return
 
-            arquivo = (pasta_static / caminho).resolve()
+            arquivo = (
+                pasta_static / caminho
+            ).resolve()
 
             try:
                 arquivo.relative_to(pasta_permitida)
@@ -867,7 +952,9 @@ def editar_terapeuta(terapeuta_id):
             if not isinstance(caminho_relativo, str):
                 continue
 
-            arquivo = (pasta_static / caminho_relativo).resolve()
+            arquivo = (
+                pasta_static / caminho_relativo
+            ).resolve()
 
             try:
 
@@ -908,18 +995,20 @@ def editar_terapeuta(terapeuta_id):
 
 
 # ==================================================
-# ATIVAR / DESATIVAR TERAPEUTA
+# CONFIGURAR ACESSO À ÁREA DA TERAPEUTA
 # ==================================================
 
 @admin_bp.route(
     "/terapeutas/<string:terapeuta_id>/acesso",
     methods=["POST"]
 )
-
 @login_obrigatorio
 def configurar_acesso_terapeuta(terapeuta_id):
 
-    terapeuta = db.session.get(Terapeuta, terapeuta_id)
+    terapeuta = db.session.get(
+        Terapeuta,
+        terapeuta_id
+    )
 
     if terapeuta is None:
         abort(404)
@@ -928,11 +1017,19 @@ def configurar_acesso_terapeuta(terapeuta_id):
 
     validar_csrf()
 
-    email = request.form.get("email", "").strip().lower()
-    senha = request.form.get("senha", "")
+    email = request.form.get(
+        "email", ""
+    ).strip().lower()
+
+    senha = request.form.get(
+        "senha", ""
+    )
 
     if not email:
-        flash("Informe o e-mail da terapeuta.", "danger")
+        flash(
+            "Informe o e-mail da terapeuta.",
+            "danger"
+        )
         return redirect(url_for(
             "admin.editar_terapeuta",
             terapeuta_id=terapeuta_id
@@ -957,31 +1054,73 @@ def configurar_acesso_terapeuta(terapeuta_id):
             terapeuta_id=terapeuta_id
         ))
 
+    # Uma senha é obrigatória ao criar uma conta.
     if acesso is None and not senha:
-        flash("Defina uma senha para criar o acesso.", "danger")
+        flash(
+            "Defina uma senha para criar o acesso.",
+            "danger"
+        )
+        return redirect(url_for(
+            "admin.editar_terapeuta",
+            terapeuta_id=terapeuta_id
+        ))
+
+    # Validação também no servidor.
+    if senha and len(senha) < 8:
+        flash(
+            "A senha deve possuir pelo menos 8 caracteres.",
+            "danger"
+        )
         return redirect(url_for(
             "admin.editar_terapeuta",
             terapeuta_id=terapeuta_id
         ))
 
     if acesso is None:
+
         acesso = AcessoTerapeuta(
             terapeuta_id=terapeuta_id,
             email=email,
             senha_hash=generate_password_hash(senha),
             presenca="fora",
         )
+
         db.session.add(acesso)
 
     else:
+
         acesso.email = email
 
+        # Senha vazia mantém a senha atual.
         if senha:
             acesso.senha_hash = generate_password_hash(senha)
 
-    db.session.commit()
+    try:
 
-    flash("Acesso da terapeuta salvo com sucesso.", "success")
+        db.session.commit()
+
+    except Exception:
+
+        db.session.rollback()
+        current_app.logger.exception(
+            "Erro ao configurar o acesso da terapeuta %s",
+            terapeuta_id
+        )
+
+        flash(
+            "Não foi possível salvar o acesso. Verifique se o e-mail já está cadastrado.",
+            "danger"
+        )
+
+        return redirect(url_for(
+            "admin.editar_terapeuta",
+            terapeuta_id=terapeuta_id
+        ))
+
+    flash(
+        "Acesso da terapeuta salvo com sucesso.",
+        "success"
+    )
 
     return redirect(url_for(
         "admin.editar_terapeuta",
@@ -989,20 +1128,29 @@ def configurar_acesso_terapeuta(terapeuta_id):
     ))
 
 
+# ==================================================
+# ATIVAR / DESATIVAR TERAPEUTA
+# ==================================================
+
 @admin_bp.route(
     "/terapeutas/<string:terapeuta_id>/alternar",
     methods=["POST"],
 )
 @login_obrigatorio
 def alternar_terapeuta(terapeuta_id):
+
     validar_csrf()
 
-    terapeuta = db.session.get(Terapeuta, terapeuta_id)
+    terapeuta = db.session.get(
+        Terapeuta,
+        terapeuta_id
+    )
 
     if terapeuta is None:
         abort(404)
 
     verificar_acesso_terapeuta(terapeuta)
+
     administrador = buscar_administrador_logado()
 
     if db.session.get(TerapeutaArquivada, terapeuta_id):
@@ -1010,8 +1158,15 @@ def alternar_terapeuta(terapeuta_id):
 
     terapeuta.ativo = not terapeuta.ativo
 
-    acao = "ativacao" if terapeuta.ativo else "desativacao"
-    situacao = "ativada" if terapeuta.ativo else "desativada"
+    acao = (
+        "ativacao" if terapeuta.ativo
+        else "desativacao"
+    )
+
+    situacao = (
+        "ativada" if terapeuta.ativo
+        else "desativada"
+    )
 
     registrar_atividade(
         acao=acao,
@@ -1022,22 +1177,31 @@ def alternar_terapeuta(terapeuta_id):
 
     db.session.commit()
 
-    flash("Status da terapeuta atualizado.", "success")
+    flash(
+        "Status da terapeuta atualizado.",
+        "success"
+    )
 
     return redirect(url_for("admin.terapeutas"))
+
 
 # ==================================================
 # ARQUIVAR TERAPEUTA
 # ==================================================
+
 @admin_bp.route(
     "/terapeutas/<string:terapeuta_id>/arquivar",
     methods=["POST"],
 )
 @login_obrigatorio
 def arquivar_terapeuta(terapeuta_id):
+
     validar_csrf()
 
-    terapeuta = db.session.get(Terapeuta, terapeuta_id)
+    terapeuta = db.session.get(
+        Terapeuta,
+        terapeuta_id
+    )
 
     if terapeuta is None:
         abort(404)
@@ -1056,6 +1220,7 @@ def arquivar_terapeuta(terapeuta_id):
     arquivada.ativo = False
 
     try:
+
         db.session.add(arquivada)
         terapeuta.ativo = False
 
@@ -1069,17 +1234,21 @@ def arquivar_terapeuta(terapeuta_id):
         db.session.commit()
 
     except Exception:
+
         db.session.rollback()
         raise
 
-    flash("Terapeuta arquivada com sucesso.", "success")
+    flash(
+        "Terapeuta arquivada com sucesso.",
+        "success"
+    )
 
     return redirect(url_for("admin.terapeutas"))
+
 
 # ==================================================
 # EXCLUIR TERAPEUTA DEFINITIVAMENTE
 # ==================================================
-
 
 @admin_bp.route(
     "/terapeutas/<string:terapeuta_id>/excluir",
@@ -1090,7 +1259,10 @@ def excluir_terapeuta(terapeuta_id):
 
     validar_csrf()
 
-    terapeuta = db.session.get(Terapeuta, terapeuta_id)
+    terapeuta = db.session.get(
+        Terapeuta,
+        terapeuta_id
+    )
 
     arquivada = db.session.get(
         TerapeutaArquivada,
@@ -1116,8 +1288,9 @@ def excluir_terapeuta(terapeuta_id):
     )
 
     # Pasta principal de arquivos estáticos.
+    # Correção: static fica dentro de app, portanto parents[2].
     pasta_static = (
-        Path(__file__).resolve().parents[1] / "static"
+        Path(__file__).resolve().parents[2] / "static"
     ).resolve()
 
     # Reúne os caminhos das fotos do cadastro.
@@ -1128,10 +1301,13 @@ def excluir_terapeuta(terapeuta_id):
         if not isinstance(caminho, str) or not caminho:
             return
 
-        arquivo = (pasta_static / caminho).resolve()
+        arquivo = (
+            pasta_static / caminho
+        ).resolve()
 
         try:
             arquivo.relative_to(pasta_static)
+
         except ValueError:
             return
 
@@ -1171,10 +1347,18 @@ def excluir_terapeuta(terapeuta_id):
 
         for campo in ("foto_perfil", "foto_apresentacao"):
 
-            caminho = getattr(registro, campo, None)
+            caminho = getattr(
+                registro,
+                campo,
+                None
+            )
 
             if isinstance(caminho, str) and caminho:
-                arquivo = (pasta_static / caminho).resolve()
+
+                arquivo = (
+                    pasta_static / caminho
+                ).resolve()
+
                 fotos_compartilhadas.add(arquivo)
 
     for ensaio in outros_ensaios:
@@ -1182,10 +1366,15 @@ def excluir_terapeuta(terapeuta_id):
         for foto in ensaio.fotografias or []:
 
             if isinstance(foto, dict):
+
                 caminho = foto.get("foto")
 
                 if isinstance(caminho, str) and caminho:
-                    arquivo = (pasta_static / caminho).resolve()
+
+                    arquivo = (
+                        pasta_static / caminho
+                    ).resolve()
+
                     fotos_compartilhadas.add(arquivo)
 
     try:
@@ -1193,6 +1382,16 @@ def excluir_terapeuta(terapeuta_id):
         # Exclui os ensaios associados.
         for ensaio in ensaios:
             db.session.delete(ensaio)
+
+        # IMPORTANTE:
+        # Remove a conta de acesso antes da terapeuta.
+        # AcessoTerapeuta possui chave estrangeira para Terapeuta.
+        acesso = AcessoTerapeuta.query.filter_by(
+            terapeuta_id=terapeuta_id
+        ).first()
+
+        if acesso is not None:
+            db.session.delete(acesso)
 
         # Exclui o cadastro original.
         if terapeuta is not None:
@@ -1205,7 +1404,10 @@ def excluir_terapeuta(terapeuta_id):
         # Registra a exclusão no histórico.
         registrar_atividade(
             acao="exclusao",
-            descricao=f"Terapeuta {nome_excluido} foi excluída definitivamente.",
+            descricao=(
+                f"Terapeuta {nome_excluido} "
+                f"foi excluída definitivamente."
+            ),
             terapeuta_id=terapeuta_id,
             terapeuta_nome=nome_excluido,
         )
@@ -1213,6 +1415,7 @@ def excluir_terapeuta(terapeuta_id):
         db.session.commit()
 
     except Exception:
+
         db.session.rollback()
         raise
 
@@ -1239,12 +1442,14 @@ def excluir_terapeuta(terapeuta_id):
 
                 try:
                     pasta.rmdir()
+
                 except OSError:
                     break
 
                 pasta = pasta.parent
 
         except OSError:
+
             current_app.logger.exception(
                 "Não foi possível excluir o arquivo: %s",
                 arquivo
@@ -1258,6 +1463,7 @@ def excluir_terapeuta(terapeuta_id):
 
     return redirect(url_for("admin.terapeutas"))
 
+
 # ==================================================
 # LISTAGEM DE TERAPEUTAS ARQUIVADAS
 # ==================================================
@@ -1265,11 +1471,13 @@ def excluir_terapeuta(terapeuta_id):
 @admin_bp.route("/terapeutas/arquivadas")
 @login_obrigatorio
 def terapeutas_arquivadas():
+
     administrador = buscar_administrador_logado()
 
     consulta = TerapeutaArquivada.query
 
     if administrador.perfil == "responsavel_unidade":
+
         consulta = consulta.filter_by(
             unidade_id=administrador.unidade_id
         )
@@ -1284,6 +1492,7 @@ def terapeutas_arquivadas():
         terapeutas=arquivadas,
     )
 
+
 # ==================================================
 # REATIVAR TERAPEUTA ARQUIVADA
 # ==================================================
@@ -1294,30 +1503,40 @@ def terapeutas_arquivadas():
 )
 @login_obrigatorio
 def reativar_terapeuta(terapeuta_id):
+
     validar_csrf()
 
-    arquivada = db.session.get(TerapeutaArquivada, terapeuta_id)
+    arquivada = db.session.get(
+        TerapeutaArquivada,
+        terapeuta_id
+    )
 
     if arquivada is None:
         abort(404)
 
     verificar_acesso_terapeuta_arquivada(arquivada)
 
-    terapeuta = db.session.get(Terapeuta, terapeuta_id)
+    terapeuta = db.session.get(
+        Terapeuta,
+        terapeuta_id
+    )
 
     if terapeuta is None:
+
         dados = {
             coluna.name: getattr(arquivada, coluna.name)
             for coluna in TerapeutaArquivada.__table__.columns
         }
 
         terapeuta = Terapeuta(**dados)
+
         db.session.add(terapeuta)
         db.session.flush()
 
     terapeuta.ativo = True
 
     try:
+
         registrar_atividade(
             acao="reativacao",
             descricao=f"Terapeuta {terapeuta.nome} foi reativada.",
@@ -1329,9 +1548,13 @@ def reativar_terapeuta(terapeuta_id):
         db.session.commit()
 
     except Exception:
+
         db.session.rollback()
         raise
 
-    flash("Terapeuta reativada com sucesso!", "success")
+    flash(
+        "Terapeuta reativada com sucesso!",
+        "success"
+    )
 
     return redirect(url_for("admin.terapeutas_arquivadas"))

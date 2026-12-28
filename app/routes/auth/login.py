@@ -44,12 +44,18 @@ from app.routes.auth import auth_bp
 # LOGIN DA TERAPEUTA
 # ==================================================
 
+
 @auth_bp.route("/area-terapeuta", methods=["GET", "POST"])
 def area_terapeuta_login():
 
     if request.method == "POST":
+
         email = request.form.get("email", "").strip().lower()
         senha = request.form.get("senha", "")
+
+        if not email or not senha:
+            flash("Informe seu e-mail e sua senha.", "warning")
+            return redirect(url_for("auth.area_terapeuta_login"))
 
         acesso = AcessoTerapeuta.query.filter_by(
             email=email
@@ -74,9 +80,10 @@ def area_terapeuta_login():
             )
             return redirect(url_for("auth.area_terapeuta_login"))
 
-        session.pop("admin_id", None)
-        session.pop("admin_nome", None)
+        # Limpa qualquer autenticação anterior.
+        session.clear()
 
+        # Cria a sessão exclusiva da terapeuta.
         session["terapeuta_id"] = terapeuta.id
         session["terapeuta_nome"] = terapeuta.nome
 
