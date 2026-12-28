@@ -57,7 +57,7 @@
 
             {% if session.get('admin_id') %}
             <li>
-                <a href="{{ url_for('admin.painel_admin') }}">
+                <a href="{{ url_for('admin.dashboard') }}">
                     Painel administrativo
                 </a>
             </li>
@@ -87,7 +87,7 @@
 
         {% elif session.get('admin_id') %}
 
-        <a href="{{ url_for('admin.painel_admin') }}"
+        <a href="{{ url_for('admin.dashboard') }}"
            class="navbar-button">
             Painel administrativo
         </a>

@@ -29,7 +29,9 @@
         </div>
     </main>
 
-    {% block extra_js %}{% endblock %}
+ {% block extra_js %}
+    <script src="{{ url_for('static', filename='js/include/login-admin.js') }}"></script>
+{% endblock %}
 
 </body>
 </html>
